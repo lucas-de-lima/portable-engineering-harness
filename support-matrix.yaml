@@ -1,0 +1,34 @@
+schema_version: 1
+matrix_id: release-1-executor-platform-baseline
+last_verified_at: "2026-11-19T00:00:00-03:00"
+reference_executor:
+  executor_id: codex-desktop
+  adapter_status: smoke_verified_with_gaps
+platforms:
+  windows_native:
+    status: supported_with_gaps
+    architecture: AMD64
+    observed_os: Microsoft Windows NT 10.0.26200.0
+    observed_shell: PowerShell 7.6.9
+    evidence:
+      - build/runs/build-20261119-h0-executor-probe/executor-report.md
+    limitations:
+      - Host-enforced filesystem isolation not proven.
+      - Authoritative client-version and per-agent tool inventory unavailable.
+      - Nested delegation and parallelism not tested.
+  linux_native:
+    status: unsupported
+    reason: No Linux-host probe has been executed; no release-1 support claim is permitted.
+    required_to_change:
+      - Execute the H0-03-equivalent probe on a declared Linux distribution.
+      - Verify paths, shell behavior, filesystem scope, interruption, and artifact-only resume.
+  wsl2:
+    status: unsupported
+    reason: No WSL2-host probe has been executed. Windows and WSL2 caches/indexes must remain separate unless provider evidence proves safe sharing.
+    required_to_change:
+      - Execute the H0-03-equivalent probe inside WSL2.
+      - Verify host/guest path mapping and Git behavior.
+      - Prove or prohibit each provider cache/index sharing mode.
+release_policy:
+  unsupported_platform_behavior: Refuse to declare the executor adapter supported and surface an explicit compatibility gap.
+  portability_rule: Paths in future artifacts are project-relative or normalized; no Windows root or shell syntax is part of the product contract.

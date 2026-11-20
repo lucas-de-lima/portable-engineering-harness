@@ -22,5 +22,7 @@
 - `H0-06` is complete: `storage-policy.yaml` declares repository-backed canonical state, ignored local runtime/backup locations, recovery order, retention baseline, and secret exclusion.
 - `H0-03` is complete: Codex Desktop on native Windows is `smoke_verified_with_gaps` after observed separate delegation, result return, controlled failure, interruption, and artifact-only resumption.
 - Adapter gaps are explicit: no authoritative client-version/tool-inventory exposure, no proof of host-enforced filesystem isolation, and no nested-delegation or parallelism test.
-- Next ready item: `H0-04` — declare the primary Windows profile and the Linux/WSL2 support matrix using the observed evidence.
+- `H0-04` is complete: native Windows is the primary platform; Linux and WSL2 are explicitly unsupported pending their own probes.
+- `H0-07` is complete: release 1 has one extensible reference adapter, Codex Desktop/native Windows.
+- Next ready item: `H0-05` — define the direct model/provider and permitted data classification without committing credentials.
 - Tooling limitation: the bootstrap host has no YAML parser installed; no dependency was added merely to validate the bootstrap artifacts.

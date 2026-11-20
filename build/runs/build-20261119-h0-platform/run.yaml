@@ -1,0 +1,18 @@
+schema_version: 1
+run_id: build-20261119-h0-platform
+workspace_kind: harness_source
+work_mode: harness_build
+product_id: portable-engineering-harness
+phase_id: H0
+work_item_id: H0-04
+status: succeeded
+started_at: "2026-11-19T00:00:00-03:00"
+completed_at: "2026-11-19T00:00:00-03:00"
+objective: Declare the primary build platform and honest Windows/Linux/WSL2 support states.
+evidence_refs:
+  - support-matrix.yaml
+  - build/runs/build-20261119-h0-executor-probe/executor-report.md
+verification:
+  - Windows state reflects an observed probe.
+  - Linux and WSL2 are marked unsupported until tested, not inferred portable.
+next_action: Record release-1 adapter scope under H0-07.

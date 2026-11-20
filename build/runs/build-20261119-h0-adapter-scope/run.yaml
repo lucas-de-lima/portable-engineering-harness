@@ -1,0 +1,16 @@
+schema_version: 1
+run_id: build-20261119-h0-adapter-scope
+workspace_kind: harness_source
+work_mode: harness_build
+product_id: portable-engineering-harness
+phase_id: H0
+work_item_id: H0-07
+status: succeeded
+started_at: "2026-11-19T00:00:00-03:00"
+completed_at: "2026-11-19T00:00:00-03:00"
+objective: Record the release-1 executor count and extensibility boundary.
+evidence_refs:
+  - docs/decisions/ADR-0001-release-1-executor-scope.md
+  - support-matrix.yaml
+decision: One reference adapter, codex-desktop/native-Windows, with future adapters admitted only after observed validation.
+next_action: H0-05 provider/model and data policy decision remains required before freezing H0 state.

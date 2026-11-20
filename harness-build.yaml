@@ -56,5 +56,24 @@ work_items:
       - build/runs/build-20261119-h0-executor-probe/run.yaml
       - build/runs/build-20261119-h0-executor-probe/executor-report.md
       - build/runs/build-20261119-h0-executor-probe/resume-verification.md
-next_ready_item: H0-04
+  H0-04:
+    status: done
+    started_at: "2026-11-19T00:00:00-03:00"
+    completed_at: "2026-11-19T00:00:00-03:00"
+    evidence:
+      - support-matrix.yaml
+      - build/runs/build-20261119-h0-platform/run.yaml
+      - build/runs/build-20261119-h0-platform/handoff.md
+    acceptance:
+      - Windows, Linux, and WSL2 each have an explicit, evidence-based support state.
+  H0-07:
+    status: done
+    started_at: "2026-11-19T00:00:00-03:00"
+    completed_at: "2026-11-19T00:00:00-03:00"
+    evidence:
+      - docs/decisions/ADR-0001-release-1-executor-scope.md
+      - build/runs/build-20261119-h0-adapter-scope/run.yaml
+    acceptance:
+      - Release 1 executor scope and extension rule are recorded.
+next_ready_item: H0-05
 last_updated_at: "2026-11-19T00:00:00-03:00"

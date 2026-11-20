@@ -38,3 +38,10 @@
 - A fresh coordinator reconstructed the persisted outcomes from run artifacts only.
 - Codex Desktop/native Windows is `smoke_verified_with_gaps`; unproven capabilities remain explicitly recorded rather than implied.
 - Next ready item: `H0-04`, support matrix for Windows, Linux, and WSL2.
+
+## 2026-11-19 — H0-04 and H0-07 completed
+
+- Declared native Windows as the primary platform based on the observed Codex probe and kept its capability gaps visible.
+- Marked Linux and WSL2 unsupported, rather than assumed portable, until each has an equivalent host probe. WSL2 index/cache sharing is prohibited pending provider evidence.
+- Limited release 1 to one reference adapter, Codex Desktop/native Windows, while preserving an explicit adapter extension path.
+- Next ready item: `H0-05`, direct model/provider and data policy.
