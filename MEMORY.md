@@ -24,5 +24,5 @@
 - Adapter gaps are explicit: no authoritative client-version/tool-inventory exposure, no proof of host-enforced filesystem isolation, and no nested-delegation or parallelism test.
 - `H0-04` is complete: native Windows is the primary platform; Linux and WSL2 are explicitly unsupported pending their own probes.
 - `H0-07` is complete: release 1 has one extensible reference adapter, Codex Desktop/native Windows.
-- Next ready item: `H0-05` — define the direct model/provider and permitted data classification without committing credentials.
+- `H0-05` is prepared and needs Lucas's decision: direct provider/model policy, permitted data classification, and retention/fallback acceptance. No credentials or provider configuration were added.
 - Tooling limitation: the bootstrap host has no YAML parser installed; no dependency was added merely to validate the bootstrap artifacts.

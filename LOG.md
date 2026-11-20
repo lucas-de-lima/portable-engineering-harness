@@ -45,3 +45,10 @@
 - Marked Linux and WSL2 unsupported, rather than assumed portable, until each has an equivalent host probe. WSL2 index/cache sharing is prohibited pending provider evidence.
 - Limited release 1 to one reference adapter, Codex Desktop/native Windows, while preserving an explicit adapter extension path.
 - Next ready item: `H0-05`, direct model/provider and data policy.
+
+## 2026-11-19 — H0-05 prepared pending provider decision
+
+- Added a provider/data-policy ADR and durable run/handoff record.
+- Confirmed that no direct provider, gateway, endpoint, model identifier, or credential is configured or claimed functional.
+- Interim behavior is safe and explicit: no direct provider calls; provider-dependent capabilities remain unconfigured.
+- Completion requires Lucas to choose the provider/model policy and allowed data classification.
