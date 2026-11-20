@@ -23,3 +23,10 @@
 - Defined recovery order and atomic-write/backup baseline without configuring any external provider.
 - Verified that no external memory, trace, or model service is represented as functional.
 - Next required item remains `H0-03`: observe genuine Codex specialist delegation on native Windows.
+
+## 2026-11-19 — H0-03 probe prepared
+
+- Consulted current official OpenAI multi-agent documentation and recorded its source and beta status.
+- Added a capability matrix and controlled synthetic test contract for Codex Desktop on native Windows.
+- Created the durable H0-03 run and handoff records. No adapter capability is claimed supported from documentation alone.
+- Execution is waiting for explicit user authorization to create actual delegated agents in this host; policy cannot be bypassed and persona switching is prohibited.

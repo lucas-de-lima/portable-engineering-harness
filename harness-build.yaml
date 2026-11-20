@@ -12,8 +12,8 @@ blueprint:
   package: portable-engineering-harness-blueprint
   package_version: 1.0.0
   active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
-active_run_id: build-20261119-h0-bootstrap
-active_work_item: null
+active_run_id: build-20261119-h0-executor-probe
+active_work_item: H0-03
 work_items:
   H0-01:
     status: done
@@ -46,5 +46,16 @@ work_items:
     acceptance:
       - Canonical state is repository-backed and recoverable without an external service.
       - Local runtime state and secrets are excluded from version control.
+  H0-03:
+    status: in_progress
+    started_at: "2026-11-19T00:00:00-03:00"
+    evidence:
+      - docs/executors/codex-desktop-windows.md
+      - build/runs/build-20261119-h0-executor-probe/run.yaml
+      - build/runs/build-20261119-h0-executor-probe/handoff.md
+    blocked_by:
+      - Explicit user authorization for actual delegated-work probe in this host.
+    acceptance:
+      - Real specialist dispatch, return, failure, and resume behavior are observed and recorded.
 next_ready_item: H0-03
 last_updated_at: "2026-11-19T00:00:00-03:00"

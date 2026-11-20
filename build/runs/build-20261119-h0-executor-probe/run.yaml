@@ -1,0 +1,26 @@
+schema_version: 1
+run_id: build-20261119-h0-executor-probe
+workspace_kind: harness_source
+work_mode: harness_build
+product_id: portable-engineering-harness
+plan_ref: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
+phase_id: H0
+work_item_id: H0-03
+status: prepared
+started_at: "2026-11-19T00:00:00-03:00"
+executor_candidate:
+  id: codex-desktop
+  platform: windows-native
+  status: selected_for_validation
+objective: Observe genuine specialist delegation and recovery behavior in the selected Codex Desktop host.
+probe_contract_ref: docs/executors/codex-desktop-windows.md
+required_observations:
+  - distinct specialist identities
+  - result association and waiting
+  - controlled failure preservation
+  - artifact-reference sharing
+  - tools/filesystem scope
+  - cancellation or explicit unsupported result
+  - resume from persisted records
+status_reason: Probe definition is complete; execution requires a host session authorized to issue actual delegated work.
+next_action: Execute the controlled probe; do not mark the adapter supported from documentation alone.
