@@ -1,0 +1,15 @@
+# Host-local runtime state: never canonical evidence or source memory.
+.harness-local/
+build/cache/
+build/backups/
+build/tmp/
+
+# Secrets and local provider configuration.
+.env
+.env.*
+!.env.example
+secrets/
+
+# Editor and operating-system noise.
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+schema_version: 1
+run_id: build-20261119-h0-storage
+workspace_kind: harness_source
+work_mode: harness_build
+product_id: portable-engineering-harness
+plan_ref: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
+phase_id: H0
+work_item_id: H0-06
+status: succeeded
+started_at: "2026-11-19T00:00:00-03:00"
+completed_at: "2026-11-19T00:00:00-03:00"
+objective: Define recoverable canonical and local-only storage for the Harness source repository.
+evidence_refs:
+  - storage-policy.yaml
+  - .gitignore
+  - MEMORY.md
+  - LOG.md
+verification:
+  - All declared local-only paths are ignored by Git.
+  - Canonical storage remains repository-backed and does not require an external service.
+limitations:
+  - External memory, trace, and model providers are deliberately unconfigured.
+next_action: Return to H0-03, the next required executor capability probe.

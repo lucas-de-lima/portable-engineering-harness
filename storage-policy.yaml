@@ -1,0 +1,50 @@
+schema_version: 1
+policy_id: harness-source-local-storage-v1
+applies_to:
+  workspace_kind: harness_source
+  product_id: portable-engineering-harness
+canonical_storage:
+  location: repository
+  tracked:
+    - harness-build.yaml
+    - build/runs/**/run.yaml
+    - build/runs/**/handoff.md
+    - build/runs/**/events.jsonl
+    - build/evidence/**
+    - MEMORY.md
+    - LOG.md
+  authority: versioned repository artifacts
+local_only_storage:
+  locations:
+    - .harness-local/
+    - build/cache/
+    - build/backups/
+    - build/tmp/
+  purpose:
+    - executor session metadata
+    - regenerable caches and indexes
+    - recovery copies before destructive migrations
+    - temporary command output
+  git_policy: ignored
+external_services:
+  configured: false
+  allowed_only_after_explicit_configuration:
+    - episodic memory provider
+    - trace backend
+    - model provider
+backup_and_recovery:
+  state_write: write a temporary sibling, validate it, then atomically replace when the platform supports it
+  before_migration: create a timestamped local backup under build/backups/
+  recovery_source_order:
+    - versioned repository artifact
+    - referenced commit and evidence hash
+    - local backup
+  secret_policy: secrets and raw credentials are never written to canonical artifacts, logs, traces, or backups
+retention:
+  canonical_runs: retained and versioned until a product policy explicitly supersedes this baseline
+  local_temporary_data: removable after the related run is closed and no recovery need remains
+  sensitive_debug_output: disabled by default; if enabled by a future policy, it requires classification, redaction, and expiry
+status: implemented_for_harness_source
+limitations:
+  - This policy does not configure ai-memory, OpenTelemetry, Phoenix, or any model provider.
+  - Target-project retention requires its own project-specific policy and manifest.
