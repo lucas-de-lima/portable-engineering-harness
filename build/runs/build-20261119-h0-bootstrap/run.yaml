@@ -1,0 +1,29 @@
+schema_version: 1
+run_id: build-20261119-h0-bootstrap
+workspace_kind: harness_source
+work_mode: harness_build
+product_id: portable-engineering-harness
+plan_ref: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
+phase_id: H0
+work_item_id: H0-02
+status: succeeded
+started_at: "2026-11-19T00:00:00-03:00"
+executor_candidate:
+  id: codex-desktop
+  platform: windows-native
+  status: selected_for_validation
+objective: Establish recoverable source-repository build state after H0-01.
+limits:
+  - Build the Harness only; do not treat this repository as a managed target system.
+  - Do not claim executor support before a recorded real delegation test.
+  - Do not deploy to production.
+evidence_refs:
+  - harness-build.yaml
+  - MEMORY.md
+  - LOG.md
+completed_at: "2026-11-19T00:00:00-03:00"
+verification:
+  - Required source-state fields present.
+  - Git whitespace check passed.
+  - YAML parser unavailable locally; no dependency was installed during bootstrap.
+next_action: Validate the selected executor under H0-03.

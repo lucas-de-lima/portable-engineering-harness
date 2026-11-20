@@ -1,0 +1,38 @@
+schema_version: 1
+workspace_kind: harness_source
+product_id: portable-engineering-harness
+product_status: under_construction
+work_mode_default: harness_build
+current_release: null
+release_state: pre_release
+readiness_decision: pending
+source_version: 0.1.0-dev
+blueprint:
+  canonical_path: M:\Projetos\portable-engineering-harness-blueprint-v1.0.0\engineering-harness-blueprint
+  package: portable-engineering-harness-blueprint
+  package_version: 1.0.0
+  active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
+active_run_id: build-20261119-h0-bootstrap
+active_work_item: null
+work_items:
+  H0-01:
+    status: done
+    completed_at: "2026-11-19T00:00:00-03:00"
+    evidence:
+      - README.md
+      - LICENSE
+      - VERSION
+      - .git
+  H0-02:
+    status: done
+    started_at: "2026-11-19T00:00:00-03:00"
+    completed_at: "2026-11-19T00:00:00-03:00"
+    outputs:
+      - harness-build.yaml
+      - build/runs/build-20261119-h0-bootstrap/run.yaml
+      - build/runs/build-20261119-h0-bootstrap/handoff.md
+    acceptance:
+      - Source manifest identifies the Harness source workspace and build mode.
+      - Active work and durable handoff can be recovered without chat history.
+next_ready_item: H0-03
+last_updated_at: "2026-11-19T00:00:00-03:00"
