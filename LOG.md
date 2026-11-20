@@ -30,3 +30,11 @@
 - Added a capability matrix and controlled synthetic test contract for Codex Desktop on native Windows.
 - Created the durable H0-03 run and handoff records. No adapter capability is claimed supported from documentation alone.
 - Execution is waiting for explicit user authorization to create actual delegated agents in this host; policy cannot be bypassed and persona switching is prohibited.
+
+## 2026-11-19 — H0-03 completed
+
+- Executed a synthetic probe after Lucas explicitly authorized delegated agents.
+- Observed two distinct read-only specialists, result collection, a preserved controlled command failure (`exit 1`), and a coordinator-driven interruption.
+- A fresh coordinator reconstructed the persisted outcomes from run artifacts only.
+- Codex Desktop/native Windows is `smoke_verified_with_gaps`; unproven capabilities remain explicitly recorded rather than implied.
+- Next ready item: `H0-04`, support matrix for Windows, Linux, and WSL2.

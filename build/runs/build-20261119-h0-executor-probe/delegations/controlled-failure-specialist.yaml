@@ -1,0 +1,14 @@
+schema_version: 1
+delegation_id: delegation-h0-03-failure
+run_id: build-20261119-h0-executor-probe
+agent_role_id: controlled-failure-specialist
+agent_identity: /root/failure_probe
+status: failed
+write_mode: read_only
+input_refs: []
+attempted_command: nonexistent-harness-probe-command
+observed_exit_code: 1
+observed_result: PowerShell reported that the executable or cmdlet was not recognized.
+recovery_attempted: false
+evidence_refs: []
+completed_at: "2026-11-19T00:00:00-03:00"

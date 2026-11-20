@@ -20,6 +20,7 @@
 - `H0-01` is complete: the separate source repository has its Git root, pre-release license, version, and explicit blueprint relationship.
 - `H0-02` is complete: `harness-build.yaml` plus the first durable run/handoff record establish recoverable build state.
 - `H0-06` is complete: `storage-policy.yaml` declares repository-backed canonical state, ignored local runtime/backup locations, recovery order, retention baseline, and secret exclusion.
-- `H0-03` is prepared and in progress: the Codex Desktop/Windows capability matrix and controlled synthetic probe exist, but the adapter remains `selected_for_validation`.
-- The actual probe is blocked by the host collaboration policy, which requires a user to explicitly request delegation before subagents can be created.
+- `H0-03` is complete: Codex Desktop on native Windows is `smoke_verified_with_gaps` after observed separate delegation, result return, controlled failure, interruption, and artifact-only resumption.
+- Adapter gaps are explicit: no authoritative client-version/tool-inventory exposure, no proof of host-enforced filesystem isolation, and no nested-delegation or parallelism test.
+- Next ready item: `H0-04` — declare the primary Windows profile and the Linux/WSL2 support matrix using the observed evidence.
 - Tooling limitation: the bootstrap host has no YAML parser installed; no dependency was added merely to validate the bootstrap artifacts.

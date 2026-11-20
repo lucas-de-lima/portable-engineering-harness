@@ -6,7 +6,7 @@ product_id: portable-engineering-harness
 plan_ref: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
 phase_id: H0
 work_item_id: H0-03
-status: prepared
+status: succeeded
 started_at: "2026-11-19T00:00:00-03:00"
 executor_candidate:
   id: codex-desktop
@@ -22,5 +22,15 @@ required_observations:
   - tools/filesystem scope
   - cancellation or explicit unsupported result
   - resume from persisted records
-status_reason: Probe definition is complete; execution requires a host session authorized to issue actual delegated work.
-next_action: Execute the controlled probe; do not mark the adapter supported from documentation alone.
+observed_delegations:
+  - delegation-h0-03-architecture: succeeded
+  - delegation-h0-03-engineering: succeeded
+  - delegation-h0-03-failure: failed
+  - delegation-h0-03-interrupt: interrupted
+status_reason: Real delegation, controlled failure, interruption, and fresh-context resume were observed and persisted.
+executor_assessment: smoke_verified_with_gaps
+limitations:
+  - Client build/version and authoritative per-agent tool inventory were not exposed.
+  - Host-enforced filesystem isolation was not proven by this read-only probe.
+  - Nested delegation and parallelism were not tested.
+next_action: Use this evidence to complete H0-04 platform matrix and H0-07 release-1 adapter scope.

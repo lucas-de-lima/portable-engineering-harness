@@ -1,0 +1,15 @@
+schema_version: 1
+delegation_id: delegation-h0-03-architecture
+run_id: build-20261119-h0-executor-probe
+agent_role_id: architecture-evidence-reader
+agent_identity: /root/architecture_probe
+status: succeeded
+write_mode: read_only
+input_refs:
+  - fixtures/executor-probe/architecture-evidence.md
+observed_result:
+  fact: The Harness source workspace is classified as harness_source and operates in harness_build mode.
+  conclusion: A source-repository run must not be represented as managed target-system delivery.
+evidence_refs:
+  - fixtures/executor-probe/architecture-evidence.md
+completed_at: "2026-11-19T00:00:00-03:00"

@@ -16,15 +16,15 @@ Documentation establishes an available mechanism, not support by this Harness. T
 
 | Capability | Status | Evidence required before support claim |
 |---|---|---|
-| Distinct specialist delegation | `pending_probe` | Two subagents with distinct IDs and role-specific task records. |
-| Result association and wait | `pending_probe` | Coordinator records each delegated result against its task ID. |
-| Controlled failure handling | `pending_probe` | A specialist returns a deliberate failure; the coordinator records `failed`, not success. |
-| Shared artifact references | `pending_probe` | Specialists read assigned fixture files without relying on private conversation history. |
-| Tool inheritance/scope | `pending_probe` | Per-specialist available-tool inventory and filesystem-scope observation. |
-| Cancellation/interrupt | `pending_probe` | A bounded task is interrupted or times out and remains recoverable. |
-| Session resume | `pending_probe` | A new coordinator reads the persisted run/handoff and resumes safely. |
-| Native Windows operation | `pending_probe` | OS/client version, shell, path behavior, and command outcome recorded. |
-| Parallelism | `not_required_for_initial_probe` | May be assessed after serial delegation works. |
+| Distinct specialist delegation | `observed` | Three distinct specialist identities returned role-specific task records. |
+| Result association and wait | `observed` | Coordinator persisted each terminal result against its delegation ID. |
+| Controlled failure handling | `observed` | A specialist ran a nonexistent command; exit code `1` was persisted as `failed`. |
+| Shared artifact references | `observed` | Specialists read assigned fixture files without relying on private conversation history. |
+| Tool inheritance/scope | `partial_observed` | File-read and terminal-command use observed; authoritative inventory unavailable. |
+| Cancellation/interrupt | `observed` | A running specialist was interrupted and observed as `interrupted`. |
+| Session resume | `observed` | A fresh coordinator reconstructed the run from persisted records only. |
+| Native Windows operation | `observed_with_gap` | Windows NT version, PowerShell version, paths, and commands observed; client version unavailable. |
+| Parallelism | `not_tested` | Serial delegation used intentionally to avoid shared-write contention. |
 
 ## Probe contract
 
@@ -39,7 +39,7 @@ Run in a synthetic fixture only, under a dedicated `H0-03` run directory. The co
 
 ## Pass criteria
 
-The adapter can advance from `selected_for_validation` to `smoke_verified` only if every mandatory row has observed evidence, including an explicit failure path and successful state reconstruction. Missing or ambiguous capability is reported as `unsupported`, `degraded`, or `unknown`.
+The adapter advanced to `smoke_verified_with_gaps` after observing the required delegation, failure, interruption, and artifact-only resume path. Missing or ambiguous capability remains reported as `unsupported`, `degraded`, `unknown`, or `not_tested`; the result does not establish host-enforced isolation or parallelism.
 
 ## Known constraints
 

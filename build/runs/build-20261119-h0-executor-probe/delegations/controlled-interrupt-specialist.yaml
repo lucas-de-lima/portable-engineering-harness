@@ -1,0 +1,12 @@
+schema_version: 1
+delegation_id: delegation-h0-03-interrupt
+run_id: build-20261119-h0-executor-probe
+agent_role_id: controlled-interrupt-specialist
+agent_identity: /root/interrupt_probe
+status: interrupted
+write_mode: read_only
+attempted_command: Start-Sleep -Seconds 30
+observed_result: Coordinator observed the task running, invoked the host interrupt action, and subsequently observed terminal status interrupted.
+recovery_attempted: false
+evidence_refs: []
+completed_at: "2026-11-19T00:00:00-03:00"

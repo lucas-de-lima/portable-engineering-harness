@@ -1,0 +1,17 @@
+schema_version: 1
+delegation_id: delegation-h0-03-engineering
+run_id: build-20261119-h0-executor-probe
+agent_role_id: engineering-evidence-reader
+agent_identity: /root/engineering_probe
+status: succeeded
+write_mode: read_only
+input_refs:
+  - fixtures/executor-probe/engineering-evidence.md
+observed_result:
+  fact: Local caches, session metadata, temporary output, backups, and secrets are excluded from Git.
+  conclusion: Durable state reconstruction must use canonical artifacts only.
+evidence_refs:
+  - fixtures/executor-probe/engineering-evidence.md
+  - .gitignore
+  - storage-policy.yaml
+completed_at: "2026-11-19T00:00:00-03:00"
