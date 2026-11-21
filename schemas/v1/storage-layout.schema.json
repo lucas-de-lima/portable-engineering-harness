@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portable-engineering-harness.local/schemas/v1/storage-layout.schema.json",
+  "title": "Harness project storage layout",
+  "type": "object",
+  "required": ["schema_version", "project_id", "harness_version", "workspace_kind", "canonical", "local", "external", "regenerable"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "harness_version": {"type": "string", "minLength": 1},
+    "workspace_kind": {"enum": ["harness_source", "managed_target"]},
+    "canonical": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "local": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "external": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "regenerable": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "configured_external_services": {"type": "array", "items": {"type": "string"}, "default": []}
+  },
+  "additionalProperties": true
+}

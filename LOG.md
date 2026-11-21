@@ -148,3 +148,21 @@
 - Added a role-by-role capability matrix for the Master and all registered specialists. A tool or provider is usable only when that exact role has an explicit `available` record with evidence.
 - The matrix distinguishes `available`, `unavailable`, `denied`, `stale`, and `unverified`; it does not assume tool inheritance between agents. The current no-host-bridge baseline truthfully reports all 15 declared capabilities as unavailable.
 - Added an `executor-cli.mjs capability-matrix` command, unit coverage, and architecture documentation. Verified H2 regressions, schema/policy checks, and whitespace. Next ready item: `H2-09`.
+
+## 2026-11-21 — H2-09 completed: Master synthesis and layered escalation
+
+- Added a deterministic Master coordinator that retains the originating specialist role, terminal state, and evidence references without producing specialist conclusions.
+- Technical conflicts route development → engineering → architecture → Lucas; scope ambiguity routes to backlog. Authority actions are routed strictly from the policy, and the Master is denied when it tries to perform a reserved action.
+- Verified the new unit suite with all H2 regressions, schema/state/policy checks, and whitespace. Next ready item: `H3-01`.
+
+## 2026-11-21 — H3-01 started: durable project storage layout
+
+- Began implementation of a versioned storage manifest, artifact classification, canonical layout creation, and validated atomic persistence.
+- External memory, trace and model-provider state remains unconfigured; no provider integration is claimed.
+
+## 2026-11-21 — H3-01 completed: durable project storage layout
+
+- Added a versioned storage-layout schema and valid/invalid fixture coverage.
+- Added project-layout creation, artifact classification, root escape protection, canonical artifact reads, and validated atomic sibling-temp writes.
+- Verified the H3-01 unit suite, H2-02 through H2-09 regressions, H1 schema/state/policy validation, and whitespace.
+- External providers remain unconfigured. Cross-process locking remains outside this item. Next ready item: `H3-02`.

@@ -12,8 +12,8 @@ blueprint:
   package: portable-engineering-harness-blueprint
   package_version: 1.0.0
   active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
-active_run_id: null
-active_work_item: null
+active_run_id: build-20261121-h3-project-storage
+active_work_item: H3-01
 work_items:
   H0-01:
     status: done
@@ -262,5 +262,35 @@ work_items:
     acceptance:
       - The Master and every registered specialist have an explicit per-capability status.
       - Missing host exposure is unavailable rather than assumed inherited.
-next_ready_item: H2-09
-last_updated_at: "2026-11-21T00:00:00-03:00"
+  H2-09:
+    status: done
+    started_at: "2026-11-21T00:00:00-03:00"
+    completed_at: "2026-11-21T00:00:00-03:00"
+    evidence:
+      - src/application/master-synthesis.mjs
+      - scripts/test-h2-09-master-synthesis.mjs
+      - docs/architecture/master-synthesis-and-escalation.md
+      - build/runs/build-20261121-h2-master-synthesis/run.yaml
+      - build/runs/build-20261121-h2-master-synthesis/handoff.md
+    acceptance:
+      - The Master coordinates specialist reports without producing a specialist judgment.
+      - Reserved authority actions route to their policy-authorized actor and cannot be approved by the Master.
+  H3-01:
+    status: done
+    started_at: "2026-11-21T11:13:49-03:00"
+    completed_at: "2026-11-21T11:13:49-03:00"
+    evidence:
+      - build/runs/build-20261121-h3-project-storage/run.yaml
+      - build/runs/build-20261121-h3-project-storage/handoff.md
+      - schemas/v1/storage-layout.schema.json
+      - src/adapters/local/project-storage.mjs
+      - scripts/test-h3-01-project-storage.mjs
+      - docs/architecture/project-storage-layout.md
+    acceptance:
+      - A storage manifest identifies canonical, local, external, and regenerable artifact classes.
+      - Atomic writes preserve the prior file if validation fails.
+      - Storage classification rejects paths outside the declared project root.
+active_run_id: null
+active_work_item: null
+next_ready_item: H3-02
+last_updated_at: "2026-11-21T11:13:49-03:00"

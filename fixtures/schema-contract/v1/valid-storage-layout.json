@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "project_id": "fixture-project",
+  "harness_version": "0.1.0-dev",
+  "workspace_kind": "managed_target",
+  "canonical": ["project-manifest.yaml", "MEMORY.md", "LOG.md", "build/runs/"],
+  "local": [".harness-local/", "build/cache/", "build/backups/", "build/tmp/"],
+  "external": ["episodic-memory/", "trace-backend/", "model-provider/"],
+  "regenerable": ["build/cache/", "build/tmp/", "indexes/", "generated/"],
+  "configured_external_services": []
+}
