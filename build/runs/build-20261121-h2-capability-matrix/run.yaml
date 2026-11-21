@@ -1,0 +1,25 @@
+schema_version: 1
+run_id: build-20261121-h2-capability-matrix
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H2-08
+status: completed
+started_at: "2026-11-21T00:00:00-03:00"
+completed_at: "2026-11-21T00:00:00-03:00"
+objective: Make capability visibility explicit for the Master and every compatible specialist without assuming host tool inheritance.
+expected_outputs:
+  - src/application/capability-matrix.mjs
+  - scripts/test-h2-08-capability-matrix.mjs
+  - docs/architecture/capability-visibility.md
+acceptance_criteria:
+  - Every registered role has an explicit status for each required capability.
+  - Missing host exposure is unavailable rather than inherited.
+evidence:
+  - src/application/capability-matrix.mjs
+  - scripts/test-h2-08-capability-matrix.mjs
+  - docs/architecture/capability-visibility.md
+  - node scripts/test-h2-08-capability-matrix.mjs
+  - node src/composition/executor-cli.mjs capability-matrix
+limitations:
+  - No Codex host bridge inventory is attached; the baseline has no capabilities declared available.
+next_ready_item: H2-09

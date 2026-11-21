@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "project_states": ["uninitialized", "discovery_in_progress", "baseline_recorded", "waiting_for_request", "request_ready", "architecture_in_progress", "awaiting_architecture_approval", "architecture_baselined", "backlog_ready", "engineering_ready", "development_in_progress", "verification", "homologation_ready", "homologation_pending", "homologated", "gmud_pending", "gmud_authorized"],
+  "project_transitions": {
+    "uninitialized": ["discovery_in_progress"],
+    "discovery_in_progress": ["baseline_recorded"],
+    "baseline_recorded": ["waiting_for_request", "request_ready"],
+    "waiting_for_request": ["request_ready"],
+    "request_ready": ["architecture_in_progress"],
+    "architecture_in_progress": ["awaiting_architecture_approval"],
+    "awaiting_architecture_approval": ["architecture_baselined"],
+    "architecture_baselined": ["backlog_ready"],
+    "backlog_ready": ["engineering_ready"],
+    "engineering_ready": ["development_in_progress"],
+    "development_in_progress": ["verification"],
+    "verification": ["homologation_ready"],
+    "homologation_ready": ["homologation_pending"],
+    "homologation_pending": ["homologated"],
+    "homologated": ["gmud_pending"],
+    "gmud_pending": ["gmud_authorized"],
+    "gmud_authorized": []
+  },
+  "run_states": ["planned", "running", "paused", "needs_input", "failed", "cancelled", "completed"],
+  "run_transitions": {
+    "planned": ["running", "cancelled"],
+    "running": ["paused", "needs_input", "failed", "cancelled", "completed"],
+    "paused": ["running", "cancelled"],
+    "needs_input": ["running", "cancelled"],
+    "failed": [],
+    "cancelled": [],
+    "completed": []
+  },
+  "idempotency": {
+    "same_event_id": "return_existing_result_without_reapplying_effect",
+    "same_target_state": "record_noop_or_return_existing_transition",
+    "retry_after_failed_or_cancelled": "create_linked_new_run_or_delegation_attempt",
+    "architecture_reopen": "requires_new_approved_baseline_revision"
+  },
+  "forbidden": ["production_deployment", "implicit_architecture_approval", "implicit_homologation_approval", "implicit_gmud_approval"]
+}

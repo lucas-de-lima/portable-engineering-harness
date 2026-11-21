@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "event_format": "jsonl_append_only",
+  "required_event_fields": ["event_id", "event_type", "occurred_at", "actor", "run_id", "correlation_id", "payload_classification"],
+  "prohibited_payload_classes": ["secret"],
+  "redaction": {"credentials": "remove", "authentication_material": "remove", "sensitive_payload": "reference_or_summary_only"},
+  "canonical_retention": "versioned_until_superseded_by_product_policy",
+  "transient_retention": "remove_after_closed_run_and_recovery_window",
+  "correction": "append_rectifying_event_never_rewrite_prior_event"
+}

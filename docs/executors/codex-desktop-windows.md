@@ -2,7 +2,10 @@
 
 ## Status
 
-`selected_for_validation` — this is an initial adapter candidate, not a supported executor.
+`smoke_verified_with_gaps` — the synthetic H0-03 host probe observed the
+required delegation and recovery path. The executable adapter is available as
+a host-bridge contract; no Node process is claimed able to invoke Codex
+collaboration directly without that host bridge.
 
 ## Documentation evidence
 
@@ -46,3 +49,7 @@ The adapter advanced to `smoke_verified_with_gaps` after observing the required 
 - This Harness must not use same-context persona switching as a fallback for specialist delegation.
 - The actual Codex collaboration policy may restrict spawning unless a user explicitly requests delegation. Such a host policy is an observed adapter constraint and must be recorded, not worked around.
 - The documentation does not establish Windows support, exact client behavior, persistence, or security isolation for this specific installation.
+- The executable adapter at `src/adapters/codex-desktop/windows-executor.mjs`
+  accepts dispatch only after the bridge proves a separate context and matching
+  delegation identity. Its capability report truthfully says
+  `host_bridge_unavailable` when no bridge is attached.

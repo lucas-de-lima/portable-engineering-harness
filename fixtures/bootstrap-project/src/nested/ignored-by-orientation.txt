@@ -1,0 +1,1 @@
+This nested fixture must not appear in a one-level orientation result.

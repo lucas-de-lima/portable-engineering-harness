@@ -52,3 +52,99 @@
 - Confirmed that no direct provider, gateway, endpoint, model identifier, or credential is configured or claimed functional.
 - Interim behavior is safe and explicit: no direct provider calls; provider-dependent capabilities remain unconfigured.
 - Completion requires Lucas to choose the provider/model policy and allowed data classification.
+
+## 2026-11-20 — H0-05 completed: OmniRoute gateway and data policy
+
+- Lucas selected OmniRoute as the required gateway for all initial Harness model calls; direct provider calls are not an initial-release path.
+- The gateway must run locally on loopback until a separate deployment decision changes that topology.
+- Synthetic, public, internal and confidential material may be provided only when necessary, context-minimized and routed to an exact locally allowlisted upstream provider/model that permits the request's classification.
+- Secrets, credentials, authentication material and regulated data remain prohibited by default. Route fallback fails closed when no eligible allowlisted route exists.
+- No gateway, credential, endpoint or upstream provider/model has been configured; the integration is not claimed functional. A synthetic/public gateway smoke test remains required after a pinned, secret-backed local installation.
+
+## 2026-11-20 — H0-08 completed: initial build state frozen
+
+- Recorded the completed H0 baseline and its evidence in the source manifest and a durable run/handoff pair.
+- Preserved the distinction between an accepted gateway policy and an unconfigured, unproven provider integration.
+- Next ready item: `H1-01`, component architecture, process boundaries, configuration layout and dependency directions.
+
+## 2026-11-20 — H1-01 completed: reference architecture
+
+- Accepted a local-first TypeScript/Node.js ports-and-adapters architecture for the initial executable Harness.
+- Separated pure contracts and policy, application use cases, external adapters and host-specific composition/configuration.
+- Kept repository artifacts canonical and the selected executor/OmniRoute gateway outside the core behind explicit ports.
+- No provider, gateway, runtime dependency or target-project integration was installed. Next ready item: `H1-02`, schema and installation contracts.
+
+## 2026-11-20 — H1-02 completed: identity and installation schemas
+
+- Added versioned JSON Schema contracts for workspace identity, source build state, managed-target project manifests and installation records.
+- Added valid and deliberately invalid fixtures plus a dependency-free Node validator; all eight fixture cases and all JSON schema parses passed.
+- Documented migration/error policy and deferred the pinned full JSON-Schema engine to the executable dependency scaffold.
+- Next ready item: `H1-03`, agent/pipeline/run/event/evidence/provider contracts.
+
+## 2026-11-20 — H1-03 completed: execution contracts
+
+- Added the versioned execution-contract schema and contract map for agents, pipelines, runs, delegations, events, handoffs, evidence and providers.
+- Added valid and invalid execution fixtures; validation rejects an invalid provider status and invalid delegation attempt/status.
+- Next ready item: `H1-04`, project/run state machines and idempotency.
+
+## 2026-11-20 — H1 completed: enforceable core contracts
+
+- Added testable lifecycle state transitions, including idempotency and explicit blocks against skipping architecture, GMUD or production boundaries.
+- Added authority, event/redaction and compatibility policies; policy checks passed.
+- Added dependency-free TypeScript contracts for all required executor/provider/capability ports.
+- Next ready item: `H2-01`, executable Harness source entrypoints and bootstrapping.
+
+## 2026-11-20 — H2-01 completed: source and Codex build entrypoints
+
+- Reworked the source-root `AGENTS.md` into a concise, explicit `harness_build` entrypoint that routes agents to build state, durable run recovery, and the canonical blueprint plan.
+- Added the Codex Desktop/native-Windows entrypoint at `docs/executors/codex-desktop-windows/ENTRYPOINT.md`; it preserves known adapter constraints instead of assuming tool inheritance, parallelism, isolation, or nested delegation.
+- Recorded run evidence and handoff under `build/runs/build-20261120-h2-entrypoints/`.
+- No provider, model, target-system instance, or new executor integration was configured. Next ready item: `H2-02`.
+
+## 2026-11-20 — H2-02 completed: AI-first bootstrap and bounded discovery
+
+- Added an executor-neutral bootstrap protocol that makes the agent, not an installer or scanner, responsible for progressive discovery, evidence interpretation, approvals, and reporting.
+- Added a read-only, offline helper with two bounded operations: one-level orientation and explicitly requested file inspection. It preserves `OBSERVED`/`UNKNOWN` state and direct file hashes while refusing traversal outside the selected root.
+- Added a synthetic project fixture and automated checks for non-recursion, explicit paths, missing files, traversal rejection, metadata provenance, and a stable Harness reference when the CLI is called from a target project.
+- No target project was modified and no graph, memory, model, or provider integration is claimed. Next ready item: `H2-03`.
+
+## 2026-11-20 — H2-03 completed: workspace and work-mode resolution
+
+- Added a read-only resolver that combines operator intent, parsed manifest identity, Git-root verification, and observed timestamps.
+- Conflicts across Harness-source and managed-target modes return `needs_human_input`; absent, unverified, or time-inconsistent evidence returns `reconcile` rather than selecting a mode silently.
+- Exposed resolution via `bootstrap-cli.mjs resolve`, with tests for agreement, boundary conflict, absent Git root, missing manifest, invalid timestamp, and the local YAML identity subset.
+- The YAML subset is deliberately limited to top-level identity values; it is not represented as full configuration validation. Next ready item: `H2-04`.
+
+## 2026-11-20 — H2-04 completed: contextual instruction and artifact loading
+
+- Added a durable first-run loader that reads `AGENTS.md`, `MEMORY.md`, `LOG.md`, build state, the precise blueprint work item, and a handoff before work selection.
+- The loader rejects a request that differs from persisted `next_ready_item`; every returned artifact records path, byte count, modification time, and SHA-256.
+- Later task reads require explicit source-root-relative paths and reject traversal, missing, non-file, or oversized artifacts. Conversation transcripts and auxiliary providers are not recovery fallbacks.
+- Unit checks, H2-03 regression, and a real source/blueprint loader invocation passed. Next ready item: `H2-05`.
+
+## 2026-11-20 — H2-05 completed: Codex executor adapter and capability report
+
+- Added a Codex Desktop/native-Windows executor adapter with an explicit host-bridge boundary. Dispatch includes the delegation identity, role, objective, context references, write scope, attempt, and a required separate context.
+- The adapter accepts dispatch, wait, and cancellation only when the bridge returns matching delegation identity and explicit outcomes. With no bridge it returns `unavailable`; it never claims a simulated local call is a live delegated agent.
+- Added a machine-readable capability-report command and documentation that distinguish H0-03 observations from partial, unproven, and untested capabilities.
+- Verified H2-05 plus H2-03/H2-04 regressions and whitespace. Next ready item: `H2-06`, the role registry and delegation dispatch.
+
+## 2026-11-20 — H2-06 completed: role registry and bounded delegation dispatch
+
+- Added the release-1 bootstrap role registry: a management-only Master plus one bounded specialist for each architecture, engineering, backlog, and development pillar.
+- A delegation now requires a registered specialist, objective, non-empty explicit context references, attempt, the exact write scope, output contract, capability boundary, and escalation policy. The Master cannot dispatch itself as a specialist or widen the specialist's write scope.
+- Extended the Codex host envelope with the output/capability/escalation contract; unavailable host access remains `not_dispatched`.
+- Verified the H2-06 unit suite, H2 regressions, schema fixtures, and whitespace. Next ready item: `H2-07`.
+
+## 2026-11-21 — H2-07 completed: explicit delegation lifecycle and retries
+
+- Added an in-process lifecycle coordinator for registered delegation attempts. Dispatch, wait, timeout, cancel, and executor-adapter failures all resolve to explicit terminal states with structured reasons.
+- A retry is only allowed from `failed`, `timed_out`, `cancelled`, or `rejected`; it receives a new delegation ID, increments the attempt, links to the prior attempt, and cannot overwrite the original record.
+- Verified the new lifecycle suite plus H2-02 through H2-06 regressions, schema/policy checks, and `git diff --check`.
+- This is not yet durable canonical persistence: H3 will write attempt records and append-only events to run artifacts. Next ready item: `H2-08`.
+
+## 2026-11-21 — H2-08 completed: explicit role capability matrix
+
+- Added a role-by-role capability matrix for the Master and all registered specialists. A tool or provider is usable only when that exact role has an explicit `available` record with evidence.
+- The matrix distinguishes `available`, `unavailable`, `denied`, `stale`, and `unverified`; it does not assume tool inheritance between agents. The current no-host-bridge baseline truthfully reports all 15 declared capabilities as unavailable.
+- Added an `executor-cli.mjs capability-matrix` command, unit coverage, and architecture documentation. Verified H2 regressions, schema/policy checks, and whitespace. Next ready item: `H2-09`.

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "product_versioning": "semantic_versioning",
+  "schema_compatibility": {"read": [1], "write": 1, "unknown_major": "reject_with_unsupported_schema_version"},
+  "upgrade": {"requires": ["compatibility_check", "migration_plan", "local_backup", "upgrade_report"], "failure": "preserve_original_and_report"},
+  "rollback": {"allowed_when": "migration_has_not_committed_or_backup_is_compatible", "never": "silent_data_loss"},
+  "support_window": "current_release_and_previous_minor_within_same_major_until_explicitly_superseded"
+}

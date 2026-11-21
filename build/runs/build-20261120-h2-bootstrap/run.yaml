@@ -1,0 +1,26 @@
+schema_version: 1
+run_id: build-20261120-h2-bootstrap
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H2-02
+status: completed
+started_at: "2026-11-20T00:00:00-03:00"
+completed_at: "2026-11-20T00:00:00-03:00"
+objective: Implement an AI-first bootstrap protocol and read-only bounded discovery helpers.
+expected_outputs:
+  - docs/bootstrap/AI_FIRST_BOOTSTRAP.md
+  - src/application/ai-first-bootstrap.mjs
+  - src/adapters/local/bounded-discovery.mjs
+  - src/composition/bootstrap-cli.mjs
+  - scripts/test-h2-02-bootstrap.mjs
+acceptance_criteria:
+  - The agent can begin from a concise protocol before invoking a helper.
+  - Discovery helpers are explicit-path or single-level only, read-only, offline, and non-recursive.
+  - Facts carry observed or unknown state and file provenance; helpers make no architecture conclusion.
+evidence:
+  - scripts/test-h2-02-bootstrap.mjs
+  - fixtures/bootstrap-project/
+  - docs/bootstrap/AI_FIRST_BOOTSTRAP.md
+limitations:
+  - This increment does not install a managed-target instance or configure graph, memory, executor, or provider adapters.
+next_ready_item: H2-03

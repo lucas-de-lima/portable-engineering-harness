@@ -1,0 +1,12 @@
+schema_version: 1
+run_id: build-20261120-h1-events
+workspace_kind: harness_source
+work_mode: harness_build
+product_id: portable-engineering-harness
+phase_id: H1
+work_item_id: H1-06
+status: completed
+objective: Specify append-only logs/events, correlation, redaction and retention.
+evidence_refs: [schemas/v1/logging-policy.json, schemas/v1/execution-contracts.schema.json, docs/architecture/authority-and-event-policy.md]
+verification: [{command: node scripts/validate-h1-policy-contracts.mjs, result: passed}]
+next_ready_item: H1-07

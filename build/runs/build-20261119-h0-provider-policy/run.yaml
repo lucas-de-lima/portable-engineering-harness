@@ -5,18 +5,23 @@ work_mode: harness_build
 product_id: portable-engineering-harness
 phase_id: H0
 work_item_id: H0-05
-status: needs_decision
+status: policy_accepted_pending_gateway_smoke
 started_at: "2026-11-19T00:00:00-03:00"
-objective: Define the initial direct provider/model and permitted data classification without committing credentials.
+objective: Define the initial model-gateway policy and permitted data classification without committing credentials.
 evidence_refs:
   - docs/decisions/ADR-0002-provider-and-data-policy.md
 observed_state:
-  direct_provider: unconfigured
+  direct_provider: intentionally_not_used_in_initial_release_path
   gateway: unconfigured
   credentials: absent_from_repository
-required_human_decision:
-  - Direct provider/model or approved selection policy.
-  - Maximum data classification the provider may receive.
-  - Explicit retention/processing acceptance and fallback policy.
-safe_interim_policy: No direct provider call; provider-dependent capability status remains unconfigured.
-next_action: Record Lucas decision, then validate one minimal synthetic/public provider call under the chosen policy.
+accepted_policy:
+  gateway_id: omniroute
+  all_model_calls_via_gateway: true
+  gateway_topology: local_loopback_until_separately_approved
+  data_classes: [synthetic, public, internal, confidential]
+  prohibited_by_default: [secrets, credentials, authentication_material, regulated]
+  context_rule: minimum_necessary_with_explicit_scope_and_budget
+  route_rule: exact_upstream_provider_model_must_be_locally_allowlisted_for_data_class
+  fallback: fail_closed_when_no_eligible_allowlisted_route_exists
+safe_interim_policy: No model call until a locally configured OmniRoute gateway passes a synthetic/public smoke test.
+next_action: Install and configure a pinned local OmniRoute gateway with a secret-backed upstream route, then validate one minimal synthetic/public call and record provenance, usage and retention limitations.

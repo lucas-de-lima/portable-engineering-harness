@@ -1,0 +1,53 @@
+const allowedPillars = new Set(["architecture", "engineering", "backlog", "development", "cross_cutting"]);
+const allowedWriteScopes = new Set(["read_only", "assigned_write", "isolated_workspace"]);
+
+export class RoleRegistryError extends Error {
+  constructor(code, message) { super(message); this.name = "RoleRegistryError"; this.code = code; }
+}
+
+const initialRoles = Object.freeze([
+  { roleId: "master", pillar: "cross_cutting", mission: "Coordinate work, preserve authority boundaries, and synthesize evidence without impersonating a specialist.", allowedCapabilities: ["delegation.dispatch", "delegation.wait", "artifact.read", "artifact.append_event"], writeScope: "assigned_write", outputContract: ["coordination_summary", "delegation_records", "handoff"], escalationPolicy: "Escalate reserved authority decisions to Lucas; never approve architecture, homologation, GMUD, or production." },
+  { roleId: "architecture-specialist", pillar: "architecture", mission: "Analyze constraints and alternatives with evidence; propose but never approve an architecture baseline.", allowedCapabilities: ["artifact.read", "code_structure.query", "cross_artifact.query"], writeScope: "read_only", outputContract: ["architecture_evidence", "alternatives_or_needs_input"], escalationPolicy: "Escalate baseline approval or reopening to Lucas through the Master." },
+  { roleId: "engineering-specialist", pillar: "engineering", mission: "Derive technical contracts and identify implementation impact from an approved scope.", allowedCapabilities: ["artifact.read", "code_structure.query", "cross_artifact.query"], writeScope: "read_only", outputContract: ["engineering_assessment", "compatibility_risks"], escalationPolicy: "Escalate architecture conflicts to the architecture pillar through the Master." },
+  { roleId: "backlog-specialist", pillar: "backlog", mission: "Decompose approved work into bounded backlog artifacts and acceptance criteria.", allowedCapabilities: ["artifact.read", "project_memory.recall"], writeScope: "read_only", outputContract: ["backlog_proposal", "acceptance_criteria"], escalationPolicy: "Escalate ambiguity or scope changes to the Master." },
+  { roleId: "development-specialist", pillar: "development", mission: "Implement an explicitly assigned, approved scope with independent evidence and no production deployment.", allowedCapabilities: ["artifact.read", "artifact.write", "test.run"], writeScope: "assigned_write", outputContract: ["change_set", "test_evidence", "limitations"], escalationPolicy: "Escalate authority, scope, or failing-verification blockers to the Master." },
+]);
+
+function validateRole(role) {
+  if (!role || typeof role.roleId !== "string" || !/^[a-z][a-z0-9-]*$/.test(role.roleId)) throw new RoleRegistryError("role_id_invalid", "role_id_must_be_lowercase_kebab_case");
+  if (!allowedPillars.has(role.pillar) || !allowedWriteScopes.has(role.writeScope) || typeof role.mission !== "string" || role.mission === "") throw new RoleRegistryError("role_manifest_invalid", `role_manifest_invalid:${role.roleId}`);
+  for (const key of ["allowedCapabilities", "outputContract"]) if (!Array.isArray(role[key]) || role[key].length === 0) throw new RoleRegistryError("role_manifest_invalid", `role_${key}_required:${role.roleId}`);
+  if (typeof role.escalationPolicy !== "string" || role.escalationPolicy === "") throw new RoleRegistryError("role_manifest_invalid", `role_escalation_policy_required:${role.roleId}`);
+}
+
+export function createRoleRegistry(roles = initialRoles) {
+  const records = new Map();
+  for (const role of roles) {
+    validateRole(role);
+    if (records.has(role.roleId)) throw new RoleRegistryError("role_id_duplicate", `role_id_duplicate:${role.roleId}`);
+    records.set(role.roleId, Object.freeze({ ...role, allowedCapabilities: Object.freeze([...role.allowedCapabilities]), outputContract: Object.freeze([...role.outputContract]) }));
+  }
+  if (!records.has("master")) throw new RoleRegistryError("master_role_required", "master_role_required");
+  return Object.freeze({ get(roleId) { return records.get(roleId) ?? null; }, list() { return [...records.values()]; } });
+}
+
+export function createDelegationRequest({ registry, requestedBy = "master", delegationId, runId, stageId, roleId, objective, contextRefs, writeScope, attempt = 1 } = {}) {
+  if (!registry || typeof registry.get !== "function") throw new RoleRegistryError("role_registry_required", "role_registry_required");
+  if (requestedBy !== "master") throw new RoleRegistryError("delegation_requester_denied", "only_master_may_create_specialist_delegation");
+  const role = registry.get(roleId);
+  if (!role || role.roleId === "master") throw new RoleRegistryError("delegation_role_invalid", "delegation_requires_registered_specialist_role");
+  for (const [key, value] of Object.entries({ delegationId, runId, stageId, objective })) if (typeof value !== "string" || value.trim() === "") throw new RoleRegistryError("delegation_request_invalid", `delegation_${key}_required`);
+  if (!Array.isArray(contextRefs) || contextRefs.length === 0 || contextRefs.some((ref) => typeof ref !== "string" || ref.trim() === "")) throw new RoleRegistryError("delegation_context_required", "delegation_requires_explicit_context_references");
+  if (writeScope !== role.writeScope) throw new RoleRegistryError("delegation_write_scope_denied", `delegation_write_scope_must_match_role:${role.roleId}`);
+  if (!Number.isInteger(attempt) || attempt < 1) throw new RoleRegistryError("delegation_attempt_invalid", "delegation_attempt_must_be_positive_integer");
+  return Object.freeze({ delegationId, runId, stageId, agentRoleId: role.roleId, objective, contextRefs: Object.freeze([...contextRefs]), writeScope, attempt, outputContract: role.outputContract, capabilityBoundary: role.allowedCapabilities, escalationPolicy: role.escalationPolicy });
+}
+
+export async function dispatchDelegation({ executor, delegation } = {}) {
+  if (!executor || typeof executor.dispatch !== "function") throw new RoleRegistryError("executor_required", "executor_dispatch_required");
+  if (!delegation?.delegationId || !Array.isArray(delegation.outputContract)) throw new RoleRegistryError("delegation_contract_invalid", "delegation_must_be_created_by_role_registry");
+  const dispatch = await executor.dispatch(delegation);
+  return Object.freeze({ delegation, dispatch, disposition: dispatch.status === "ok" ? "dispatched" : "not_dispatched" });
+}
+
+export const INITIAL_ROLES = initialRoles;

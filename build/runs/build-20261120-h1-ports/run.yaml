@@ -1,0 +1,12 @@
+schema_version: 1
+run_id: build-20261120-h1-ports
+workspace_kind: harness_source
+work_mode: harness_build
+product_id: portable-engineering-harness
+phase_id: H1
+work_item_id: H1-07
+status: completed
+objective: Define capability/provider and executor interfaces plus a normalized result envelope.
+evidence_refs: [src/domain/contracts.ts, src/ports/index.ts, docs/architecture/reference-architecture.md]
+verification: [{command: rg exported port interfaces src/ports/index.ts, result: passed}]
+next_ready_item: H1-08

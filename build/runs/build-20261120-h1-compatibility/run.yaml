@@ -1,0 +1,12 @@
+schema_version: 1
+run_id: build-20261120-h1-compatibility
+workspace_kind: harness_source
+work_mode: harness_build
+product_id: portable-engineering-harness
+phase_id: H1
+work_item_id: H1-08
+status: completed
+objective: Define product/config/artifact compatibility, upgrade and rollback rules.
+evidence_refs: [schemas/v1/compatibility-policy.json, schemas/v1/README.md, docs/architecture/authority-and-event-policy.md]
+verification: [{command: node scripts/validate-h1-policy-contracts.mjs, result: passed}]
+next_ready_item: H2-01

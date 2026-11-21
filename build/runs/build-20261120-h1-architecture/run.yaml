@@ -1,0 +1,24 @@
+schema_version: 1
+run_id: build-20261120-h1-architecture
+workspace_kind: harness_source
+work_mode: harness_build
+product_id: portable-engineering-harness
+phase_id: H1
+work_item_id: H1-01
+status: completed
+started_at: "2026-11-20T00:00:00-03:00"
+completed_at: "2026-11-20T00:00:00-03:00"
+objective: Define the release-1 component architecture, process/configuration boundaries and dependency direction before schemas or integrations are implemented.
+evidence_refs:
+  - docs/architecture/reference-architecture.md
+  - docs/decisions/ADR-0003-reference-architecture-and-boundaries.md
+  - docs/decisions/ADR-0001-release-1-executor-scope.md
+  - docs/decisions/ADR-0002-provider-and-data-policy.md
+decisions:
+  reference_implementation: typescript_on_supported_node_lts
+  architecture_style: local_first_ports_and_adapters
+  canonical_state: repository_backed_artifacts
+  model_path: omniroute_local_loopback_gateway_only
+  direct_provider_path: deferred
+  remote_integrations: adapter_boundaries_only_until_configured_and_smoke_verified
+next_ready_item: H1-02

@@ -1,0 +1,25 @@
+schema_version: 1
+run_id: build-20261120-h2-context-loader
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H2-04
+status: completed
+started_at: "2026-11-20T00:00:00-03:00"
+objective: Load durable entry instructions and task-scoped artifacts without relying on a conversation transcript.
+expected_outputs:
+  - src/application/instruction-context.mjs
+  - src/adapters/local/context-artifacts.mjs
+  - docs/architecture/contextual-instruction-loading.md
+  - scripts/test-h2-04-context-loader.mjs
+acceptance_criteria:
+  - The initial loader reads AGENTS.md, MEMORY.md, LOG.md, build state, the matching plan item, and the latest handoff.
+  - Later task lookups read only explicit artifact references within an approved root.
+  - Every returned artifact has a path, size, and SHA-256 provenance record.
+completed_at: "2026-11-20T00:00:00-03:00"
+evidence:
+  - scripts/test-h2-04-context-loader.mjs (passed)
+  - scripts/test-h2-03-workspace-resolution.mjs (passed regression)
+  - initial loader invocation against real source and canonical blueprint (passed)
+limitations:
+  - The loader reads local repository artifacts only; it does not invoke auxiliary memory providers.
+next_ready_item: H2-05

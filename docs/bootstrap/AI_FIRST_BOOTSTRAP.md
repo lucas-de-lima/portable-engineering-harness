@@ -1,0 +1,29 @@
+# AI-first project bootstrap
+
+Use this document when an operator asks a compatible coding agent to onboard a repository with the Portable Engineering Harness. It is executor-neutral.
+
+## Start with the agent, not an installer
+
+State that you will lead discovery progressively. First establish the repository root, Git state, uncommitted work, and whether the operator permits creation of `.harness/` and thin native instruction pointers. Do not overwrite files or run an installer before this conversation happens.
+
+Classify each material claim as `OBSERVED`, `INFERRED`, `CONFIRMED`, or `UNKNOWN`, and cite the file, command, or operator response that supports it. Directory names, graph edges, and model output are never sufficient on their own to confirm architecture.
+
+## Progressive discovery
+
+1. Use native agent tools for the smallest useful orientation: root files, README, existing instructions, Git status, and likely manifests.
+2. Choose the next files or harmless commands based on that evidence. Read only relevant manifests and representative source/test paths; do not scan all source files.
+3. Decide explicitly whether structural intelligence would help. If so, explain the scope, coverage, revision, ignored paths, and limitations before running a provider.
+4. Propose the project profile, architecture evidence, glossary, conventions, and integration state. Ask before creating project files or native pointers.
+5. Validate any accepted writes and report evidence, assumptions, unknowns, configured/unconfigured integrations, and the next action.
+
+## Optional bounded helper
+
+`src/composition/bootstrap-cli.mjs` is an inspectable helper, not an installer:
+
+```powershell
+node <harness-root>/src/composition/bootstrap-cli.mjs brief
+node <harness-root>/src/composition/bootstrap-cli.mjs orient --root <project-root>
+node <harness-root>/src/composition/bootstrap-cli.mjs inspect --root <project-root> --path package.json
+```
+
+`orient` lists one directory level and identifies only candidate names. `inspect` reads only explicit, root-relative regular files up to 128 KiB and emits hashes plus bounded package metadata. Both commands are read-only, non-recursive, and offline. The agent interprets the output; neither command creates a profile, chooses an architecture, installs dependencies, executes project code, or uploads data.

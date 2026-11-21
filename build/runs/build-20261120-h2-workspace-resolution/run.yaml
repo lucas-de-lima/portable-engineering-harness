@@ -1,0 +1,25 @@
+schema_version: 1
+run_id: build-20261120-h2-workspace-resolution
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H2-03
+status: completed
+started_at: "2026-11-20T00:00:00-03:00"
+completed_at: "2026-11-20T00:00:00-03:00"
+objective: Resolve workspace identity and invocation mode without silent cross-boundary routing.
+expected_outputs:
+  - src/application/workspace-resolution.mjs
+  - src/adapters/local/workspace-evidence.mjs
+  - docs/architecture/workspace-resolution.md
+  - scripts/test-h2-03-workspace-resolution.mjs
+acceptance_criteria:
+  - Prompt, manifest, Git root, and timestamp signals are evaluated explicitly.
+  - Source/target conflicts require human input; missing or stale evidence requires reconciliation.
+  - Resolver runs read-only and surfaces a stable structured result from the CLI.
+evidence:
+  - scripts/test-h2-03-workspace-resolution.mjs
+  - fixtures/workspace-resolution/source-manifest.yaml
+  - docs/architecture/workspace-resolution.md
+limitations:
+  - Local YAML parsing is intentionally limited to top-level identity scalars; full untrusted configuration validation remains a later runtime concern.
+next_ready_item: H2-04

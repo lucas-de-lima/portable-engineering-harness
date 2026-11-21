@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "policy_id": "release-1-authority-policy",
+  "actors": ["lucas", "master", "specialist", "deterministic_helper", "external_approver"],
+  "rules": [
+    {"action": "propose_architecture", "allowed": ["specialist", "master"], "requires_evidence": true},
+    {"action": "approve_architecture_baseline", "allowed": ["lucas"], "requires_evidence": true},
+    {"action": "reopen_architecture", "allowed": ["lucas"], "requires_evidence": true},
+    {"action": "write_assigned_artifact", "allowed": ["specialist", "master", "deterministic_helper"], "requires_assigned_scope": true},
+    {"action": "promote_project_pipeline", "allowed": ["lucas"], "requires_evidence": true},
+    {"action": "record_homologation", "allowed": ["external_approver"], "requires_evidence": true},
+    {"action": "record_gmud_authorization", "allowed": ["external_approver"], "requires_evidence": true},
+    {"action": "deploy_production", "allowed": [], "requires_evidence": true}
+  ],
+  "enforcement": {"policy_engine": "must_reject_unauthorized_action_before_adapter_invocation", "prompt_is_not_enforcement": true, "denial_code": "authority_denied"}
+}

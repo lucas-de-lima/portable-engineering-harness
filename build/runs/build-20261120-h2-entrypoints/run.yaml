@@ -1,0 +1,22 @@
+schema_version: 1
+run_id: build-20261120-h2-entrypoints
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H2-01
+status: completed
+started_at: "2026-11-20T00:00:00-03:00"
+completed_at: "2026-11-20T00:00:00-03:00"
+objective: Create unambiguous source-root and Codex executor build entrypoints.
+expected_outputs:
+  - AGENTS.md
+  - docs/executors/codex-desktop-windows/ENTRYPOINT.md
+acceptance_criteria:
+  - An agent receives an explicit harness_build instruction at repository root.
+  - Short instructions point to build state, run recovery, and the canonical build plan.
+  - The Codex entrypoint declares adapter limits rather than assuming unsupported capabilities.
+evidence:
+  - AGENTS.md
+  - docs/executors/codex-desktop-windows/ENTRYPOINT.md
+limitations:
+  - This work creates instructions only; it does not configure a provider or add an executor integration.
+next_ready_item: H2-02

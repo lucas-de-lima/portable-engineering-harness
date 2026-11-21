@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import { createCodexDesktopWindowsExecutorAdapter } from "../src/adapters/codex-desktop/windows-executor.mjs";
+import { createDelegationRequest, createRoleRegistry, dispatchDelegation, RoleRegistryError } from "../src/application/role-registry.mjs";
+
+const registry = createRoleRegistry();
+assert.equal(registry.list().length, 5);
+const delegation = createDelegationRequest({ registry, delegationId: "delegation-role-test", runId: "run-role-test", stageId: "architecture.discover", roleId: "architecture-specialist", objective: "Assess the supplied architecture evidence.", contextRefs: ["docs/evidence.md"], writeScope: "read_only" });
+assert.deepEqual(delegation.outputContract, ["architecture_evidence", "alternatives_or_needs_input"]);
+assert.throws(() => createDelegationRequest({ registry, delegationId: "bad", runId: "run", stageId: "stage", roleId: "architecture-specialist", objective: "bad", contextRefs: [], writeScope: "read_only" }), (error) => error instanceof RoleRegistryError && error.code === "delegation_context_required");
+assert.throws(() => createDelegationRequest({ registry, delegationId: "bad", runId: "run", stageId: "stage", roleId: "architecture-specialist", objective: "bad", contextRefs: ["ref"], writeScope: "assigned_write" }), (error) => error.code === "delegation_write_scope_denied");
+const seen = [];
+const executor = createCodexDesktopWindowsExecutorAdapter({ bridge: { async dispatch(envelope) { seen.push(envelope); return { delegationId: envelope.delegationId, executorSessionId: "host-role-test", separateContext: true }; }, async wait() { throw new Error("not used"); }, async cancel() { throw new Error("not used"); } } });
+const result = await dispatchDelegation({ executor, delegation });
+assert.equal(result.disposition, "dispatched");
+assert.deepEqual(seen[0].outputContract, delegation.outputContract);
+assert.deepEqual(seen[0].capabilityBoundary, delegation.capabilityBoundary);
+const unavailable = await dispatchDelegation({ executor: createCodexDesktopWindowsExecutorAdapter(), delegation });
+assert.equal(unavailable.disposition, "not_dispatched");
+assert.equal(unavailable.dispatch.status, "unavailable");
+console.log("H2-06 role registry and delegation dispatch tests passed.");

@@ -1,0 +1,26 @@
+schema_version: 1
+run_id: build-20261120-h0-freeze
+workspace_kind: harness_source
+work_mode: harness_build
+product_id: portable-engineering-harness
+phase_id: H0
+work_item_id: H0-08
+status: completed
+started_at: "2026-11-20T00:00:00-03:00"
+completed_at: "2026-11-20T00:00:00-03:00"
+objective: Freeze the initial build backlog/state after the required H0 identity, executor, platform, storage, adapter-scope and gateway/data-policy decisions.
+evidence_refs:
+  - harness-build.yaml
+  - docs/decisions/ADR-0001-release-1-executor-scope.md
+  - docs/decisions/ADR-0002-provider-and-data-policy.md
+  - M:\Projetos\portable-engineering-harness-blueprint-v1.0.0\engineering-harness-blueprint\24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
+frozen_state:
+  release_state: pre_release
+  reference_executor: codex_desktop_native_windows
+  supported_release_1_executor_adapters: 1
+  model_gateway: omniroute_local_loopback_required
+  allowed_project_data_classes: [synthetic, public, internal, confidential]
+  prohibited_by_default: [secrets, credentials, authentication_material, regulated]
+  provider_integration_state: unconfigured_not_functional
+next_ready_item: H1-01
+next_action: Define the component architecture, process boundaries, configuration layout and dependency directions without installing an unpinned provider.

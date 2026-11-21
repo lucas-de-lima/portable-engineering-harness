@@ -12,8 +12,8 @@ blueprint:
   package: portable-engineering-harness-blueprint
   package_version: 1.0.0
   active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
-active_run_id: build-20261119-h0-provider-policy
-active_work_item: H0-05
+active_run_id: null
+active_work_item: null
 work_items:
   H0-01:
     status: done
@@ -76,13 +76,191 @@ work_items:
     acceptance:
       - Release 1 executor scope and extension rule are recorded.
   H0-05:
-    status: needs_decision
+    status: done
     started_at: "2026-11-19T00:00:00-03:00"
+    completed_at: "2026-11-20T00:00:00-03:00"
     evidence:
       - docs/decisions/ADR-0002-provider-and-data-policy.md
       - build/runs/build-20261119-h0-provider-policy/run.yaml
       - build/runs/build-20261119-h0-provider-policy/handoff.md
-    blocked_by:
-      - Lucas decision on initial provider/model and permitted data classification.
-next_ready_item: H0-05
-last_updated_at: "2026-11-19T00:00:00-03:00"
+    acceptance:
+      - All initial Harness model calls use a local OmniRoute gateway.
+      - The gateway policy permits synthetic, public, internal and confidential material only through an explicitly eligible local upstream-route allowlist.
+      - Secrets, credentials, authentication material and regulated data remain prohibited by default.
+  H0-08:
+    status: done
+    started_at: "2026-11-20T00:00:00-03:00"
+    completed_at: "2026-11-20T00:00:00-03:00"
+    evidence:
+      - build/runs/build-20261120-h0-freeze/run.yaml
+      - build/runs/build-20261120-h0-freeze/handoff.md
+      - docs/decisions/ADR-0001-release-1-executor-scope.md
+      - docs/decisions/ADR-0002-provider-and-data-policy.md
+    acceptance:
+      - H0 decisions, evidence and open operational validations are frozen in the source manifest.
+      - The next build item is selected without claiming an uninstalled provider integration is functional.
+  H1-01:
+    status: done
+    started_at: "2026-11-20T00:00:00-03:00"
+    completed_at: "2026-11-20T00:00:00-03:00"
+    evidence:
+      - docs/architecture/reference-architecture.md
+      - docs/decisions/ADR-0003-reference-architecture-and-boundaries.md
+      - build/runs/build-20261120-h1-architecture/run.yaml
+      - build/runs/build-20261120-h1-architecture/handoff.md
+    acceptance:
+      - Component, process, configuration and dependency boundaries are explicit.
+      - External integrations are reachable only through replaceable ports/adapters.
+  H1-02:
+    status: done
+    started_at: "2026-11-20T00:00:00-03:00"
+    completed_at: "2026-11-20T00:00:00-03:00"
+    evidence:
+      - schemas/v1/
+      - fixtures/schema-contract/v1/
+      - scripts/validate-h1-02-fixtures.mjs
+      - docs/decisions/ADR-0004-schema-format-and-migration-policy.md
+      - build/runs/build-20261120-h1-schema-foundation/run.yaml
+      - build/runs/build-20261120-h1-schema-foundation/handoff.md
+    acceptance:
+      - Source and managed-target identities use versioned contracts with valid and invalid fixtures.
+      - Schema-version incompatibility and identity violations have explicit failure codes.
+  H1-03:
+    status: done
+    started_at: "2026-11-20T00:00:00-03:00"
+    completed_at: "2026-11-20T00:00:00-03:00"
+    evidence:
+      - schemas/v1/execution-contracts.schema.json
+      - docs/architecture/execution-contract-map.md
+      - docs/decisions/ADR-0005-execution-artifact-contracts.md
+      - build/runs/build-20261120-h1-execution-contracts/run.yaml
+      - build/runs/build-20261120-h1-execution-contracts/handoff.md
+    acceptance:
+      - Execution, recovery, evidence and provider artifacts have versioned contracts.
+      - Delegation and provider status cannot be represented as implicit success.
+  H1-04:
+    status: done
+    evidence: [schemas/v1/state-machine-policy.json, docs/architecture/state-machines.md, build/runs/build-20261120-h1-state-machine/run.yaml]
+  H1-05:
+    status: done
+    evidence: [schemas/v1/authority-policy.json, docs/architecture/authority-and-event-policy.md, build/runs/build-20261120-h1-authority/run.yaml]
+  H1-06:
+    status: done
+    evidence: [schemas/v1/logging-policy.json, build/runs/build-20261120-h1-events/run.yaml]
+  H1-07:
+    status: done
+    evidence: [src/domain/contracts.ts, src/ports/index.ts, build/runs/build-20261120-h1-ports/run.yaml]
+  H1-08:
+    status: done
+    evidence: [schemas/v1/compatibility-policy.json, build/runs/build-20261120-h1-compatibility/run.yaml]
+  H2-01:
+    status: done
+    started_at: "2026-11-20T00:00:00-03:00"
+    completed_at: "2026-11-20T00:00:00-03:00"
+    evidence:
+      - AGENTS.md
+      - docs/executors/codex-desktop-windows/ENTRYPOINT.md
+      - build/runs/build-20261120-h2-entrypoints/run.yaml
+      - build/runs/build-20261120-h2-entrypoints/handoff.md
+    acceptance:
+      - Root guidance gives an unambiguous harness_build message.
+      - Executor entrypoint routes Codex sessions to build state and the plan.
+  H2-02:
+    status: done
+    started_at: "2026-11-20T00:00:00-03:00"
+    completed_at: "2026-11-20T00:00:00-03:00"
+    evidence:
+      - docs/bootstrap/AI_FIRST_BOOTSTRAP.md
+      - src/application/ai-first-bootstrap.mjs
+      - src/adapters/local/bounded-discovery.mjs
+      - src/composition/bootstrap-cli.mjs
+      - scripts/test-h2-02-bootstrap.mjs
+      - build/runs/build-20261120-h2-bootstrap/run.yaml
+      - build/runs/build-20261120-h2-bootstrap/handoff.md
+    acceptance:
+      - Bootstrap starts with the agent and preserves provenance for bounded discovery facts.
+      - Helpers are read-only, offline, non-recursive, and cannot make onboarding decisions.
+  H2-03:
+    status: done
+    started_at: "2026-11-20T00:00:00-03:00"
+    completed_at: "2026-11-20T00:00:00-03:00"
+    evidence:
+      - src/application/workspace-resolution.mjs
+      - src/adapters/local/workspace-evidence.mjs
+      - docs/architecture/workspace-resolution.md
+      - scripts/test-h2-03-workspace-resolution.mjs
+      - build/runs/build-20261120-h2-workspace-resolution/run.yaml
+      - build/runs/build-20261120-h2-workspace-resolution/handoff.md
+    acceptance:
+      - Prompt, manifest, Git root, and timestamp evidence are explicitly reconciled.
+      - Source-to-target conflicts require human input instead of implicit routing.
+  H2-04:
+    status: done
+    started_at: "2026-11-20T00:00:00-03:00"
+    completed_at: "2026-11-20T00:00:00-03:00"
+    evidence:
+      - src/application/instruction-context.mjs
+      - src/adapters/local/context-artifacts.mjs
+      - docs/architecture/contextual-instruction-loading.md
+      - scripts/test-h2-04-context-loader.mjs
+      - build/runs/build-20261120-h2-context-loader/run.yaml
+      - build/runs/build-20261120-h2-context-loader/handoff.md
+    acceptance:
+      - First-run context reads durable instructions, state, matching plan item, and handoff before work selection.
+      - Later task reads use explicit approved-root references and preserve artifact provenance.
+  H2-05:
+    status: done
+    started_at: "2026-11-20T00:00:00-03:00"
+    completed_at: "2026-11-20T00:00:00-03:00"
+    evidence:
+      - build/runs/build-20261120-h2-executor-adapter/run.yaml
+      - build/runs/build-20261120-h2-executor-adapter/handoff.md
+      - src/adapters/codex-desktop/windows-executor.mjs
+      - src/application/executor-capability-report.mjs
+      - scripts/test-h2-05-executor-adapter.mjs
+    acceptance:
+      - Dispatch requires a matching delegation identity and a host receipt proving a separate context.
+      - Terminal outcomes and cancellation remain explicitly associated with the originating delegation.
+      - Capability reporting preserves observed and unverified states without fabricating live host access.
+  H2-06:
+    status: done
+    started_at: "2026-11-20T00:00:00-03:00"
+    completed_at: "2026-11-20T00:00:00-03:00"
+    evidence:
+      - build/runs/build-20261120-h2-role-registry/run.yaml
+      - build/runs/build-20261120-h2-role-registry/handoff.md
+      - src/application/role-registry.mjs
+      - scripts/test-h2-06-role-registry.mjs
+    acceptance:
+      - Specialist dispatches include identity, objective, context references, output contract, and own write scope.
+      - The Master coordinates without impersonating a specialist or widening authority.
+      - Unavailable executor access remains explicit.
+  H2-07:
+    status: done
+    started_at: "2026-11-21T00:00:00-03:00"
+    completed_at: "2026-11-21T00:00:00-03:00"
+    evidence:
+      - src/application/delegation-lifecycle.mjs
+      - scripts/test-h2-07-delegation-lifecycle.mjs
+      - docs/architecture/delegation-lifecycle.md
+      - build/runs/build-20261121-h2-delegation-lifecycle/run.yaml
+      - build/runs/build-20261121-h2-delegation-lifecycle/handoff.md
+    acceptance:
+      - Every dispatch, wait, timeout, cancellation, and adapter failure has an explicit terminal attempt state.
+      - A retry creates a new linked attempt and retains the original terminal attempt unchanged.
+  H2-08:
+    status: done
+    started_at: "2026-11-21T00:00:00-03:00"
+    completed_at: "2026-11-21T00:00:00-03:00"
+    evidence:
+      - src/application/capability-matrix.mjs
+      - scripts/test-h2-08-capability-matrix.mjs
+      - docs/architecture/capability-visibility.md
+      - src/composition/executor-cli.mjs
+      - build/runs/build-20261121-h2-capability-matrix/run.yaml
+      - build/runs/build-20261121-h2-capability-matrix/handoff.md
+    acceptance:
+      - The Master and every registered specialist have an explicit per-capability status.
+      - Missing host exposure is unavailable rather than assumed inherited.
+next_ready_item: H2-09
+last_updated_at: "2026-11-21T00:00:00-03:00"

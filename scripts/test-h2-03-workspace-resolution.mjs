@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { promisify } from "node:util";
+import { resolveWorkspace } from "../src/application/workspace-resolution.mjs";
+import { parseIdentityYaml } from "../src/adapters/local/workspace-evidence.mjs";
+
+const manifest = parseIdentityYaml(await readFile(resolve(import.meta.dirname, "../fixtures/workspace-resolution/source-manifest.yaml"), "utf8"));
+const execFileAsync = promisify(execFile);
+const resolved = resolveWorkspace({ requestedMode: "harness_build", manifest, git: { root: true }, timestamps: { manifestUpdatedAt: "2026-11-20T00:00:00Z", observedAt: "2026-11-20T01:00:00Z" } });
+assert.deepEqual([resolved.disposition, resolved.workspaceKind, resolved.workMode], ["resolved", "harness_source", "harness_build"]);
+assert.equal(resolveWorkspace({ requestedMode: "target_delivery", manifest, git: { root: true } }).code, "workspace_identity_conflict");
+assert.equal(resolveWorkspace({ manifest, git: { root: false } }).code, "git_root_unverified");
+assert.equal(resolveWorkspace({ requestedMode: "harness_build", git: { root: true } }).code, "manifest_missing");
+assert.equal(resolveWorkspace({ manifest, git: { root: true }, timestamps: { manifestUpdatedAt: "2026-11-21T00:00:00Z", observedAt: "2026-11-20T00:00:00Z" } }).code, "manifest_timestamp_in_future");
+assert.equal(parseIdentityYaml("  nested: ignored\nworkspace_kind: managed_target\ntarget_work_mode: target_discovery\n").workspace_kind, "managed_target");
+const sourceRoot = resolve(import.meta.dirname, "..");
+const cli = await execFileAsync(process.execPath, [resolve(sourceRoot, "src/composition/bootstrap-cli.mjs"), "resolve", "--root", sourceRoot, "--requested-mode", "harness_build"]);
+assert.equal(JSON.parse(cli.stdout).disposition, "resolved");
+console.log("H2-03 workspace resolution tests passed.");

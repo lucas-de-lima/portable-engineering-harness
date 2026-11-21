@@ -1,12 +1,30 @@
-# Portable Engineering Harness — Source Repository Guidance
+# Portable Engineering Harness — `harness_build`
 
-This repository is the source code of the Portable Engineering Harness. Until a release-readiness decision is recorded, work here builds or verifies the Harness; it does not develop a target system.
+You are building the Portable Engineering Harness itself. This is a
+`workspace_kind=harness_source` repository and the default work mode is
+`harness_build`; it is not a managed target system.
 
-## Required start sequence
+## Start here
 
-1. Read `harness-build.yaml`, `MEMORY.md`, `LOG.md`, and the active run handoff.
-2. Read the referenced build-plan item and supporting blueprint artifacts in the canonical blueprint location recorded in `harness-build.yaml`.
-3. Confirm `workspace_kind=harness_source` and select only the next unblocked work item.
-4. Record a run before writing; update `MEMORY.md` and append an outcome to `LOG.md` at every completed checkpoint.
+1. Read this `AGENTS.md`, then `MEMORY.md` and `LOG.md`; these are mandatory
+   durable entrypoints, not optional background material.
+2. Read `harness-build.yaml` to recover identity, active work, and the next ready item, then the latest relevant `build/runs/*/handoff.md`.
+3. Read the matching item in the blueprint build plan identified by
+   `harness-build.yaml` before changing code or state.
+4. Create a durable run record before writing. At completion, update the build
+   state, `MEMORY.md`, `LOG.md`, and the run handoff with evidence and the next
+   ready item.
 
-Never claim a provider or executor integration is functional without an observed, recorded smoke test. Preserve the production boundary: the Harness may prepare homologation evidence but never deploys to production.
+## Boundaries
+
+- Build or verify the Harness only; do not create a `.harness/` managed-target
+  instance here or invent target-system work.
+- Use real delegated specialists when delegation is required. Never replace them
+  with same-context persona switching.
+- Do not claim a provider or executor capability without observed, durable smoke
+  evidence. Unconfigured integrations remain unconfigured.
+- Preserve the production boundary: the Harness can prepare homologation
+  evidence but never deploys to production.
+
+For Codex Desktop on native Windows, also read
+`docs/executors/codex-desktop-windows/ENTRYPOINT.md`.

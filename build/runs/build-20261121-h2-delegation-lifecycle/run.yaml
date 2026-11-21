@@ -1,0 +1,32 @@
+schema_version: 1
+run_id: build-20261121-h2-delegation-lifecycle
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H2-07
+status: completed
+started_at: "2026-11-21T00:00:00-03:00"
+completed_at: "2026-11-21T00:00:00-03:00"
+objective: Implement explicit delegation wait, terminal result, error, timeout, cancellation, and retry handling without losing an earlier attempt.
+expected_outputs:
+  - src/application/delegation-lifecycle.mjs
+  - scripts/test-h2-07-delegation-lifecycle.mjs
+  - docs/architecture/delegation-lifecycle.md
+acceptance_criteria:
+  - Every observed delegation outcome reaches an explicit terminal state.
+  - Retry is linked to and does not overwrite the original terminal attempt.
+evidence:
+  - src/application/delegation-lifecycle.mjs
+  - scripts/test-h2-07-delegation-lifecycle.mjs
+  - docs/architecture/delegation-lifecycle.md
+  - node scripts/test-h2-07-delegation-lifecycle.mjs
+  - node scripts/test-h2-06-role-registry.mjs
+  - node scripts/test-h2-05-executor-adapter.mjs
+  - node scripts/test-h2-04-context-loader.mjs
+  - node scripts/test-h2-03-workspace-resolution.mjs
+  - node scripts/test-h2-02-bootstrap.mjs
+  - node scripts/validate-h1-02-fixtures.mjs
+  - node scripts/validate-h1-04-transitions.mjs
+  - node scripts/validate-h1-policy-contracts.mjs
+limitations:
+  - Attempt history is held in process until H3 implements canonical append-only run persistence and recovery.
+next_ready_item: H2-08

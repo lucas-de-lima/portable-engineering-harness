@@ -1,0 +1,22 @@
+/**
+ * AI-first bootstrap policy. This module deliberately performs no filesystem,
+ * network, model, or project-writing operation. An executor-facing agent owns
+ * the decisions between discovery passes and invokes bounded helpers only when
+ * it has a question that needs evidence.
+ */
+export const BOOTSTRAP_PASSES = Object.freeze([
+  { id: "pass-0-boundaries", purpose: "Confirm repository root, Git state, user changes, and permission before any project write.", helper: "none" },
+  { id: "pass-1-orientation", purpose: "Use native tools first; optionally list only the project root and inspect selected instructions or manifests.", helper: "orient" },
+  { id: "pass-2-targeted-discovery", purpose: "Inspect only manifests and representative paths justified by orientation evidence.", helper: "inspect" },
+  { id: "pass-3-structural-intelligence", purpose: "Decide whether a scoped structural provider is useful; do not infer source relationships as facts.", helper: "none" },
+  { id: "pass-4-profile-and-report", purpose: "Separate observed, inferred, confirmed, and unknown claims; propose project files before creating them.", helper: "none" },
+]);
+
+export function createBootstrapBrief({ harnessRef = "unknown", executorId = "unknown" } = {}) {
+  return {
+    protocolVersion: 1, harnessRef, executorId, mode: "harness_installation",
+    agentOwns: ["choosing the next evidence to inspect", "interpreting helper output", "asking for approval before project writes", "recording provenance and uncertainty"],
+    helperConstraints: ["Helpers are optional and subordinate to the agent.", "Helpers never recurse through a repository.", "Helpers never use network access, install packages, run application code, or write the target project.", "Helpers report uncertainty rather than architecture conclusions."],
+    passes: BOOTSTRAP_PASSES,
+  };
+}

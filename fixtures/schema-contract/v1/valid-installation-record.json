@@ -1,0 +1,1 @@
+{"schema_version":1,"record_type":"harness_installation","project_id":"sample-target","harness_version":"0.1.0","status":"completed","started_at":"2026-11-20T12:00:00-03:00","finished_at":"2026-11-20T12:01:00-03:00","provenance":{"source_workspace_kind":"harness_source","source_revision":"abc123"},"artifact_refs":[".harness/manifest.json"]}

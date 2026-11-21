@@ -1,0 +1,29 @@
+schema_version: 1
+run_id: build-20261120-h1-schema-foundation
+workspace_kind: harness_source
+work_mode: harness_build
+product_id: portable-engineering-harness
+phase_id: H1
+work_item_id: H1-02
+status: completed
+started_at: "2026-11-20T00:00:00-03:00"
+completed_at: "2026-11-20T00:00:00-03:00"
+objective: Formalize versioned identity, build-state, project-manifest and installation contracts with valid and invalid examples.
+evidence_refs:
+  - schemas/v1/README.md
+  - schemas/v1/workspace-manifest.schema.json
+  - schemas/v1/build-state.schema.json
+  - schemas/v1/project-manifest.schema.json
+  - schemas/v1/installation-record.schema.json
+  - scripts/validate-h1-02-fixtures.mjs
+  - docs/decisions/ADR-0004-schema-format-and-migration-policy.md
+verification:
+  - command: node scripts/validate-h1-02-fixtures.mjs
+    result: passed
+    detail: 8 valid/invalid fixture contracts checked
+  - command: node JSON.parse schema check
+    result: passed
+    detail: all committed v1 JSON Schema files parsed
+limitations:
+  - A pinned full JSON-Schema engine is intentionally deferred until the executable dependency scaffold.
+next_ready_item: H1-03

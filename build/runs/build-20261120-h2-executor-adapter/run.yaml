@@ -1,0 +1,31 @@
+schema_version: 1
+run_id: build-20261120-h2-executor-adapter
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H2-05
+status: completed
+started_at: "2026-11-20T00:00:00-03:00"
+objective: Implement the Codex Desktop/native-Windows executor adapter and a capability report grounded in observed evidence.
+expected_outputs:
+  - src/adapters/codex-desktop/windows-executor.mjs
+  - src/application/executor-capability-report.mjs
+  - src/composition/executor-cli.mjs
+  - scripts/test-h2-05-executor-adapter.mjs
+  - docs/executors/codex-desktop-windows/capability-report.md
+acceptance_criteria:
+  - Dispatch requires a distinct host context and carries delegation identity, context references, and write scope.
+  - Returned and failed terminal outcomes remain associated with their delegation IDs.
+  - A missing host bridge is reported as unavailable and never represented as a successful delegation.
+  - Capability reporting distinguishes observed behavior from unavailable, partial, and untested capabilities.
+completed_at: "2026-11-20T00:00:00-03:00"
+evidence:
+  - src/adapters/codex-desktop/windows-executor.mjs
+  - src/application/executor-capability-report.mjs
+  - src/composition/executor-cli.mjs
+  - scripts/test-h2-05-executor-adapter.mjs
+  - docs/executors/codex-desktop-windows/capability-report.md
+  - build/runs/build-20261119-h0-executor-probe/executor-report.md
+limitations:
+  - The Node adapter cannot itself invoke the Codex Desktop collaboration API; a host bridge must be supplied by the executor integration.
+  - The included bridge is a tested contract, not an attached Codex collaboration endpoint.
+next_ready_item: H2-06
