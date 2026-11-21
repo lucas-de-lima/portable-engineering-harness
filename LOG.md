@@ -313,3 +313,22 @@
 - H3-09 is active for idempotent installation/reconciliation through the
   AI-first workflow. Source `harness-build.yaml` and blueprint status/memory/log
   now agree on H3-09.
+
+## 2026-11-21 — H3-09 completed; H3-10 next
+
+- Implemented pure, evidence-based installation reconciliation and a local
+  adapter that hashes explicitly named project files and re-verifies them on
+  read. Decisions are immutable and keyed by run/request ID; retries return
+  the same result, while changed input under a reused request ID is rejected.
+- Appended one `installation.reconciled` event per decision. Bad toggles,
+  timestamp conflicts, changed evidence, and invalid paths fail closed.
+- The adapter reads the canonical top-level YAML manifest subset using the
+  existing parser, rejects duplicate keys, and also accepts JSON manifests.
+- No installer, managed-target write, external service, or human identity
+  attestation is performed by this adapter.
+- All 17 H2/H3 regression scripts passed with 34 schema-contract fixtures,
+  8 transition invariants, 5 authority/event/compatibility invariants,
+  JavaScript syntax, schema JSON, and whitespace checks. Evidence is indexed
+  in `build/runs/build-20261121-h3-install-reconciliation/`.
+- H3-10, explicit promotion of a temporary pipeline to a project/upstream, is
+  the next required item.

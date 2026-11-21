@@ -61,6 +61,126 @@
         ]
       },
       "sha256": "ac1a98bcc120878efc44e9633a5b9e1709b5c6bc6e6be4c89aab095cd2f86375"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-09-final-validation",
+      "kind": "test",
+      "location": "build/evidence/h3-09-final-validation.txt",
+      "observed_at": "2026-11-21T15:19:24.000Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "Full H2/H3 regression validation"
+        ]
+      },
+      "sha256": "2a266fbf712c8507740d4480fab8af44d4f7a7e7c2eddf5154fbd22d00454b36"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-09-reconciliation-schema",
+      "kind": "file",
+      "location": "schemas/v1/installation-reconciliation.schema.json",
+      "observed_at": "2026-11-21T15:19:24.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-09 reconciliation output contract"
+        ]
+      },
+      "sha256": "7984fb35db37d81e17a42021dc4ffbcc6cd3e25b9e210426477ed79df33310a5"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-09-reconciliation-application",
+      "kind": "file",
+      "location": "src/application/installation-reconciliation.mts",
+      "observed_at": "2026-11-21T15:19:24.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "Pure reconciliation policy"
+        ]
+      },
+      "sha256": "9dd868f90e35d40095e12cdaf7266f64498c02727338f54e361a28bebb793a2f"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-09-reconciliation-adapter",
+      "kind": "file",
+      "location": "src/adapters/local/installation-reconciliation.mts",
+      "observed_at": "2026-11-21T15:19:24.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "Local verified-evidence persistence adapter"
+        ]
+      },
+      "sha256": "0548f381adabd1275914664b6fd8cfb2e282d6e97d1ecd918a0aaaf973852874"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-09-reconciliation-test",
+      "kind": "file",
+      "location": "scripts/test-h3-09-installation-reconciliation.mts",
+      "observed_at": "2026-11-21T15:19:24.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "Focused H3-09 behavior tests"
+        ]
+      },
+      "sha256": "a0c2885debe5d67fabd3546de42f4e277dd0f2c04855fe75e935900a2dbc49be"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-09-reconciliation-docs",
+      "kind": "file",
+      "location": "docs/architecture/installation-reconciliation.md",
+      "observed_at": "2026-11-21T15:19:24.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-09 behavior and limitations"
+        ]
+      },
+      "sha256": "7c755ea32c1550316e83223dfa1c2c122397ac93c90a31942f3a38881b79d837"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-09-reconciliation-valid-fixture",
+      "kind": "file",
+      "location": "fixtures/schema-contract/v1/valid-installation-reconciliation.json",
+      "observed_at": "2026-11-21T15:19:24.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "Valid H3-09 contract fixture"
+        ]
+      },
+      "sha256": "951dd229dadeb62a043b6af154946fa6679f326df73415bf1f22a81e56c55d78"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-09-reconciliation-invalid-fixture",
+      "kind": "file",
+      "location": "fixtures/schema-contract/v1/invalid-installation-reconciliation.json",
+      "observed_at": "2026-11-21T15:19:24.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "Invalid H3-09 contract fixture"
+        ]
+      },
+      "sha256": "f3db7fed561963e5c9d92b75669fe950a342a234876411e8494e322a98ae8857"
     }
   ]
 }

@@ -12,10 +12,10 @@ blueprint:
   package: portable-engineering-harness-blueprint
   package_version: 1.0.0
   active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
-active_run_id: build-20261121-h3-install-reconciliation
-active_work_item: H3-09
-next_ready_item: H3-09
-last_updated_at: "2026-11-21T12:10:53-03:00"
+active_run_id: null
+active_work_item: null
+next_ready_item: H3-10
+last_updated_at: "2026-11-21T12:24:40-03:00"
 work_items:
   H0-01:
     status: done
@@ -429,8 +429,9 @@ work_items:
       - docs/architecture/human-in-the-loop.md
       - build/evidence/h3-08-final-validation.txt
   H3-09:
-    status: in_progress
+    status: done
     started_at: "2026-11-21T12:10:53-03:00"
+    completed_at: "2026-11-21T12:24:40-03:00"
     evidence:
       - build/runs/build-20261121-h3-install-reconciliation/run.yaml
       - build/runs/build-20261121-h3-install-reconciliation/handoff.md
@@ -438,6 +439,16 @@ work_items:
       - build/runs/build-20261121-h3-install-reconciliation/evidence-index.json
       - build/runs/build-20261121-h3-install-reconciliation/checkpoint.json
       - build/evidence/h3-09-readiness.txt
+      - build/evidence/h3-09-final-validation.txt
       - schemas/v1/installation-record.schema.json
+      - schemas/v1/installation-reconciliation.schema.json
       - src/application/ai-first-bootstrap.mjs
+      - src/application/installation-reconciliation.mts
       - src/application/workspace-resolution.mjs
+      - src/adapters/local/installation-reconciliation.mts
+      - scripts/test-h3-09-installation-reconciliation.mts
+      - fixtures/schema-contract/v1/valid-installation-reconciliation.json
+      - fixtures/schema-contract/v1/invalid-installation-reconciliation.json
+      - docs/architecture/installation-reconciliation.md
+  H3-10:
+    status: not_started

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portable-engineering-harness.local/schemas/v1/installation-reconciliation.schema.json",
+  "title": "Evidence-based idempotent installation reconciliation decision",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "reconciliation_id",
+    "request_id",
+    "run_id",
+    "project_id",
+    "desired_enabled",
+    "status",
+    "action",
+    "reasons",
+    "observed_at",
+    "workspace_resolution",
+    "evidence",
+    "state_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "reconciliation_id": {"type": "string", "pattern": "^reconciliation-[a-f0-9]{20}$"},
+    "request_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "project_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "desired_enabled": {"type": "boolean"},
+    "status": {"enum": ["not_installed", "already_installed", "installation_required", "needs_input"]},
+    "action": {"enum": ["none", "request_install_consent", "prepare_installation"]},
+    "reasons": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "workspace_resolution": {
+      "type": "object",
+      "required": ["disposition", "code", "evidence", "requestedMode", "effectiveWorkspaceKind", "effectiveWorkMode"],
+      "properties": {
+        "disposition": {"enum": ["resolved", "reconcile", "needs_human_input"]},
+        "code": {"type": "string", "minLength": 1},
+        "evidence": {"type": "array", "items": {"type": "object"}},
+        "requestedMode": {"const": "harness_installation"},
+        "effectiveWorkspaceKind": {"const": "managed_target"},
+        "effectiveWorkMode": {"enum": ["harness_installation", "target_discovery", "target_delivery"]}
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "ref", "sha256", "modified_at"],
+        "properties": {
+          "kind": {"enum": ["project_manifest", "installation_record", "installed_artifact", "operator_consent"]},
+          "ref": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "modified_at": {"type": "string", "format": "date-time"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "state_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+        "allOf": [
+          {
+            "if": {"properties": {"status": {"enum": ["not_installed", "already_installed"]}}},
+            "then": {"properties": {"action": {"const": "none"}}}
+          },
+          {
+            "if": {"properties": {"status": {"const": "installation_required"}}},
+            "then": {"properties": {"action": {"const": "prepare_installation"}}}
+          },
+          {
+            "if": {"properties": {"status": {"const": "needs_input"}}},
+            "then": {"properties": {"action": {"enum": ["none", "request_install_consent"]}}}
+          },
+          {
+            "if": {"properties": {"action": {"const": "request_install_consent"}}},
+            "then": {"properties": {"status": {"const": "needs_input"}}}
+          }
+        ],
+  "additionalProperties": false
+}

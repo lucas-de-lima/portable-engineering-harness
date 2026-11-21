@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "request_id": "fixture-request",
+  "run_id": "fixture-run",
+  "project_id": "fixture-project",
+  "desired_enabled": false,
+  "status": "not_installed",
+  "action": "prepare_installation",
+  "reasons": ["installation_not_requested"],
+  "observed_at": "2026-11-21T12:00:00.000Z",
+  "workspace_resolution": {
+    "disposition": "reconcile",
+    "code": "work_mode_conflict",
+    "evidence": [],
+    "requestedMode": "harness_installation",
+    "effectiveWorkspaceKind": "managed_target",
+    "effectiveWorkMode": "harness_installation"
+  },
+  "evidence": [
+    {
+      "kind": "project_manifest",
+      "ref": "../outside.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "modified_at": "2026-11-21T11:00:00.000Z"
+    }
+  ],
+  "reconciliation_id": "reconciliation-7ad0f424f60884eb8dca",
+  "state_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

@@ -3,13 +3,17 @@ run_id: build-20261121-h3-install-reconciliation
 workspace_kind: harness_source
 work_mode: harness_build
 work_item_id: H3-09
-status: in_progress
+status: completed
 started_at: "2026-11-21T12:10:53-03:00"
+completed_at: "2026-11-21T12:24:40-03:00"
 objective: Implement idempotent Harness installation and reconciliation through the AI-first workflow using artifact and timestamp evidence without unsafe reinstall or overwrite.
 expected_outputs:
   - src/application/installation-reconciliation.mts
   - src/adapters/local/installation-reconciliation.mts
   - scripts/test-h3-09-installation-reconciliation.mts
+  - schemas/v1/installation-reconciliation.schema.json
+  - fixtures/schema-contract/v1/valid-installation-reconciliation.json
+  - fixtures/schema-contract/v1/invalid-installation-reconciliation.json
   - docs/architecture/installation-reconciliation.md
 acceptance_criteria:
   - Installation begins with AI-first workspace identity and bounded discovery; helpers do not make installation decisions.
@@ -17,13 +21,22 @@ acceptance_criteria:
   - Existing installation artifacts and timestamps are reconciled explicitly and all decisions are logged.
   - Conflicting or insufficient evidence requires explicit human input rather than implicit repair.
 limitations:
-  - No managed target installation or external provider side effects are performed during this source-repository build run.
+  - No managed-target installation or external provider side effects are performed during this source-repository build run.
+  - Consent, source revision, and Git-root verification are supplied workflow evidence, not independently authenticated claims.
 evidence:
   - build/evidence/h3-09-readiness.txt
+  - build/evidence/h3-09-final-validation.txt
   - schemas/v1/installation-record.schema.json
+  - schemas/v1/installation-reconciliation.schema.json
   - src/application/ai-first-bootstrap.mjs
+  - src/application/installation-reconciliation.mts
   - src/application/workspace-resolution.mjs
+  - src/adapters/local/installation-reconciliation.mts
+  - scripts/test-h3-09-installation-reconciliation.mts
+  - fixtures/schema-contract/v1/valid-installation-reconciliation.json
+  - fixtures/schema-contract/v1/invalid-installation-reconciliation.json
+  - docs/architecture/installation-reconciliation.md
   - build/runs/build-20261121-h3-install-reconciliation/events.jsonl
   - build/runs/build-20261121-h3-install-reconciliation/evidence-index.json
   - build/runs/build-20261121-h3-install-reconciliation/checkpoint.json
-next_ready_item: null
+next_ready_item: H3-10

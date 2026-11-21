@@ -1,0 +1,25 @@
+H3-09 final validation
+Timestamp: 2026-11-21T12:24:40-03:00
+
+Passed:
+- All H2-02 through H2-09 and H3-01 through H3-09 regression scripts (17 scripts)
+- 34 schema-contract fixtures
+- 8 state-transition invariants
+- 5 authority, event, and compatibility invariants
+- Node syntax checks for all .mjs files
+- Reconciliation schema and fixture JSON parsing
+- git diff --check
+
+H3-09 cases cover not-installed behavior, missing consent, stale timestamps,
+outside-root references, existing installation reconciliation, toggle
+conflicts, unverified Git root, evidence drift, content tampering, request-ID
+idempotency, single-event append behavior, canonical YAML manifest parsing,
+and duplicate-key rejection.
+
+The adapter records decisions and their evidence without invoking an installer,
+writing a managed target, authenticating an operator, or contacting a provider.
+Consent, source revision, and Git-root verification remain supplied workflow
+claims; a trusted host attestation is still required before real installation.
+
+The Node runtime imports and executes the new .mts modules. No TypeScript
+compiler is configured in this repository.
