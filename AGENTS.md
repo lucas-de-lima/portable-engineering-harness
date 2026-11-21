@@ -15,6 +15,17 @@ You are building the Portable Engineering Harness itself. This is a
    state, `MEMORY.md`, `LOG.md`, and the run handoff with evidence and the next
    ready item.
 
+## Inviolable memory persistence rule
+
+- A work item is not complete until `harness-build.yaml`, `MEMORY.md`, `LOG.md`,
+  and the matching run/handoff are all updated and committed together.
+- Updating code or an `.mts` module without updating canonical memory and log
+  is a protocol violation. Do not close or report the work item while these
+  updates are missing.
+- At every turn boundary, verify that the durable entries match the actual Git
+  state and evidence. A conversational statement is never a substitute for
+  repository-backed memory.
+
 ## Boundaries
 
 - Build or verify the Harness only; do not create a `.harness/` managed-target

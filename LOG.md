@@ -179,3 +179,13 @@
 - Added the canonical memory-index schema, valid/invalid fixtures, `.mts` adapter, unit test, and architecture documentation.
 - The index defines six owner-bound domains and rejects duplicate references, missing files, outside-root paths, and domain/path mismatches.
 - External episodic-memory providers remain unconfigured. Next ready item: `H3-03`.
+
+## 2026-11-21 — Memory-persistence protocol correction
+
+- Recorded and corrected the failure to synchronize all canonical persistence
+  surfaces before closing `H3-02`.
+- `AGENTS.md` now declares memory persistence inviolable: `harness-build.yaml`,
+  `MEMORY.md`, `LOG.md`, and the run/handoff must be updated and committed
+  together.
+- Future agents must verify Git state and evidence at the turn boundary rather
+  than relying on a conversational checkpoint.
