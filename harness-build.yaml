@@ -267,8 +267,8 @@ work_items:
     started_at: "2026-11-21T00:00:00-03:00"
     completed_at: "2026-11-21T00:00:00-03:00"
     evidence:
-      - src/application/master-synthesis.mjs
-      - scripts/test-h2-09-master-synthesis.mjs
+      - src/application/master-synthesis.mts
+      - scripts/test-h2-09-master-synthesis.mts
       - docs/architecture/master-synthesis-and-escalation.md
       - build/runs/build-20261121-h2-master-synthesis/run.yaml
       - build/runs/build-20261121-h2-master-synthesis/handoff.md
@@ -283,14 +283,29 @@ work_items:
       - build/runs/build-20261121-h3-project-storage/run.yaml
       - build/runs/build-20261121-h3-project-storage/handoff.md
       - schemas/v1/storage-layout.schema.json
-      - src/adapters/local/project-storage.mjs
-      - scripts/test-h3-01-project-storage.mjs
+      - src/adapters/local/project-storage.mts
+      - scripts/test-h3-01-project-storage.mts
       - docs/architecture/project-storage-layout.md
     acceptance:
       - A storage manifest identifies canonical, local, external, and regenerable artifact classes.
       - Atomic writes preserve the prior file if validation fails.
       - Storage classification rejects paths outside the declared project root.
+  H3-02:
+    status: done
+    started_at: "2026-11-21T11:17:28-03:00"
+    completed_at: "2026-11-21T11:17:28-03:00"
+    evidence:
+      - build/runs/build-20261121-h3-canonical-memory/run.yaml
+      - build/runs/build-20261121-h3-canonical-memory/handoff.md
+      - schemas/v1/canonical-memory-index.schema.json
+      - src/adapters/local/canonical-memory.mts
+      - scripts/test-h3-02-canonical-memory.mts
+      - docs/architecture/canonical-memory-and-artifact-index.md
+    acceptance:
+      - Each canonical domain has an owner and stable artifact references.
+      - Duplicate, missing, or outside-root references are rejected.
+      - The index supports explicit provenance and evidence hashes.
 active_run_id: null
 active_work_item: null
-next_ready_item: H3-02
-last_updated_at: "2026-11-21T11:13:49-03:00"
+next_ready_item: H3-03
+last_updated_at: "2026-11-21T11:17:28-03:00"

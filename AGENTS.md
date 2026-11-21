@@ -26,5 +26,12 @@ You are building the Portable Engineering Harness itself. This is a
 - Preserve the production boundary: the Harness can prepare homologation
   evidence but never deploys to production.
 
+## Source file convention
+
+- New executable TypeScript/JavaScript modules use `.mts`.
+- New Node test modules use `.mts`.
+- Do not introduce new `.mjs` modules; existing `.mjs` files require a separate
+  migration decision rather than silent bulk conversion.
+
 For Codex Desktop on native Windows, also read
 `docs/executors/codex-desktop-windows/ENTRYPOINT.md`.

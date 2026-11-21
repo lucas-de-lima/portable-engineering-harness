@@ -8,17 +8,17 @@ started_at: "2026-11-21T00:00:00-03:00"
 completed_at: "2026-11-21T00:00:00-03:00"
 objective: Implement Master management synthesis and layered escalation without substituting specialist judgment or reserved authority.
 expected_outputs:
-  - src/application/master-synthesis.mjs
-  - scripts/test-h2-09-master-synthesis.mjs
+  - src/application/master-synthesis.mts
+  - scripts/test-h2-09-master-synthesis.mts
   - docs/architecture/master-synthesis-and-escalation.md
 acceptance_criteria:
   - The Master coordinates reports and evidence but cannot impersonate a specialist.
   - Reserved authority actions are escalated to the policy-authorized actor.
 evidence:
-  - src/application/master-synthesis.mjs
-  - scripts/test-h2-09-master-synthesis.mjs
+  - src/application/master-synthesis.mts
+  - scripts/test-h2-09-master-synthesis.mts
   - docs/architecture/master-synthesis-and-escalation.md
-  - node scripts/test-h2-09-master-synthesis.mjs
+  - node scripts/test-h2-09-master-synthesis.mts
 limitations:
   - Synthesis and escalation results remain in-process until H3 adds append-only event persistence.
 next_ready_item: H3-01

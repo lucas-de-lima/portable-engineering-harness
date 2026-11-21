@@ -12,7 +12,7 @@ approving the architecture baseline.
 
 Verification passed:
 
-- `node scripts/test-h2-09-master-synthesis.mjs`
+- `node scripts/test-h2-09-master-synthesis.mts`
 - H2-02 through H2-08 regression tests
 - H1 schema/state/policy validation and `git diff --check`
 

@@ -1,0 +1,7 @@
+{
+  "schema_version": 2,
+  "project_id": "../invalid",
+  "harness_version": "",
+  "domains": [{"domain": "unknown", "owner": "", "paths": []}],
+  "artifacts": [{"artifactId": "", "path": "../outside.md", "domain": "unknown", "sha256": "bad", "source": ""}]
+}

@@ -166,3 +166,16 @@
 - Added project-layout creation, artifact classification, root escape protection, canonical artifact reads, and validated atomic sibling-temp writes.
 - Verified the H3-01 unit suite, H2-02 through H2-09 regressions, H1 schema/state/policy validation, and whitespace.
 - External providers remain unconfigured. Cross-process locking remains outside this item. Next ready item: `H3-02`.
+
+## 2026-11-21 — MTS correction
+
+- Corrected the `.mts` module convention for files introduced by this session:
+  `master-synthesis.mts`, `project-storage.mts`, and their direct test modules.
+- Updated imports and durable run/build references; `.mjs` remains present only
+  in modules that predated this correction and is not used for newly added work.
+
+## 2026-11-21 — H3-02 completed: canonical memory and artifact index
+
+- Added the canonical memory-index schema, valid/invalid fixtures, `.mts` adapter, unit test, and architecture documentation.
+- The index defines six owner-bound domains and rejects duplicate references, missing files, outside-root paths, and domain/path mismatches.
+- External episodic-memory providers remain unconfigured. Next ready item: `H3-03`.

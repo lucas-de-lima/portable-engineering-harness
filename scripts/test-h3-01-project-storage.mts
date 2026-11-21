@@ -9,7 +9,7 @@ import {
   createProjectStorageManifest,
   createProjectStorageLayout,
   readCanonicalArtifact,
-} from "../src/adapters/local/project-storage.mjs";
+} from "../src/adapters/local/project-storage.mts";
 
 const root = await mkdtemp(join(tmpdir(), "harness-storage-h3-01-"));
 try {

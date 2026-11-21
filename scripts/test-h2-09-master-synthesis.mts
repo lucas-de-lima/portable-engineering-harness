@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { synthesizeMasterCoordination, assertMasterMayPerform, MasterSynthesisError } from "../src/application/master-synthesis.mjs";
+import { synthesizeMasterCoordination, assertMasterMayPerform, MasterSynthesisError } from "../src/application/master-synthesis.mts";
 import { createRoleRegistry } from "../src/application/role-registry.mjs";
 
 const registry = createRoleRegistry();

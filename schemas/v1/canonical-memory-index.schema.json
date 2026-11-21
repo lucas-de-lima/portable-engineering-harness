@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portable-engineering-harness.local/schemas/v1/canonical-memory-index.schema.json",
+  "title": "Canonical memory and artifact index",
+  "type": "object",
+  "required": ["schema_version", "project_id", "harness_version", "domains", "artifacts"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "harness_version": {"type": "string", "minLength": 1},
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["domain", "owner", "paths"],
+        "properties": {
+          "domain": {"enum": ["baseline", "backlog", "decisions", "engineering", "qa", "governance"]},
+          "owner": {"type": "string", "minLength": 1},
+          "paths": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+        },
+        "additionalProperties": true
+      },
+      "uniqueItems": true
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["artifactId", "path", "domain", "sha256", "source"],
+        "properties": {
+          "artifactId": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "domain": {"enum": ["baseline", "backlog", "decisions", "engineering", "qa", "governance"]},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "source": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": true
+      },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": true
+}
