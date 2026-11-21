@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "h5-phase-completed",
+  "run_id": "build-20261121-h5-providers",
+  "created_at": "2026-11-21T21:00:00.000Z",
+  "status": "completed",
+  "summary": "H5-01 through H5-18 completed as opt-in provider contracts with honest unavailable states.",
+  "completed_refs": [
+    "config/providers.v1.json",
+    "schemas/v1/h5-integrations.schema.json",
+    "src/application/h5-integrations.mts",
+    "scripts/test-h5-integrations.mts",
+    "docs/architecture/h5-provider-integrations.md"
+  ],
+  "remaining_work": [
+    "Observe live smoke evidence for providers before marking smoke_verified",
+    "Install and configure OmniRoute only after local approval"
+  ],
+  "next_action": "Start H6-01 capability profiles by executor and model.",
+  "build_state_ref": "harness-build.yaml",
+  "evidence_refs": ["h5-validation"]
+}

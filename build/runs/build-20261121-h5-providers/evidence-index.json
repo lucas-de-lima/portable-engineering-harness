@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "run_id": "build-20261121-h5-providers",
+  "evidence": [
+    {
+      "schema_version": 1,
+      "evidence_id": "h5-validation",
+      "kind": "test",
+      "location": "build/evidence/h5-validation.txt",
+      "observed_at": "2026-11-21T21:00:00.000Z",
+      "result": "passed",
+      "provenance": {"kind": "observed", "sources": ["h5-provider-integrations"]},
+      "sha256": "64bcb86bbc39cdca3759d36431db7f50056e71d1392484c6c603797bf8145adb"
+    }
+  ]
+}

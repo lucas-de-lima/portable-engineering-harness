@@ -1,0 +1,34 @@
+schema_version: 1
+run_id: build-20261121-h5-providers
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H5-01
+status: completed
+started_at: "2026-11-21T20:26:53-03:00"
+completed_at: "2026-11-21T21:00:00-03:00"
+objective: Implement H5-01 through H5-18 provider manifests, adapters, local fallbacks and capability matrix.
+expected_outputs:
+  - config/providers.v1.json
+  - schemas/v1/h5-integrations.schema.json
+  - src/application/h5-integrations.mts
+  - scripts/test-h5-integrations.mts
+  - docs/architecture/h5-provider-integrations.md
+acceptance_criteria:
+  - Provider sources, versions, licenses and integrity states are explicit.
+  - External integrations are never falsely smoke_verified.
+  - CodeGraph and Graphify route by intent and require source verification.
+  - Canonical memory remains repository-backed.
+  - OmniRoute remains mandatory and unconfigured.
+  - Context assembly deduplicates and separates facts/inferences.
+  - Capability matrix reports unavailable/denied/stale honestly.
+limitations:
+  - No external provider, package, credential or gateway was installed.
+  - Live smoke verification remains pending explicit provider configuration and host approval.
+evidence:
+  - build/evidence/h5-validation.txt
+  - config/providers.v1.json
+  - schemas/v1/h5-integrations.schema.json
+  - src/application/h5-integrations.mts
+  - scripts/test-h5-integrations.mts
+  - docs/architecture/h5-provider-integrations.md
+next_ready_item: H6-01

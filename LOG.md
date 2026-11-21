@@ -1,5 +1,12 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-11-21 — H5-01 through H5-18 completed
+
+- Added an opt-in provider manifest and H5 integration contracts for CodeGraph, Graphify, ai-memory, ECC, Matt Pocock, Anthropic publications, Spec Kit, Harness2, OpenTelemetry, Phoenix and OmniRoute.
+- Implemented honest provider states, platform caveats, canonical handoffs, on-demand skills, publication provenance, Spec Kit artifact mapping, isolated Harness2 evaluation proposals, local trace fallback, federated context assembly and per-role capability matrix.
+- External integrations are `contract_only` or `unconfigured`; no live installation or smoke success is fabricated.
+- `scripts/test-h5-integrations.mts` and JSON manifest parsing passed. Next required item is `H6-01`.
+
 ## 2026-11-21 — H4-01 through H4-10 completed
 
 - Expanded the specialist registry to nine roles across Master and the architecture, engineering, backlog, development, test, QA, review, and release-readiness functions.
