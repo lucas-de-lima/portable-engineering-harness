@@ -1,5 +1,17 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-11-21 — H6-01 through H6-09 and H7-01 through H7-07 completed
+
+- Added capability profiles, isolated writer scopes, untrusted-input handling,
+  secret redaction, network/dependency trust, provider change previews,
+  upgrade rollback, retention and release inventory.
+- Added native-Windows/WSL/Linux portability profiles, clean and customized
+  install scenarios, N-1 migrations, graph metrics, recovery and fixture
+  performance baselines.
+- Linux and WSL2 remain unsupported without live host probes. WSL2 caches,
+  indexes and daemons stay separate.
+- `scripts/test-h6-h7.mts` and build recovery passed. Next item: H8-01.
+
 ## 2026-11-21 — H5-01 through H5-18 completed
 
 - Added an opt-in provider manifest and H5 integration contracts for CodeGraph, Graphify, ai-memory, ECC, Matt Pocock, Anthropic publications, Spec Kit, Harness2, OpenTelemetry, Phoenix and OmniRoute.
