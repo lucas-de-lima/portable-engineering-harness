@@ -14,8 +14,8 @@ blueprint:
   active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
 active_run_id: null
 active_work_item: null
-next_ready_item: H6-01
-last_updated_at: "2026-11-21T21:00:00-03:00"
+next_ready_item: H8-01
+last_updated_at: "2026-11-21T21:30:00-03:00"
 work_items:
   H0-01:
     status: done
@@ -551,3 +551,51 @@ work_items:
   H5-18:
     status: done
     evidence: [src/application/h5-integrations.mts, scripts/test-h5-integrations.mts]
+  H6-01:
+    status: done
+    evidence: [src/application/h6-security.mts, scripts/test-h6-h7.mts]
+  H6-02:
+    status: done
+    evidence: [src/application/h6-security.mts, scripts/test-h6-h7.mts]
+  H6-03:
+    status: done
+    evidence: [src/application/h6-security.mts, scripts/test-h6-h7.mts]
+  H6-04:
+    status: done
+    evidence: [src/application/h6-security.mts, scripts/test-h6-h7.mts]
+  H6-05:
+    status: done
+    evidence: [src/application/h6-security.mts, scripts/test-h6-h7.mts]
+  H6-06:
+    status: done
+    evidence: [src/application/h6-security.mts, scripts/test-h6-h7.mts]
+  H6-07:
+    status: done
+    evidence: [src/application/h6-security.mts, scripts/test-h6-h7.mts]
+  H6-08:
+    status: done
+    evidence: [src/application/h6-security.mts, scripts/test-h6-h7.mts]
+  H6-09:
+    status: done
+    evidence: [src/application/h6-security.mts, scripts/test-h6-h7.mts]
+  H7-01:
+    status: done
+    evidence: [src/application/h7-portability.mts, scripts/test-h6-h7.mts]
+  H7-02:
+    status: done
+    evidence: [src/application/h7-portability.mts, scripts/test-h6-h7.mts]
+  H7-03:
+    status: done
+    evidence: [src/application/h7-portability.mts, scripts/test-h6-h7.mts]
+  H7-04:
+    status: done
+    evidence: [src/application/h7-portability.mts, scripts/test-h6-h7.mts]
+  H7-05:
+    status: done
+    evidence: [src/application/h7-portability.mts, scripts/test-h6-h7.mts]
+  H7-06:
+    status: done
+    evidence: [src/application/h7-portability.mts, scripts/test-h6-h7.mts]
+  H7-07:
+    status: done
+    evidence: [src/application/h7-portability.mts, scripts/test-h6-h7.mts]

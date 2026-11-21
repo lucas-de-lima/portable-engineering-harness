@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portable-engineering-harness.local/schemas/v1/h6-h7-policy.schema.json",
+  "title": "H6 security and H7 portability artifacts",
+  "type": "object",
+  "required": ["schema_version", "artifact_type", "state_sha256"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "artifact_type": {"enum": [
+      "capability_profile",
+      "writer_scope",
+      "untrusted_input",
+      "redaction_result",
+      "trust_policy",
+      "provider_change_plan",
+      "upgrade_preview",
+      "retention_policy",
+      "release_inventory",
+      "portability_profile",
+      "wsl2_profile",
+      "install_scenario",
+      "upgrade_scenario",
+      "graph_evaluation",
+      "recovery_scenario",
+      "performance_baseline"
+    ]},
+    "state_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "additionalProperties": true
+}

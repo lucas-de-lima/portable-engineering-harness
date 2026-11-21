@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "run_id": "build-20261121-h6-h7-security-portability",
+  "evidence": [
+    {
+      "schema_version": 1,
+      "evidence_id": "h6-h7-validation",
+      "kind": "test",
+      "location": "build/evidence/h6-h7-validation.txt",
+      "observed_at": "2026-11-21T21:30:00.000Z",
+      "result": "passed",
+      "provenance": {"kind": "observed", "sources": ["h6-h7-synthetic-tests"]},
+      "sha256": "39e720d7613ad9fe1117d00ae1fa711e467c3470aa31ed9936981fe48838feda"
+    }
+  ]
+}

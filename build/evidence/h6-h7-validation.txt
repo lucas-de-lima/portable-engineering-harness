@@ -1,0 +1,23 @@
+H6-H7 final validation
+Result: passed
+Work items: H6-01 through H6-09 and H7-01 through H7-07
+Test: scripts/test-h6-h7.mts
+Verified:
+- capability profiles and isolated writer scopes
+- untrusted input rejection
+- secret redaction
+- network/dependency/lock/license trust
+- preview-only provider change planning
+- upgrade conflict and rollback
+- canonical retention and release inventory
+- native Windows portability
+- separate WSL2 cache/index/daemon policy
+- clean and customized install preservation
+- N-1 migration scenario
+- graph precision recall and freshness fields
+- checkpoint recovery without duplicate effects or lost decisions
+- fixture-only performance baseline
+Not proven:
+- live Linux host
+- live WSL2 host
+- live graph/provider gateways

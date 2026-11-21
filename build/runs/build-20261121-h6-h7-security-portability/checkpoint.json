@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "h6-h7-phase-completed",
+  "run_id": "build-20261121-h6-h7-security-portability",
+  "created_at": "2026-11-21T21:30:00.000Z",
+  "status": "completed",
+  "summary": "H6 security and H7 portability contracts implemented with synthetic evidence.",
+  "completed_refs": [
+    "src/application/h6-security.mts",
+    "src/application/h7-portability.mts",
+    "scripts/test-h6-h7.mts",
+    "schemas/v1/h6-h7-policy.schema.json",
+    "docs/architecture/h6-h7-security-portability.md"
+  ],
+  "remaining_work": [
+    "Execute real Linux and WSL2 probes",
+    "Execute live provider and graph smoke evidence"
+  ],
+  "next_action": "Start H8-01 with a new-system E2E fixture.",
+  "build_state_ref": "harness-build.yaml",
+  "evidence_refs": ["h6-h7-validation"]
+}

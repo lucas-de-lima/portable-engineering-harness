@@ -1,0 +1,34 @@
+schema_version: 1
+run_id: build-20261121-h6-h7-security-portability
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H6-01
+status: completed
+started_at: "2026-11-21T21:00:00-03:00"
+completed_at: "2026-11-21T21:30:00-03:00"
+objective: Complete H6 security and H7 portability policy contracts with synthetic, evidence-backed validation.
+expected_outputs:
+  - src/application/h6-security.mts
+  - src/application/h7-portability.mts
+  - scripts/test-h6-h7.mts
+  - schemas/v1/h6-h7-policy.schema.json
+  - docs/architecture/h6-h7-security-portability.md
+acceptance_criteria:
+  - Executor/model capabilities and writer isolation are explicit.
+  - Untrusted content cannot override hierarchy.
+  - Secrets and traces are redacted by default.
+  - Provider changes require preview, backup, diff and preservation.
+  - Upgrades support conflict preview and rollback.
+  - WSL2 caches and daemons remain separate.
+  - Linux/WSL2 remain unsupported without live probes.
+limitations:
+  - Linux and WSL2 have no host validation in this run.
+  - Provider installation, graph backends and model gateway are not live.
+evidence:
+  - build/evidence/h6-h7-validation.txt
+  - src/application/h6-security.mts
+  - src/application/h7-portability.mts
+  - scripts/test-h6-h7.mts
+  - schemas/v1/h6-h7-policy.schema.json
+  - docs/architecture/h6-h7-security-portability.md
+next_ready_item: H8-01
