@@ -272,3 +272,14 @@
   and exception routing, with auditable lineage to the exact pipeline snapshot.
 - Source `harness-build.yaml` and blueprint `BLUEPRINT_STATUS.yaml`, `MEMORY.md`,
   and `LOG.md` now agree on H3-07.
+
+## 2026-11-21 — H3-07 intermediate lifecycle checkpoint
+
+- Implemented the pipeline-instance schema, stage/run state machine, output and
+  evidence gates, durable hash-verified state, and append-only transition log.
+- Pause/resume preserves an active attempt; retries are bounded, require new
+  evidence, and exhaustion routes to `needs_input`, `failed`, or `cancelled`.
+- H3-01–H3-07/H2 regressions and 28 contract fixtures passed; evidence is
+  indexed in the H3-07 run.
+- Still active: add a review-linked proposal path for pipeline-definition
+  changes; no definition mutation is currently exposed.

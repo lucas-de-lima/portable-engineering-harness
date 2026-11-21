@@ -11,13 +11,30 @@ expected_outputs:
   - src/application/pipeline-lifecycle.mts
   - src/adapters/local/pipeline-instances.mts
   - scripts/test-h3-07-stage-lifecycle.mts
+  - fixtures/schema-contract/v1/valid-pipeline-instance.json
+  - fixtures/schema-contract/v1/invalid-pipeline-instance.json
   - docs/architecture/pipeline-lifecycle.md
 acceptance_criteria:
   - Stage states follow an explicit transition contract and all transition decisions are auditable.
-  - Gates block downstream stages until their declared conditions are satisfied.
-  - Pause and resume recover from durable state without duplicating completed effects.
-  - Retry attempts and exhausted retries route to explicit exception handling.
-  - Any changed pipeline definition remains linked to its originating snapshot and requires review.
-limitations: []
-evidence: []
+  - Dependency and output gates prevent execution or completion without declared inputs, outputs, and evidence.
+  - Pause and resume recover from durable state without restarting an active attempt.
+  - Bounded retries require new evidence; exhaustion follows an explicit exception route.
+  - Any pipeline-definition change creates a review linked to the original snapshot before application.
+limitations:
+  - Review-linked pipeline-definition proposals remain to be implemented; lifecycle APIs do not mutate a frozen pipeline snapshot.
+  - Approval references are recorded, but authority validation belongs to H3-08 HITL.
+evidence:
+  - schemas/v1/pipeline-instance.schema.json
+  - src/application/pipeline-lifecycle.mts
+  - src/adapters/local/pipeline-instances.mts
+  - scripts/test-h3-07-stage-lifecycle.mts
+  - fixtures/schema-contract/v1/valid-pipeline-instance.json
+  - fixtures/schema-contract/v1/invalid-pipeline-instance.json
+  - docs/architecture/pipeline-lifecycle.md
+  - build/runs/build-20261121-h3-stage-lifecycle/events.jsonl
+  - build/runs/build-20261121-h3-stage-lifecycle/evidence-index.json
+  - build/runs/build-20261121-h3-stage-lifecycle/checkpoint.json
+  - build/evidence/h3-07-intermediate-validation.txt
+  - node scripts/test-h3-07-stage-lifecycle.mts
+  - node scripts/validate-h1-02-fixtures.mjs
 next_ready_item: null

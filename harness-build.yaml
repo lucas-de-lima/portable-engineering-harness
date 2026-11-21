@@ -15,7 +15,7 @@ blueprint:
 active_run_id: build-20261121-h3-stage-lifecycle
 active_work_item: H3-07
 next_ready_item: H3-07
-last_updated_at: "2026-11-21T11:39:33-03:00"
+last_updated_at: "2026-11-21T11:50:00-03:00"
 work_items:
   H0-01:
     status: done
@@ -387,3 +387,14 @@ work_items:
     evidence:
       - build/runs/build-20261121-h3-stage-lifecycle/run.yaml
       - build/runs/build-20261121-h3-stage-lifecycle/handoff.md
+      - build/runs/build-20261121-h3-stage-lifecycle/events.jsonl
+      - build/runs/build-20261121-h3-stage-lifecycle/evidence-index.json
+      - build/runs/build-20261121-h3-stage-lifecycle/checkpoint.json
+      - build/evidence/h3-07-intermediate-validation.txt
+      - schemas/v1/pipeline-instance.schema.json
+      - src/application/pipeline-lifecycle.mts
+      - src/adapters/local/pipeline-instances.mts
+      - scripts/test-h3-07-stage-lifecycle.mts
+      - fixtures/schema-contract/v1/valid-pipeline-instance.json
+      - fixtures/schema-contract/v1/invalid-pipeline-instance.json
+      - docs/architecture/pipeline-lifecycle.md

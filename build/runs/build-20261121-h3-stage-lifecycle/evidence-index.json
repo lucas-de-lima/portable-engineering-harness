@@ -4,33 +4,153 @@
   "evidence": [
     {
       "schema_version": 1,
-      "evidence_id": "h3-07-run-record",
+      "evidence_id": "h3-07-validation",
+      "kind": "test",
+      "location": "build/evidence/h3-07-intermediate-validation.txt",
+      "observed_at": "2026-11-21T14:51:08.630Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H1-H3/H2 intermediate regression"
+        ]
+      },
+      "sha256": "5ee7709d45e2602d9c6a4cda023a381100be7b3b0106ca6893ce12f10093d0b7"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-07-schema",
       "kind": "file",
-      "location": "build/runs/build-20261121-h3-stage-lifecycle/run.yaml",
-      "observed_at": "2026-11-21T14:40:43.949Z",
+      "location": "schemas/v1/pipeline-instance.schema.json",
+      "observed_at": "2026-11-21T14:51:08.630Z",
       "result": "observed",
       "provenance": {
         "kind": "observed",
         "sources": [
-          "H3-07 start checkpoint"
+          "H3-07 pipeline instance schema"
         ]
       },
-      "sha256": "77178e35b75d3b65411fa3f4e67a52c4a57fb9443dbde47d4b918934dafe0c24"
+      "sha256": "b17a673360b1fde27f7e3f03fa18064d7e28d9672024e8b15144d37446793b0a"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-07-lifecycle",
+      "kind": "file",
+      "location": "src/application/pipeline-lifecycle.mts",
+      "observed_at": "2026-11-21T14:51:08.630Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-07 lifecycle state machine"
+        ]
+      },
+      "sha256": "aa1651e99c8f934e5dfd64c5c1bcb71a62af15ddb108177da3bf4d55624aa135"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-07-storage",
+      "kind": "file",
+      "location": "src/adapters/local/pipeline-instances.mts",
+      "observed_at": "2026-11-21T14:51:08.630Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-07 durable instance adapter"
+        ]
+      },
+      "sha256": "091756ff8ba13208da30b3519ca2cc9d0232604668c85eacf2a779b075f7f0be"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-07-tests",
+      "kind": "file",
+      "location": "scripts/test-h3-07-stage-lifecycle.mts",
+      "observed_at": "2026-11-21T14:51:08.630Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-07 lifecycle tests"
+        ]
+      },
+      "sha256": "d8ad4e53267eed04a300d7003f50f05fb2338fc8405f5dbc14a4a6606914fb7b"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-07-valid-fixture",
+      "kind": "file",
+      "location": "fixtures/schema-contract/v1/valid-pipeline-instance.json",
+      "observed_at": "2026-11-21T14:51:08.630Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-07 valid instance fixture"
+        ]
+      },
+      "sha256": "136481142cce5d414f4e3925271210fdd1ddf04c2699bc0c271707ba2c7f715e"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-07-invalid-fixture",
+      "kind": "file",
+      "location": "fixtures/schema-contract/v1/invalid-pipeline-instance.json",
+      "observed_at": "2026-11-21T14:51:08.630Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-07 invalid instance fixture"
+        ]
+      },
+      "sha256": "6680060aa9f4650c3cf0707de5bb1910dc8a74a8f5d4ddd17620e2ff5534973f"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-07-docs",
+      "kind": "file",
+      "location": "docs/architecture/pipeline-lifecycle.md",
+      "observed_at": "2026-11-21T14:51:08.630Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-07 lifecycle documentation"
+        ]
+      },
+      "sha256": "f80f0694da72d0bd5556dc463fdb6aaa538004fdfc751522446ca0ffa3396bab"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-07-run-record",
+      "kind": "file",
+      "location": "build/runs/build-20261121-h3-stage-lifecycle/run.yaml",
+      "observed_at": "2026-11-21T14:51:08.630Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-07 intermediate checkpoint"
+        ]
+      },
+      "sha256": "92f889312a174abbe4d4017dc387b764e887e938e62389e703d023d99f6b0b89"
     },
     {
       "schema_version": 1,
       "evidence_id": "h3-07-handoff",
       "kind": "file",
       "location": "build/runs/build-20261121-h3-stage-lifecycle/handoff.md",
-      "observed_at": "2026-11-21T14:40:43.949Z",
+      "observed_at": "2026-11-21T14:51:08.630Z",
       "result": "observed",
       "provenance": {
         "kind": "observed",
         "sources": [
-          "H3-07 start checkpoint"
+          "H3-07 intermediate checkpoint"
         ]
       },
-      "sha256": "818eba9e068949299e6d01d0794c83951eaaeeed6ae39b588f6c5c91ad50f476"
+      "sha256": "8610c4c3a05628942726ce2aa8817dce80aeafb48a9bdb51e1fb137cadd904ee"
     }
   ]
 }

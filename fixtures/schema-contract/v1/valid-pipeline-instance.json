@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "pipeline_instance_id": "instance-run-1",
+  "pipeline_ref": "temporary-request-1",
+  "composition_id": "composition-request-1",
+  "run_id": "run-1",
+  "status": "planned",
+  "pipeline_snapshot_ref": "build/runs/run-1/pipeline-snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+  "pipeline_snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "required_pipeline_outputs": ["report"],
+  "revision": 0,
+  "created_at": "2026-11-21T15:00:00.000Z",
+  "updated_at": "2026-11-21T15:00:00.000Z",
+  "stages": [{
+    "stage_id": "verify",
+    "status": "pending",
+    "depends_on": [],
+    "required_inputs": ["request"],
+    "required_outputs": ["report"],
+    "attempt": 0,
+    "max_attempts": 1,
+    "on_exhausted": "fail_run",
+    "skippable": false,
+    "attempts": [],
+    "output_refs": [],
+    "gate_evidence_refs": [],
+    "failure_ref": null
+  }],
+  "exception_route": null,
+  "transitions": [],
+  "state_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}
