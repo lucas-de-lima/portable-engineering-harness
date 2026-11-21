@@ -1,0 +1,11 @@
+H3-08 readiness checkpoint
+Timestamp: 2026-11-21T11:59:38-03:00
+
+H1-05 authority policy is complete at schemas/v1/authority-policy.json.
+H3-07 is complete; its final regression report is
+build/evidence/h3-07-final-validation.txt.
+
+The authoritative build plan defines H3-08 as implementing human-in-the-loop
+questions, grouped questions, and escalation with context/evidence. Its safety
+criterion is that silence never becomes approval of architecture,
+homologation, GMUD, or production.

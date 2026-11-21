@@ -27,3 +27,8 @@ control and an authorization reference; stages with dependents cannot be
 configured as skippable. A new pipeline definition is never written over the
 snapshot; any future revision must remain linked to the original instance and
 be reviewed.
+
+Definition changes are represented by a separate, content-hashed review
+proposal that links the source instance/snapshot to a proposed snapshot and
+review evidence. Proposals require a paused or `needs_input` run; the lifecycle
+does not apply them. Review authority and decisions are handled by H3-08.

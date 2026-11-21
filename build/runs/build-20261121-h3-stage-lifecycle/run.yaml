@@ -3,38 +3,53 @@ run_id: build-20261121-h3-stage-lifecycle
 workspace_kind: harness_source
 work_mode: harness_build
 work_item_id: H3-07
-status: in_progress
+status: completed
 started_at: "2026-11-21T11:39:33-03:00"
+completed_at: "2026-11-21T11:59:38-03:00"
 objective: Implement auditable per-stage lifecycle state, gates, pause/resume, retries, and exception routing while preserving lineage to the exact pipeline snapshot.
 expected_outputs:
   - schemas/v1/pipeline-instance.schema.json
+  - schemas/v1/pipeline-revision-review.schema.json
   - src/application/pipeline-lifecycle.mts
   - src/adapters/local/pipeline-instances.mts
+  - src/application/pipeline-revisions.mts
+  - src/adapters/local/pipeline-revisions.mts
   - scripts/test-h3-07-stage-lifecycle.mts
+  - scripts/test-h3-07-pipeline-revisions.mts
   - fixtures/schema-contract/v1/valid-pipeline-instance.json
   - fixtures/schema-contract/v1/invalid-pipeline-instance.json
+  - fixtures/schema-contract/v1/valid-pipeline-revision-review.json
+  - fixtures/schema-contract/v1/invalid-pipeline-revision-review.json
   - docs/architecture/pipeline-lifecycle.md
 acceptance_criteria:
   - Stage states follow an explicit transition contract and all transition decisions are auditable.
   - Dependency and output gates prevent execution or completion without declared inputs, outputs, and evidence.
   - Pause and resume recover from durable state without restarting an active attempt.
   - Bounded retries require new evidence; exhaustion follows an explicit exception route.
-  - Any pipeline-definition change creates a review linked to the original snapshot before application.
+  - Pipeline-definition changes create durable review proposals linked to the original and proposed snapshots before application.
 limitations:
-  - Review-linked pipeline-definition proposals remain to be implemented; lifecycle APIs do not mutate a frozen pipeline snapshot.
-  - Approval references are recorded, but authority validation belongs to H3-08 HITL.
+  - Revision proposals remain in review_required and are not applied by H3-07.
+  - Human decisions and authority validation are implemented in H3-08.
 evidence:
   - schemas/v1/pipeline-instance.schema.json
   - src/application/pipeline-lifecycle.mts
   - src/adapters/local/pipeline-instances.mts
+  - schemas/v1/pipeline-revision-review.schema.json
+  - src/application/pipeline-revisions.mts
+  - src/adapters/local/pipeline-revisions.mts
   - scripts/test-h3-07-stage-lifecycle.mts
+  - scripts/test-h3-07-pipeline-revisions.mts
   - fixtures/schema-contract/v1/valid-pipeline-instance.json
   - fixtures/schema-contract/v1/invalid-pipeline-instance.json
+  - fixtures/schema-contract/v1/valid-pipeline-revision-review.json
+  - fixtures/schema-contract/v1/invalid-pipeline-revision-review.json
   - docs/architecture/pipeline-lifecycle.md
   - build/runs/build-20261121-h3-stage-lifecycle/events.jsonl
   - build/runs/build-20261121-h3-stage-lifecycle/evidence-index.json
   - build/runs/build-20261121-h3-stage-lifecycle/checkpoint.json
   - build/evidence/h3-07-intermediate-validation.txt
+  - build/evidence/h3-07-final-validation.txt
   - node scripts/test-h3-07-stage-lifecycle.mts
+  - node scripts/test-h3-07-pipeline-revisions.mts
   - node scripts/validate-h1-02-fixtures.mjs
-next_ready_item: null
+next_ready_item: H3-08

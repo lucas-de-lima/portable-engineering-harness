@@ -1,0 +1,34 @@
+schema_version: 1
+run_id: build-20261121-h3-human-review
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H3-08
+status: in_progress
+started_at: "2026-11-21T11:59:38-03:00"
+objective: Implement grouped human-review questions and evidence-backed escalation with explicit authority validation; silence must never authorize protected actions.
+expected_outputs:
+  - schemas/v1/human-review.schema.json
+  - src/application/human-review.mts
+  - src/adapters/local/human-review.mts
+  - scripts/test-h3-08-human-review.mts
+  - fixtures/schema-contract/v1/valid-human-review.json
+  - fixtures/schema-contract/v1/invalid-human-review.json
+  - docs/architecture/human-in-the-loop.md
+acceptance_criteria:
+  - Related questions may be grouped while retaining individual context, evidence, and required decision authority.
+  - Decisions are accepted only from actors authorized by the H1-05 policy for the requested action.
+  - Silence, timeout, missing evidence, or ambiguous response cannot be interpreted as approval.
+  - Escalation is explicit, durable, and preserves the original question and evidence lineage.
+  - Production deployment is never authorized by the H3-08 review flow.
+limitations:
+  - Human decisions are recorded as evidence; no external notification channel or live human response is available in this local implementation.
+  - H3-08 records authorization decisions but does not apply pipeline-definition proposals or perform deployment.
+evidence:
+  - build/evidence/h3-08-readiness.txt
+  - schemas/v1/authority-policy.json
+  - build/runs/build-20261121-h3-stage-lifecycle/checkpoint.json
+  - build/evidence/h3-07-final-validation.txt
+  - build/runs/build-20261121-h3-human-review/events.jsonl
+  - build/runs/build-20261121-h3-human-review/evidence-index.json
+  - build/runs/build-20261121-h3-human-review/checkpoint.json
+next_ready_item: null

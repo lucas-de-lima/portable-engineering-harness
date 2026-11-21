@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "revision_review_id": "not-a-review",
+  "run_id": "run-1",
+  "status": "approved",
+  "created_at": "not-a-date",
+  "change_summary": "",
+  "source": {
+    "pipeline_instance_id": "instance-run-1",
+    "composition_id": "composition-request-1",
+    "pipeline_ref": "temporary-request-1",
+    "snapshot_ref": "invalid",
+    "snapshot_sha256": "bad"
+  },
+  "proposed": {
+    "composition_id": "composition-request-2",
+    "pipeline_ref": "temporary-request-2",
+    "snapshot_ref": "invalid",
+    "snapshot_sha256": "bad"
+  },
+  "review_evidence": {"ref": "", "sha256": "bad"},
+  "review_sha256": "bad"
+}

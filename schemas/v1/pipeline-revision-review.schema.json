@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portable-engineering-harness.local/schemas/v1/pipeline-revision-review.schema.json",
+  "title": "Review-gated pipeline definition revision proposal",
+  "type": "object",
+  "required": ["schema_version", "revision_review_id", "run_id", "status", "created_at", "change_summary", "source", "proposed", "review_evidence", "review_sha256"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "revision_review_id": {"type": "string", "pattern": "^review-[a-f0-9]{20}$"},
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "status": {"const": "review_required"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "change_summary": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object",
+      "required": ["pipeline_instance_id", "composition_id", "pipeline_ref", "snapshot_ref", "snapshot_sha256"],
+      "properties": {
+        "pipeline_instance_id": {"type": "string", "minLength": 1},
+        "composition_id": {"type": "string", "minLength": 1},
+        "pipeline_ref": {"type": "string", "minLength": 1},
+        "snapshot_ref": {"type": "string", "minLength": 1},
+        "snapshot_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "proposed": {
+      "type": "object",
+      "required": ["composition_id", "pipeline_ref", "snapshot_ref", "snapshot_sha256"],
+      "properties": {
+        "composition_id": {"type": "string", "minLength": 1},
+        "pipeline_ref": {"type": "string", "minLength": 1},
+        "snapshot_ref": {"type": "string", "minLength": 1},
+        "snapshot_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "review_evidence": {
+      "type": "object",
+      "required": ["ref", "sha256"],
+      "properties": {
+        "ref": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "review_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "additionalProperties": false
+}

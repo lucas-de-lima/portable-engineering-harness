@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "h3-08-started",
+  "run_id": "build-20261121-h3-human-review",
+  "created_at": "2026-11-21T14:59:38.000Z",
+  "status": "running",
+  "summary": "H3-07 and H1-05 are complete; H3-08 begins grouped human review, evidence-backed escalation, and authority validation.",
+  "completed_refs": [
+    "build/evidence/h3-07-final-validation.txt",
+    "schemas/v1/authority-policy.json"
+  ],
+  "remaining_work": [
+    "Implement grouped human-review request and decision contracts",
+    "Validate decisions and escalation against H1-05 authority policy",
+    "Verify silence, timeout, missing evidence, and production-denial behavior"
+  ],
+  "next_action": "Inspect authority and run-artifact contracts, then implement the human-review application contract.",
+  "build_state_ref": "harness-build.yaml",
+  "evidence_refs": [
+    "h3-08-readiness",
+    "h3-08-authority-policy",
+    "h3-08-h3-07-final-validation"
+  ]
+}

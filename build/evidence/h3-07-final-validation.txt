@@ -1,0 +1,32 @@
+H3-07 final validation
+Timestamp: 2026-11-21T11:59:38-03:00
+
+Passed:
+- test-h2-02-bootstrap.mjs
+- test-h2-03-workspace-resolution.mjs
+- test-h2-04-context-loader.mjs
+- test-h2-05-executor-adapter.mjs
+- test-h2-06-role-registry.mjs
+- test-h2-07-delegation-lifecycle.mjs
+- test-h2-08-capability-matrix.mjs
+- test-h2-09-master-synthesis.mts
+- test-h3-01-project-storage.mts
+- test-h3-02-canonical-memory.mts
+- test-h3-03-run-artifacts.mts
+- test-h3-04-build-recovery.mts
+- test-h3-05-pipeline-graph.mts
+- test-h3-06-pipeline-composer.mts
+- test-h3-07-pipeline-revisions.mts
+- test-h3-07-stage-lifecycle.mts
+- validate-h1-02-fixtures.mjs: 30 fixtures
+- validate-h1-04-transitions.mjs: 8 invariants
+- validate-h1-policy-contracts.mjs: 5 invariants
+- node --check across all .mjs files
+- git diff --check
+- Review evidence persistence rejects missing, outside-root, and tampered files.
+
+The Node runtime's --check mode does not parse TypeScript syntax in .mts files.
+The relevant .mts application and test modules were imported and executed by
+the passing H2/H3 regression scripts. No TypeScript compiler is configured.
+The only validation failures were attempts to use Node --check on .mts files;
+they were incompatible tooling invocations, not application test failures.

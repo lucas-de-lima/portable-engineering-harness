@@ -1,12 +1,19 @@
 # Handoff — H3-07
 
-Status: in progress; intermediate checkpoint.
+Status: completed.
 
 Implemented snapshot-linked pipeline instances, hashed durable state, an
 append-only transition history, dependency/output/evidence gates, pause/resume
 without restarting active attempts, bounded evidence-backed retries, and
-explicit exception routes. H1-H3/H2 regressions and 28 contract fixtures pass.
+explicit exception routes. Added immutable, review-linked definition-change
+proposals that verify both snapshots and the content hash of review evidence.
+Proposals remain `review_required`; H3-07 does not apply them.
 
-Remaining: create a durable review proposal linked to the originating snapshot
-whenever a pipeline definition changes. Approval authority validation is
-reserved for H3-08; no pipeline-definition mutation is currently exposed.
+All H2/H3 regression scripts passed, along with 30 schema-contract fixtures,
+8 state-transition invariants, 5 authority/event/compatibility invariants,
+JavaScript syntax checks, and whitespace validation. See
+`build/evidence/h3-07-final-validation.txt` and the run evidence index.
+
+Next: H3-08 implements grouped human-review questions, evidence-backed
+escalation, and explicit authority validation. Silence, timeout, or missing
+evidence must never count as approval.

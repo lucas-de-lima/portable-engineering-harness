@@ -1,23 +1,24 @@
 {
   "schema_version": 1,
-  "checkpoint_id": "h3-07-intermediate",
+  "checkpoint_id": "h3-07-completed",
   "run_id": "build-20261121-h3-stage-lifecycle",
-  "created_at": "2026-11-21T14:51:08.630Z",
-  "status": "running",
-  "summary": "Stage lifecycle, gates, retries, exception routes, and hash-verified instance persistence pass focused and full regressions.",
+  "created_at": "2026-11-21T14:59:38.000Z",
+  "status": "completed",
+  "summary": "H3-07 lifecycle and immutable review-linked pipeline revision proposals pass full H2/H3 regressions and 30 contract fixtures.",
   "completed_refs": [
     "src/application/pipeline-lifecycle.mts",
     "src/adapters/local/pipeline-instances.mts",
-    "schemas/v1/pipeline-instance.schema.json"
+    "schemas/v1/pipeline-instance.schema.json",
+    "src/application/pipeline-revisions.mts",
+    "src/adapters/local/pipeline-revisions.mts",
+    "schemas/v1/pipeline-revision-review.schema.json"
   ],
-  "remaining_work": [
-    "Implement durable review-linked pipeline-definition proposals",
-    "Run final regressions and close H3-07"
-  ],
-  "next_action": "Add a revision proposal that preserves the original snapshot link and cannot apply without review.",
+  "remaining_work": [],
+  "next_action": "Start H3-08 human-in-the-loop questions, evidence and authority validation.",
   "build_state_ref": "harness-build.yaml",
   "evidence_refs": [
     "h3-07-validation",
+    "h3-07-final-validation",
     "h3-07-schema",
     "h3-07-lifecycle",
     "h3-07-storage",
@@ -25,6 +26,12 @@
     "h3-07-valid-fixture",
     "h3-07-invalid-fixture",
     "h3-07-docs",
+    "h3-07-revision-schema",
+    "h3-07-revision-application",
+    "h3-07-revision-storage",
+    "h3-07-revision-tests",
+    "h3-07-valid-revision-fixture",
+    "h3-07-invalid-revision-fixture",
     "h3-07-run-record",
     "h3-07-handoff"
   ]

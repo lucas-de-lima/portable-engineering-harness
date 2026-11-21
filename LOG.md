@@ -283,3 +283,17 @@
   indexed in the H3-07 run.
 - Still active: add a review-linked proposal path for pipeline-definition
   changes; no definition mutation is currently exposed.
+
+## 2026-11-21 — H3-07 completed; H3-08 started
+
+- H3-07 added immutable pipeline-definition revision proposals linked to both
+  the original and proposed snapshots. Persist/read verifies proposal,
+  snapshot, and review-evidence hashes; proposals remain `review_required`.
+- Full H2/H3 regressions passed, with 30 schema-contract fixtures, 8
+  transition invariants, 5 authority/event/compatibility invariants,
+  JavaScript syntax checks, and whitespace validation. Final evidence is
+  indexed under `build/runs/build-20261121-h3-stage-lifecycle/`.
+- H3-08 is active for grouped human-review questions, evidence-backed
+  escalation, and H1-05 authority validation. Silence, timeout, or missing
+  evidence must never become approval. The H3-08 start checkpoint is
+  `build/runs/build-20261121-h3-human-review/`.

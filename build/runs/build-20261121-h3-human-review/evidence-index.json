@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "run_id": "build-20261121-h3-human-review",
+  "evidence": [
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-readiness",
+      "kind": "test",
+      "location": "build/evidence/h3-08-readiness.txt",
+      "observed_at": "2026-11-21T14:59:38.000Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-08 dependency and plan readiness"
+        ]
+      },
+      "sha256": "8d8652c32e3f86969708a04c7f02fd3bad9da3432939f95173cc8c8bf4b7452a"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-authority-policy",
+      "kind": "file",
+      "location": "schemas/v1/authority-policy.json",
+      "observed_at": "2026-11-21T14:59:38.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H1-05 completed authority policy"
+        ]
+      },
+      "sha256": "2850ff30aaaf7c9f0c6441e8533835f96c80f861d848cbf015b270ffa6914d2b"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-h3-07-final-validation",
+      "kind": "test",
+      "location": "build/evidence/h3-07-final-validation.txt",
+      "observed_at": "2026-11-21T14:59:38.000Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-07 completed prerequisite regressions"
+        ]
+      },
+      "sha256": "92aaeae0b8422d5bc1d0476ec0b0628536c6f3902ec62a2ca8016c90a14b82c9"
+    }
+  ]
+}

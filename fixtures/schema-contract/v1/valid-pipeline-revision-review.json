@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "revision_review_id": "review-8ffe791d9a48a06f73a4",
+  "run_id": "run-1",
+  "status": "review_required",
+  "created_at": "2026-11-21T16:00:00.000Z",
+  "change_summary": "Add a verification stage.",
+  "source": {
+    "pipeline_instance_id": "instance-run-1",
+    "composition_id": "composition-request-1",
+    "pipeline_ref": "temporary-request-1",
+    "snapshot_ref": "build/runs/run-1/pipeline-snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+    "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "proposed": {
+    "composition_id": "composition-request-2",
+    "pipeline_ref": "temporary-request-2",
+    "snapshot_ref": "build/runs/run-1/pipeline-snapshots/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.json",
+    "snapshot_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "review_evidence": {
+    "ref": "reviews/pipeline-change.md",
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "review_sha256": "833cf7889ef1e7b9005c466fefac851b47914ecca365e8ec595cd528e54ce11b"
+}
