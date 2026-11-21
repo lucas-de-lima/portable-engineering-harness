@@ -1,0 +1,16 @@
+H3-10 final validation
+Run: build-20261121-h3-pipeline-promotion
+Work item: H3-10
+Result: passed
+Focused test: scripts/test-h3-10-pipeline-promotion.mts
+Verified:
+- temporary source requirement
+- project/upstream target declaration
+- provenance and immutable snapshot linkage
+- run-independent generalization
+- SHA-256 review evidence persistence and drift detection
+- Lucas-only promote_project_pipeline authority
+- target scope enforcement
+- idempotent persistence
+- review-required to promoted/rejected transition control
+- terminal-state non-regression

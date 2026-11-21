@@ -1,5 +1,20 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-11-21 — H4-01 through H4-10 completed
+
+- Expanded the specialist registry to nine roles across Master and the architecture, engineering, backlog, development, test, QA, review, and release-readiness functions.
+- Implemented the H4 pillar workflow as synthetic, evidence-backed artifacts: proportional architecture pipeline and baseline approval, legacy analysis-only baseline, engineering compatibility escalation, architecture reopening, backlog hierarchy, TDD unit lifecycle, independent QA/review, homologation and conditional GMUD gates, and Lucas-owned next-scope selection.
+- Architecture and reopening authority remain with Lucas; homologation and GMUD remain with external approvers; production deployment stays forbidden.
+- `scripts/test-h4-pillars.mts` and the registry test passed. Next required item is `H5-01`.
+
+## 2026-11-21 — H3-10 completed
+
+- Implemented explicit promotion of temporary pipelines to project/upstream targets.
+- Added an immutable proposal contract and local persistence with source snapshot provenance, generalization fields, review evidence hashes, stable promotion identity, and Lucas-only promotion authority.
+- Promotion can remain `review_required`, become `promoted`, or become `rejected`; automatic promotion is prohibited and terminal state cannot regress.
+- The focused H3-10 test passed. Repeated persistence is idempotent and changed/missing review evidence fails read.
+- Next required work item is `H4-01`, the initial specialist catalog and role contracts.
+
 ## 2026-11-19 — H0-01 completed
 
 - Created the separate executable source repository at `M:\Projetos\portable-engineering-harness`.

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "run_id": "build-20261121-h4-pillars",
+  "evidence": [
+    {
+      "schema_version": 1,
+      "evidence_id": "h4-registry",
+      "kind": "test",
+      "location": "scripts/test-h2-06-role-registry.mjs",
+      "observed_at": "2026-11-21T20:45:00.000Z",
+      "result": "passed",
+      "provenance": {"kind": "observed", "sources": ["h4-specialist-registry"]},
+      "sha256": "6268c6e60195a066db0c140b923ec06f51c1b8da34ed80e3d53a4e9b9f5223a5"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h4-validation",
+      "kind": "test",
+      "location": "build/evidence/h4-validation.txt",
+      "observed_at": "2026-11-21T20:45:00.000Z",
+      "result": "passed",
+      "provenance": {"kind": "observed", "sources": ["h4-pillars-validation"]},
+      "sha256": "01441c24f6bd90d2c4e70eb4b35acb8e45529aeabea020858956112ec918fbf0"
+    }
+  ]
+}
+

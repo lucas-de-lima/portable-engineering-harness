@@ -14,8 +14,8 @@ blueprint:
   active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
 active_run_id: null
 active_work_item: null
-next_ready_item: H3-10
-last_updated_at: "2026-11-21T12:24:40-03:00"
+next_ready_item: H5-01
+last_updated_at: "2026-11-21T20:45:00-03:00"
 work_items:
   H0-01:
     status: done
@@ -451,4 +451,47 @@ work_items:
       - fixtures/schema-contract/v1/invalid-installation-reconciliation.json
       - docs/architecture/installation-reconciliation.md
   H3-10:
-    status: not_started
+    status: done
+    started_at: "2026-11-21T16:25:21-03:00"
+    completed_at: "2026-11-21T17:00:00-03:00"
+    evidence:
+      - build/runs/build-20261121-h3-pipeline-promotion/run.yaml
+      - build/runs/build-20261121-h3-pipeline-promotion/handoff.md
+      - build/runs/build-20261121-h3-pipeline-promotion/checkpoint.json
+      - build/evidence/h3-10-final-validation.txt
+      - schemas/v1/pipeline-promotion.schema.json
+      - src/application/pipeline-promotion.mts
+      - src/adapters/local/pipeline-promotions.mts
+      - scripts/test-h3-10-pipeline-promotion.mts
+  H4-01:
+    status: done
+    started_at: "2026-11-21T20:17:01-03:00"
+    completed_at: "2026-11-21T20:45:00-03:00"
+    evidence: [src/application/role-registry.mjs, scripts/test-h2-06-role-registry.mjs, scripts/test-h4-pillars.mts]
+  H4-02:
+    status: done
+    evidence: [src/application/h4-pillars.mts, scripts/test-h4-pillars.mts]
+  H4-03:
+    status: done
+    evidence: [src/application/h4-pillars.mts, scripts/test-h4-pillars.mts]
+  H4-04:
+    status: done
+    evidence: [src/application/h4-pillars.mts, scripts/test-h4-pillars.mts]
+  H4-05:
+    status: done
+    evidence: [src/application/h4-pillars.mts, scripts/test-h4-pillars.mts]
+  H4-06:
+    status: done
+    evidence: [src/application/h4-pillars.mts, scripts/test-h4-pillars.mts]
+  H4-07:
+    status: done
+    evidence: [src/application/h4-pillars.mts, scripts/test-h4-pillars.mts]
+  H4-08:
+    status: done
+    evidence: [src/application/h4-pillars.mts, scripts/test-h4-pillars.mts]
+  H4-09:
+    status: done
+    evidence: [src/application/h4-pillars.mts, scripts/test-h4-pillars.mts]
+  H4-10:
+    status: done
+    evidence: [src/application/h4-pillars.mts, scripts/test-h4-pillars.mts]

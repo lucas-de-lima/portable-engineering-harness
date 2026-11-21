@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portable-engineering-harness.local/schemas/v1/h4-pillars.schema.json",
+  "title": "H4 specialist pillar artifacts",
+  "type": "object",
+  "required": ["schema_version", "artifact_type", "state_sha256"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "artifact_type": {"enum": [
+      "specialist_catalog",
+      "architecture_proposal",
+      "approved_architecture_baseline",
+      "asis_baseline",
+      "engineering_compatibility",
+      "architecture_reopen",
+      "backlog_hierarchy",
+      "tdd_unit",
+      "independent_qa",
+      "homologation_package",
+      "next_scope_selection"
+    ]},
+    "state_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "additionalProperties": true
+}

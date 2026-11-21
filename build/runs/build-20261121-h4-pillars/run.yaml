@@ -1,0 +1,24 @@
+schema_version: 1
+run_id: build-20261121-h4-pillars
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H4-01
+status: completed
+started_at: "2026-11-21T20:17:01-03:00"
+completed_at: "2026-11-21T20:45:00-03:00"
+objective: Implement H4-01 through H4-10 with specialist roles and end-to-end pillar artifacts while stopping before production.
+expected_outputs:
+  - src/application/role-registry.mjs
+  - src/application/h4-pillars.mts
+  - scripts/test-h4-pillars.mts
+  - schemas/v1/h4-pillars.schema.json
+  - docs/architecture/h4-specialist-pillars.md
+acceptance_criteria:
+  - Nine specialists are registered with separate boundaries and outputs.
+  - Architecture alternatives require Lucas approval.
+  - Legacy as-is mode is analysis-only.
+  - Engineering conflicts escalate to architecture.
+  - Backlog, TDD, QA and independent review are evidence-backed.
+  - Homologation and GMUD require external authority and do not deploy.
+  - Development closes a unit before waiting for Lucas to select the next scope.
+next_ready_item: H5-01

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "h3-10-completed",
+  "run_id": "build-20261121-h3-pipeline-promotion",
+  "created_at": "2026-11-21T17:00:00.000Z",
+  "status": "completed",
+  "summary": "H3-10 completed explicit, review-gated and authority-pinned temporary pipeline promotion.",
+  "completed_refs": [
+    "schemas/v1/pipeline-promotion.schema.json",
+    "src/application/pipeline-promotion.mts",
+    "src/adapters/local/pipeline-promotions.mts",
+    "scripts/test-h3-10-pipeline-promotion.mts"
+  ],
+  "remaining_work": [],
+  "next_action": "Start H4-01: define the initial specialist catalog and role contracts.",
+  "build_state_ref": "harness-build.yaml",
+  "evidence_refs": [
+    "h3-10-pipeline-promotion"
+  ]
+}

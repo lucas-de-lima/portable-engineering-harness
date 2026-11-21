@@ -1,0 +1,30 @@
+schema_version: 1
+run_id: build-20261121-h3-pipeline-promotion
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H3-10
+status: completed
+started_at: "2026-11-21T16:25:21-03:00"
+completed_at: "2026-11-21T17:00:00-03:00"
+objective: Implement explicit promotion of a temporary pipeline to a project or upstream with provenance, generalization, review, and declared authority; never promote automatically.
+expected_outputs:
+  - src/application/pipeline-promotion.mts
+  - src/adapters/local/pipeline-promotions.mts
+  - schemas/v1/pipeline-promotion.schema.json
+  - scripts/test-h3-10-pipeline-promotion.mts
+acceptance_criteria:
+  - Promotion requires an explicitly temporary source pipeline and immutable snapshot lineage.
+  - Generalization removes run-specific fields and declares reusable inputs and outputs.
+  - Review evidence is hashed, project-contained, and reverified before promotion.
+  - Only Lucas can authorize promote_project_pipeline and only for the declared target scope.
+  - Promotion is idempotent and never occurs automatically.
+limitations:
+  - No live human identity provider or notification system is integrated.
+  - The approval adapter consumes an already verified local human-review authorization.
+evidence:
+  - build/evidence/h3-10-final-validation.txt
+  - schemas/v1/pipeline-promotion.schema.json
+  - src/application/pipeline-promotion.mts
+  - src/adapters/local/pipeline-promotions.mts
+  - scripts/test-h3-10-pipeline-promotion.mts
+next_ready_item: H4-01
