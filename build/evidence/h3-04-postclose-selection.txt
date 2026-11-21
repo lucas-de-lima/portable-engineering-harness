@@ -1,0 +1,5 @@
+Post-completion recovery CLI
+node src/composition/build-state-cli.mts: passed
+Decision: start_ready
+Selected item: H3-05
+Dependencies: H1-03, H2-06

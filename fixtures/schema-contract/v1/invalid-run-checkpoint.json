@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "",
+  "run_id": "fixture-run",
+  "created_at": "invalid",
+  "status": "unknown",
+  "summary": "",
+  "completed_refs": [],
+  "remaining_work": [],
+  "next_action": ""
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portable-engineering-harness.local/schemas/v1/run-artifacts.schema.json",
+  "title": "Durable run, evidence, checkpoint and handoff artifacts",
+  "$defs": {
+    "ref": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "provenance": {
+      "type": "object",
+      "required": ["kind", "sources"],
+      "properties": {
+        "kind": {"enum": ["observed", "inferred", "proposed", "human_confirmed"]},
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/ref"}}
+      },
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "required": ["schema_version", "event_id", "event_type", "occurred_at", "actor", "run_id", "correlation_id", "payload_classification"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "event_id": {"type": "string", "minLength": 1},
+        "event_type": {"type": "string", "minLength": 1},
+        "occurred_at": {"$ref": "#/$defs/timestamp"},
+        "actor": {"type": "string", "minLength": 1},
+        "run_id": {"type": "string", "minLength": 1},
+        "correlation_id": {"type": "string", "minLength": 1},
+        "payload_classification": {"enum": ["synthetic", "public", "internal", "confidential", "regulated", "secret"]},
+        "caused_by": {"type": ["string", "null"]},
+        "artifact_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}}
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["schema_version", "evidence_id", "kind", "location", "observed_at", "result", "provenance", "sha256"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "evidence_id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["file", "command", "test", "review", "approval", "source"]},
+        "location": {"$ref": "#/$defs/ref"},
+        "observed_at": {"$ref": "#/$defs/timestamp"},
+        "result": {"enum": ["passed", "failed", "observed", "not_applicable", "unknown"]},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "evidenceIndex": {
+      "type": "object",
+      "required": ["schema_version", "run_id", "evidence"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "run_id": {"type": "string", "minLength": 1},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+      },
+      "additionalProperties": false
+    },
+    "checkpoint": {
+      "type": "object",
+      "required": ["schema_version", "checkpoint_id", "run_id", "created_at", "status", "summary", "completed_refs", "remaining_work", "next_action"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "checkpoint_id": {"type": "string", "minLength": 1},
+        "run_id": {"type": "string", "minLength": 1},
+        "created_at": {"$ref": "#/$defs/timestamp"},
+        "status": {"enum": ["running", "paused", "needs_input", "failed", "cancelled", "completed"]},
+        "summary": {"type": "string", "minLength": 1},
+        "completed_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}},
+        "remaining_work": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "next_action": {"type": "string", "minLength": 1},
+        "build_state_ref": {"type": ["string", "null"]},
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}}
+      },
+      "additionalProperties": false
+    },
+    "handoff": {
+      "type": "object",
+      "required": ["schema_version", "handoff_id", "run_id", "status", "completed_refs", "remaining_work", "next_action", "created_at"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "handoff_id": {"type": "string", "minLength": 1},
+        "run_id": {"type": "string", "minLength": 1},
+        "status": {"type": "string", "minLength": 1},
+        "completed_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}},
+        "remaining_work": {"type": "array", "items": {"type": "string"}},
+        "next_action": {"type": "string", "minLength": 1},
+        "created_at": {"$ref": "#/$defs/timestamp"},
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}}
+      },
+      "additionalProperties": false
+    }
+  }
+}

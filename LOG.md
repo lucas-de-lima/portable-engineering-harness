@@ -189,3 +189,86 @@
   together.
 - Future agents must verify Git state and evidence at the turn boundary rather
   than relying on a conversational checkpoint.
+
+## 2026-11-21 — H3-03 checkpoint started
+
+- Active work: run/event log, evidence index, checkpoint and handoff persistence.
+- Lucas clarified that `BLUEPRINT_STATUS.yaml`, `MEMORY.md`, and `LOG.md` are
+  required at every checkpoint. The source and blueprint repositories will be
+  synchronized at start, intermediate checkpoints and close.
+
+## 2026-11-21 — H3-03 intermediate checkpoint
+
+- Implemented strict append-only events, SHA-256 evidence index, and atomic
+  checkpoint/handoff JSON persistence with recovery readers.
+- Initial H3-03 unit tests, MTS syntax check, and 18 contract fixtures passed.
+- Persisted intermediate event, evidence index, checkpoint, and verification
+  report. Full regression and final close remain.
+
+## 2026-11-21 — H3-03 completed; H3-04 started
+
+- H3-03 final regression passed: H3-01 through H3-03 suites, H2-02 through
+  H2-09 regressions, 22 schema-contract fixtures, 8 state-transition checks,
+  5 authority/event/compatibility checks, MTS syntax, and whitespace.
+- Persisted final validation report, evidence index, completion event,
+  checkpoint, and handoff. Cross-process event locking and external providers
+  remain explicit limitations.
+- Started H3-04 to recover build state and select the next ready item from
+  canonical state and plan dependencies.
+
+## 2026-11-21 — H3-04 intermediate recovery checkpoint
+
+- Recovery found duplicate top-level state keys left in `harness-build.yaml` by
+  prior edits. The manifest is normalized to one authoritative set of active,
+  next-item, and update fields.
+- The recovery parser rejects duplicate fields and run/work-item mismatches,
+  parses the plan's dependency column, resumes only a matching in-progress run,
+  and fails closed on unknown dependencies or contradictory next-item state.
+- The live CLI now reconstructs the active H3-04 run from repository artifacts.
+
+## 2026-11-21 — H3-04 completed; H3-05 ready
+
+- Implemented the fail-closed build-state/plan parser, active-run resumption,
+  dependency range expansion, and ready-item selection CLI.
+- Normalized duplicate top-level active/next keys discovered in build state.
+- H3-01 through H3-04 tests, H2-02 through H2-09 regressions, 22 contract
+  fixtures, 8 state checks, 5 policy checks, actual recovery CLI and whitespace
+  verification passed. Final event, evidence index, checkpoint and handoff are
+  persisted. Next: `H3-05`.
+
+## 2026-11-21 — H3-05 checkpoint started
+
+- H3-04's actual post-close recovery CLI selected H3-05 from the canonical
+  plan; the command result was added to H3-04's event/evidence artifacts.
+- Began H3-05: pipeline graph schema and dependency/input/output/role validator.
+
+## 2026-11-21 — H3-05 intermediate checkpoint
+
+- Added the graph schema, structural validator, and valid/invalid fixtures.
+- Validation checks duplicate IDs, unknown/missing dependencies, cycles,
+  registered roles/pillars, required outputs, unprovided inputs, missing
+  producer dependencies, and stable topological order.
+- H3-05 tests, 24 contract fixtures, syntax and whitespace checks passed.
+  Persisted the intermediate evidence index and checkpoint; full regressions
+  remain pending.
+
+## 2026-11-21 — H3-05 completed; H3-06 started
+
+- H3-05 passed H3-01 through H3-05 suites, H2 regressions, 24 schema
+  fixtures, state/policy checks, recovery CLI, MTS syntax and whitespace.
+- Persisted final validation, event, evidence index, checkpoint and handoff.
+- Started H3-06 for proportional pipeline composition with explicit rationale,
+  provenance, H3-05 validation and an immutable snapshot reference.
+
+## 2026-11-21 — H3-06 completed; H3-07 started
+
+- H3-06 adds a proportional pipeline composer, versioned composition contract,
+  deterministic reuse tie-break, explicit rejection of undeclared external
+  inputs, and canonical per-run snapshots verified by SHA-256 on recovery.
+- Full H1-H3/H2 regressions passed, including 26 schema-contract fixtures,
+  8 transition invariants, 5 authority/event/compatibility invariants, syntax
+  checks, and `git diff --check`. Evidence is indexed in the H3-06 run.
+- H3-07 is active for per-stage execution state, gates, pause/resume, retries,
+  and exception routing, with auditable lineage to the exact pipeline snapshot.
+- Source `harness-build.yaml` and blueprint `BLUEPRINT_STATUS.yaml`, `MEMORY.md`,
+  and `LOG.md` now agree on H3-07.

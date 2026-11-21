@@ -1,0 +1,38 @@
+schema_version: 1
+run_id: build-20261121-h3-run-artifacts
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H3-03
+status: completed
+started_at: "2026-11-21T11:24:41-03:00"
+completed_at: "2026-11-21T11:28:29-03:00"
+objective: Implement durable append-only run events, provenance-backed evidence indexing, and recoverable checkpoints and handoffs.
+expected_outputs:
+  - schemas/v1/run-artifacts.schema.json
+  - src/adapters/local/run-artifacts.mts
+  - scripts/test-h3-03-run-artifacts.mts
+  - docs/architecture/run-events-evidence-and-checkpoints.md
+acceptance_criteria:
+  - Run events are append-only and reject invalid or secret-classified data.
+  - Evidence references preserve content hashes, result and provenance.
+  - Checkpoint and handoff artifacts are recoverable from a later session.
+evidence:
+  - schemas/v1/run-artifacts.schema.json
+  - src/adapters/local/run-artifacts.mts
+  - scripts/test-h3-03-run-artifacts.mts
+  - docs/architecture/run-events-evidence-and-checkpoints.md
+  - fixtures/schema-contract/v1/valid-run-event.json
+  - fixtures/schema-contract/v1/invalid-run-event.json
+  - fixtures/schema-contract/v1/valid-evidence-index.json
+  - fixtures/schema-contract/v1/invalid-evidence-index.json
+  - build/runs/build-20261121-h3-run-artifacts/events.jsonl
+  - build/runs/build-20261121-h3-run-artifacts/evidence-index.json
+  - build/runs/build-20261121-h3-run-artifacts/checkpoint.json
+  - build/evidence/h3-03-intermediate-validation.txt
+  - build/evidence/h3-03-final-validation.txt
+  - node scripts/test-h3-03-run-artifacts.mts
+  - node scripts/validate-h1-02-fixtures.mjs
+limitations:
+  - Event append is single-writer; cross-process locking is not implemented.
+  - External trace and episodic-memory providers remain unconfigured.
+next_ready_item: H3-04

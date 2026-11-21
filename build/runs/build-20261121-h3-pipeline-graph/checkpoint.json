@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "h3-05-final",
+  "run_id": "build-20261121-h3-pipeline-graph",
+  "created_at": "2026-11-21T14:35:10.813Z",
+  "status": "completed",
+  "summary": "Versioned pipeline graph schema and registry-aware structural validator implemented and regression-verified.",
+  "completed_refs": [
+    "schemas/v1/pipeline-graph.schema.json",
+    "src/application/pipeline-graph.mts",
+    "docs/architecture/pipeline-graph-validation.md"
+  ],
+  "remaining_work": [],
+  "next_action": "Start H3-06 proportional pipeline generator/composer.",
+  "build_state_ref": "harness-build.yaml",
+  "evidence_refs": [
+    "h3-05-intermediate-validation",
+    "h3-05-final-validation"
+  ]
+}

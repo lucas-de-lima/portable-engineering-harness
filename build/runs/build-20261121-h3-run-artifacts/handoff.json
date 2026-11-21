@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "handoff_id": "h3-03-final-handoff",
+  "run_id": "build-20261121-h3-run-artifacts",
+  "status": "completed",
+  "completed_refs": [
+    "build/runs/build-20261121-h3-run-artifacts/events.jsonl",
+    "build/runs/build-20261121-h3-run-artifacts/evidence-index.json",
+    "build/runs/build-20261121-h3-run-artifacts/checkpoint.json"
+  ],
+  "remaining_work": [],
+  "next_action": "Start H3-04 build-state recovery and ready work-item selection.",
+  "created_at": "2026-11-21T14:28:27.525Z",
+  "evidence_refs": [
+    "h3-03-final-validation"
+  ]
+}

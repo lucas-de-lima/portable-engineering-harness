@@ -1,0 +1,39 @@
+schema_version: 1
+run_id: build-20261121-h3-pipeline-composer
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H3-06
+status: completed
+started_at: "2026-11-21T11:35:03-03:00"
+completed_at: "2026-11-21T11:39:33-03:00"
+objective: Compose a pipeline proportional to an approved request, reuse H3-05 graph validation, and preserve composition rationale, provenance, reuse choice, and snapshot.
+expected_outputs:
+  - schemas/v1/pipeline-composition.schema.json
+  - src/application/pipeline-composer.mts
+  - src/adapters/local/pipeline-snapshots.mts
+  - scripts/test-h3-06-pipeline-composer.mts
+  - docs/architecture/pipeline-composition.md
+  - fixtures/schema-contract/v1/valid-pipeline-composition.json
+  - fixtures/schema-contract/v1/invalid-pipeline-composition.json
+acceptance_criteria:
+  - A request is mapped to a selected reusable pipeline or a newly composed temporary graph with explicit rationale.
+  - Every composed graph passes H3-05 validation before it can be returned.
+  - External inputs are limited to those explicitly declared in the request.
+  - The result preserves decision provenance and a canonical snapshot whose content hash is verified on recovery.
+evidence:
+  - schemas/v1/pipeline-composition.schema.json
+  - src/application/pipeline-composer.mts
+  - src/adapters/local/pipeline-snapshots.mts
+  - scripts/test-h3-06-pipeline-composer.mts
+  - fixtures/schema-contract/v1/valid-pipeline-composition.json
+  - fixtures/schema-contract/v1/invalid-pipeline-composition.json
+  - docs/architecture/pipeline-composition.md
+  - build/runs/build-20261121-h3-pipeline-composer/events.jsonl
+  - build/runs/build-20261121-h3-pipeline-composer/evidence-index.json
+  - build/runs/build-20261121-h3-pipeline-composer/checkpoint.json
+  - build/evidence/h3-06-final-validation.txt
+  - node scripts/test-h3-06-pipeline-composer.mts
+  - node scripts/validate-h1-02-fixtures.mjs
+limitations:
+  - Snapshot persistence records the exact run composition; mutable pipeline-instance lifecycle is deferred to H3-07 and promotion to H3-10.
+next_ready_item: H3-07

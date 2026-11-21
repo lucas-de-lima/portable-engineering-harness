@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "composition_id": "composition-request-001",
+  "request_id": "request-001",
+  "run_id": "run-001",
+  "decision": "composed",
+  "selected_pipeline_ref": null,
+  "rationale": "Composed the minimal dependency closure.",
+  "rejected_candidates": [],
+  "execution_order": ["verify"],
+  "provenance": {"kind": "proposed", "sources": ["request:request-001"]},
+  "pipeline": {
+    "schema_version": 1,
+    "pipeline_id": "temporary-request-001",
+    "version": "1.0.0",
+    "purpose": "Verify this request.",
+    "kind": "temporary",
+    "inputs": ["change-set"],
+    "stages": [{
+      "schema_version": 1,
+      "stage_id": "verify",
+      "version": "1.0.0",
+      "pillar": "development",
+      "purpose": "Run verification.",
+      "executor_kind": "agent",
+      "agent_roles": ["development-specialist"],
+      "depends_on": [],
+      "inputs": ["change-set"],
+      "outputs": ["test-report"],
+      "completion_policy": "tests passed",
+      "failure_policy": "stop",
+      "retry_policy": "new attempt"
+    }],
+    "terminal_conditions": ["passed"],
+    "provenance": {"kind": "proposed", "sources": ["request:request-001"]}
+  },
+  "snapshotRef": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "snapshotSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+}

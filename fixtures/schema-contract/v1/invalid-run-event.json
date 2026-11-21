@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "event_id": "event-secret",
+  "event_type": "run.started",
+  "occurred_at": "not-a-date",
+  "actor": "master",
+  "run_id": "fixture-run",
+  "correlation_id": "correlation-001",
+  "payload_classification": "secret",
+  "payload": "must not be persisted"
+}

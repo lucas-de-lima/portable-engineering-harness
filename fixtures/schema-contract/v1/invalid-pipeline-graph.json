@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "pipeline_id": "invalid-pipeline",
+  "version": "1.0.0",
+  "purpose": "Must be rejected before dispatch.",
+  "kind": "temporary",
+  "inputs": [],
+  "stages": [
+    {
+      "schema_version": 1,
+      "stage_id": "first",
+      "version": "1.0.0",
+      "pillar": "development",
+      "purpose": "First cyclic stage.",
+      "executor_kind": "agent",
+      "agent_roles": ["unknown-role"],
+      "depends_on": ["second"],
+      "inputs": [],
+      "outputs": ["first-output"],
+      "completion_policy": "complete",
+      "failure_policy": "stop",
+      "retry_policy": "new attempt"
+    },
+    {
+      "schema_version": 1,
+      "stage_id": "second",
+      "version": "1.0.0",
+      "pillar": "development",
+      "purpose": "Second cyclic stage.",
+      "executor_kind": "agent",
+      "agent_roles": ["development-specialist"],
+      "depends_on": ["first"],
+      "inputs": [],
+      "outputs": ["second-output"],
+      "completion_policy": "complete",
+      "failure_policy": "stop",
+      "retry_policy": "new attempt"
+    }
+  ],
+  "terminal_conditions": ["must not pass"],
+  "provenance": {"kind": "proposed", "sources": ["request-002"]}
+}

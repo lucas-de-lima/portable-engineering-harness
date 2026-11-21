@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "run_id": "build-20261121-h3-build-recovery",
+  "evidence": [
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-04-final-validation",
+      "kind": "test",
+      "location": "build/evidence/h3-04-final-validation.txt",
+      "observed_at": "2026-11-21T14:32:32.633Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "tool execution: full H3-04 regression validation"
+        ]
+      },
+      "sha256": "48370d7504898a42cef34819f6982254f6e37a0e3c3e58e5d5ca4796caa9fdf7"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-04-postclose-selection",
+      "kind": "command",
+      "location": "build/evidence/h3-04-postclose-selection.txt",
+      "observed_at": "2026-11-21T14:33:05.556Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "tool execution: node src/composition/build-state-cli.mts"
+        ]
+      },
+      "sha256": "db23622b96fd70ec51f2fa41c621134c8d3d4175229909302d6bfca9ac3a870a"
+    }
+  ]
+}

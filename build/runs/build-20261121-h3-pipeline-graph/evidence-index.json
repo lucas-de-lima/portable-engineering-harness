@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "run_id": "build-20261121-h3-pipeline-graph",
+  "evidence": [
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-05-intermediate-validation",
+      "kind": "test",
+      "location": "build/evidence/h3-05-intermediate-validation.txt",
+      "observed_at": "2026-11-21T14:34:40.192Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "tool execution: H3-05 initial validation"
+        ]
+      },
+      "sha256": "06e9d426c6f42ce9fcdc58a7f7379c411eade8d820fe62f105516d51ccc1a50c"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-05-final-validation",
+      "kind": "test",
+      "location": "build/evidence/h3-05-final-validation.txt",
+      "observed_at": "2026-11-21T14:35:10.804Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "tool execution: full H3-05 regression validation"
+        ]
+      },
+      "sha256": "49680a62492834186e5723492e273438fafd99ec3a9278946463c7d8ea3cf48e"
+    }
+  ]
+}

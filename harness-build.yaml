@@ -12,8 +12,10 @@ blueprint:
   package: portable-engineering-harness-blueprint
   package_version: 1.0.0
   active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
-active_run_id: build-20261121-h3-project-storage
-active_work_item: H3-01
+active_run_id: build-20261121-h3-stage-lifecycle
+active_work_item: H3-07
+next_ready_item: H3-07
+last_updated_at: "2026-11-21T11:39:33-03:00"
 work_items:
   H0-01:
     status: done
@@ -305,7 +307,83 @@ work_items:
       - Each canonical domain has an owner and stable artifact references.
       - Duplicate, missing, or outside-root references are rejected.
       - The index supports explicit provenance and evidence hashes.
-active_run_id: null
-active_work_item: null
-next_ready_item: H3-03
-last_updated_at: "2026-11-21T11:17:28-03:00"
+  H3-03:
+    status: done
+    started_at: "2026-11-21T11:24:41-03:00"
+    completed_at: "2026-11-21T11:28:29-03:00"
+    evidence:
+      - build/runs/build-20261121-h3-run-artifacts/run.yaml
+      - build/runs/build-20261121-h3-run-artifacts/handoff.md
+      - build/runs/build-20261121-h3-run-artifacts/events.jsonl
+      - build/runs/build-20261121-h3-run-artifacts/evidence-index.json
+      - build/runs/build-20261121-h3-run-artifacts/checkpoint.json
+      - build/evidence/h3-03-intermediate-validation.txt
+      - build/evidence/h3-03-final-validation.txt
+      - schemas/v1/run-artifacts.schema.json
+      - src/adapters/local/run-artifacts.mts
+      - scripts/test-h3-03-run-artifacts.mts
+      - docs/architecture/run-events-evidence-and-checkpoints.md
+    acceptance:
+      - Run events are append-only and reject invalid or secret-classified data.
+      - Evidence references preserve content hashes, result and provenance.
+      - Checkpoint and handoff artifacts are recoverable from a later session.
+  H3-04:
+    status: done
+    started_at: "2026-11-21T11:28:29-03:00"
+    completed_at: "2026-11-21T11:32:22-03:00"
+    evidence:
+      - build/runs/build-20261121-h3-build-recovery/run.yaml
+      - build/runs/build-20261121-h3-build-recovery/handoff.md
+      - build/runs/build-20261121-h3-build-recovery/events.jsonl
+      - build/runs/build-20261121-h3-build-recovery/evidence-index.json
+      - build/runs/build-20261121-h3-build-recovery/checkpoint.json
+      - build/evidence/h3-04-final-validation.txt
+      - build/evidence/h3-04-postclose-selection.txt
+      - src/application/build-state-recovery.mts
+      - src/composition/build-state-cli.mts
+      - scripts/test-h3-04-build-recovery.mts
+      - docs/architecture/build-state-recovery.md
+    acceptance:
+      - A fresh source session recovers workspace identity and the active run from canonical artifacts.
+      - Ready work is selected from plan dependencies and durable item status, not transcript memory.
+      - Missing, conflicting or unknown state fails explicitly.
+  H3-05:
+    status: done
+    started_at: "2026-11-21T11:33:08-03:00"
+    completed_at: "2026-11-21T11:35:03-03:00"
+    evidence:
+      - build/runs/build-20261121-h3-pipeline-graph/run.yaml
+      - build/runs/build-20261121-h3-pipeline-graph/handoff.md
+      - build/runs/build-20261121-h3-pipeline-graph/events.jsonl
+      - build/runs/build-20261121-h3-pipeline-graph/evidence-index.json
+      - build/runs/build-20261121-h3-pipeline-graph/checkpoint.json
+      - build/evidence/h3-05-intermediate-validation.txt
+      - build/evidence/h3-05-final-validation.txt
+      - schemas/v1/pipeline-graph.schema.json
+      - src/application/pipeline-graph.mts
+      - scripts/test-h3-05-pipeline-graph.mts
+      - docs/architecture/pipeline-graph-validation.md
+  H3-06:
+    status: done
+    started_at: "2026-11-21T11:35:03-03:00"
+    completed_at: "2026-11-21T11:39:33-03:00"
+    evidence:
+      - build/runs/build-20261121-h3-pipeline-composer/run.yaml
+      - build/runs/build-20261121-h3-pipeline-composer/handoff.md
+      - build/runs/build-20261121-h3-pipeline-composer/events.jsonl
+      - build/runs/build-20261121-h3-pipeline-composer/evidence-index.json
+      - build/runs/build-20261121-h3-pipeline-composer/checkpoint.json
+      - build/evidence/h3-06-final-validation.txt
+      - schemas/v1/pipeline-composition.schema.json
+      - src/application/pipeline-composer.mts
+      - src/adapters/local/pipeline-snapshots.mts
+      - scripts/test-h3-06-pipeline-composer.mts
+      - fixtures/schema-contract/v1/valid-pipeline-composition.json
+      - fixtures/schema-contract/v1/invalid-pipeline-composition.json
+      - docs/architecture/pipeline-composition.md
+  H3-07:
+    status: in_progress
+    started_at: "2026-11-21T11:39:33-03:00"
+    evidence:
+      - build/runs/build-20261121-h3-stage-lifecycle/run.yaml
+      - build/runs/build-20261121-h3-stage-lifecycle/handoff.md

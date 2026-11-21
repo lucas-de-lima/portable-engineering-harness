@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "pipeline_id": "fixture-pipeline",
+  "version": "1.0.0",
+  "purpose": "Validate implementation output.",
+  "kind": "temporary",
+  "inputs": ["request"],
+  "stages": [
+    {
+      "schema_version": 1,
+      "stage_id": "implement",
+      "version": "1.0.0",
+      "pillar": "development",
+      "purpose": "Implement assigned scope.",
+      "executor_kind": "agent",
+      "agent_roles": ["development-specialist"],
+      "depends_on": [],
+      "inputs": ["request"],
+      "outputs": ["change-set"],
+      "completion_policy": "change and evidence are produced",
+      "failure_policy": "stop and report",
+      "retry_policy": "create linked attempt"
+    },
+    {
+      "schema_version": 1,
+      "stage_id": "verify",
+      "version": "1.0.0",
+      "pillar": "development",
+      "purpose": "Run required verification.",
+      "executor_kind": "agent",
+      "agent_roles": ["development-specialist"],
+      "depends_on": ["implement"],
+      "inputs": ["change-set"],
+      "outputs": ["test-report"],
+      "completion_policy": "required tests pass",
+      "failure_policy": "return failure evidence",
+      "retry_policy": "create linked attempt"
+    }
+  ],
+  "terminal_conditions": ["verification passed"],
+  "provenance": {"kind": "proposed", "sources": ["request-001"]}
+}

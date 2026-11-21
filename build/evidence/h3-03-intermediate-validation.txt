@@ -1,0 +1,4 @@
+H3-03 intermediate verification
+node scripts/test-h3-03-run-artifacts.mts: passed
+node scripts/validate-h1-02-fixtures.mjs: passed (18 fixtures)
+node --check src/adapters/local/run-artifacts.mts: passed

@@ -1,0 +1,5 @@
+H3-05 intermediate verification
+node scripts/test-h3-05-pipeline-graph.mts: passed
+node scripts/validate-h1-02-fixtures.mjs: passed (24 fixtures)
+node --check MTS modules: passed
+git diff --check: passed

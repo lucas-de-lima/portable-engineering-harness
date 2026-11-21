@@ -1,0 +1,33 @@
+schema_version: 1
+run_id: build-20261121-h3-build-recovery
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H3-04
+status: completed
+started_at: "2026-11-21T11:28:29-03:00"
+completed_at: "2026-11-21T11:32:22-03:00"
+objective: Recover Harness build identity and choose the next ready work item from the canonical build state and blueprint plan.
+expected_outputs:
+  - src/application/build-state-recovery.mts
+  - scripts/test-h3-04-build-recovery.mts
+  - docs/architecture/build-state-recovery.md
+acceptance_criteria:
+  - A fresh source session recovers workspace identity and the active run from canonical artifacts.
+  - Ready work is selected from plan dependencies and durable item status, not transcript memory.
+  - Missing, conflicting or unknown state fails explicitly.
+evidence:
+  - src/application/build-state-recovery.mts
+  - src/composition/build-state-cli.mts
+  - scripts/test-h3-04-build-recovery.mts
+  - docs/architecture/build-state-recovery.md
+  - build/runs/build-20261121-h3-build-recovery/events.jsonl
+  - build/runs/build-20261121-h3-build-recovery/evidence-index.json
+  - build/runs/build-20261121-h3-build-recovery/checkpoint.json
+  - build/evidence/h3-04-final-validation.txt
+  - build/evidence/h3-04-postclose-selection.txt
+  - node scripts/test-h3-04-build-recovery.mts
+  - node src/composition/build-state-cli.mts
+  - H2/H3 regression suite and H1 contract validation
+limitations:
+  - The source repository intentionally has no full YAML dependency; parsing must remain a narrowly scoped, fail-closed subset.
+next_ready_item: H3-05

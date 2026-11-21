@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "run_id": "build-20261121-h3-stage-lifecycle",
+  "evidence": [
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-07-run-record",
+      "kind": "file",
+      "location": "build/runs/build-20261121-h3-stage-lifecycle/run.yaml",
+      "observed_at": "2026-11-21T14:40:43.949Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-07 start checkpoint"
+        ]
+      },
+      "sha256": "77178e35b75d3b65411fa3f4e67a52c4a57fb9443dbde47d4b918934dafe0c24"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-07-handoff",
+      "kind": "file",
+      "location": "build/runs/build-20261121-h3-stage-lifecycle/handoff.md",
+      "observed_at": "2026-11-21T14:40:43.949Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-07 start checkpoint"
+        ]
+      },
+      "sha256": "818eba9e068949299e6d01d0794c83951eaaeeed6ae39b588f6c5c91ad50f476"
+    }
+  ]
+}

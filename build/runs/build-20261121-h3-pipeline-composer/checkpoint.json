@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "h3-06-final",
+  "run_id": "build-20261121-h3-pipeline-composer",
+  "created_at": "2026-11-21T14:40:43.949Z",
+  "status": "completed",
+  "summary": "Proportional pipeline composition, request input enforcement, and content-addressed snapshots passed full regression.",
+  "completed_refs": [
+    "schemas/v1/pipeline-composition.schema.json",
+    "src/application/pipeline-composer.mts",
+    "src/adapters/local/pipeline-snapshots.mts"
+  ],
+  "remaining_work": [],
+  "next_action": "Continue with H3-07 stage lifecycle state, gates, pause/resume, retries, and exception routing.",
+  "build_state_ref": "harness-build.yaml",
+  "evidence_refs": [
+    "h3-06-validation",
+    "h3-06-schema",
+    "h3-06-composer",
+    "h3-06-snapshot-adapter",
+    "h3-06-tests",
+    "h3-06-valid-fixture",
+    "h3-06-invalid-fixture",
+    "h3-06-docs"
+  ]
+}

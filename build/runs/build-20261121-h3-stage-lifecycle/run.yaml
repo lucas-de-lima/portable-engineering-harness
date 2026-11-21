@@ -1,0 +1,23 @@
+schema_version: 1
+run_id: build-20261121-h3-stage-lifecycle
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H3-07
+status: in_progress
+started_at: "2026-11-21T11:39:33-03:00"
+objective: Implement auditable per-stage lifecycle state, gates, pause/resume, retries, and exception routing while preserving lineage to the exact pipeline snapshot.
+expected_outputs:
+  - schemas/v1/pipeline-instance.schema.json
+  - src/application/pipeline-lifecycle.mts
+  - src/adapters/local/pipeline-instances.mts
+  - scripts/test-h3-07-stage-lifecycle.mts
+  - docs/architecture/pipeline-lifecycle.md
+acceptance_criteria:
+  - Stage states follow an explicit transition contract and all transition decisions are auditable.
+  - Gates block downstream stages until their declared conditions are satisfied.
+  - Pause and resume recover from durable state without duplicating completed effects.
+  - Retry attempts and exhausted retries route to explicit exception handling.
+  - Any changed pipeline definition remains linked to its originating snapshot and requires review.
+limitations: []
+evidence: []
+next_ready_item: null

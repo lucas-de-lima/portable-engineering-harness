@@ -19,6 +19,12 @@ You are building the Portable Engineering Harness itself. This is a
 
 - A work item is not complete until `harness-build.yaml`, `MEMORY.md`, `LOG.md`,
   and the matching run/handoff are all updated and committed together.
+- At every checkpoint, including start, interruption, or phase transition,
+  update `BLUEPRINT_STATUS.yaml` and the blueprint package's `MEMORY.md` and
+  `LOG.md` as well as the source repository's matching state and memory files.
+- The source and blueprint status must agree on the active item, completed
+  work, and next required item. Recompute and verify the blueprint package
+  manifest whenever files in that package change.
 - Updating code or an `.mts` module without updating canonical memory and log
   is a protocol violation. Do not close or report the work item while these
   updates are missing.

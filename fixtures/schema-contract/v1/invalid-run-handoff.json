@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "handoff_id": "",
+  "run_id": "fixture-run",
+  "status": "",
+  "completed_refs": ["../outside"],
+  "remaining_work": [],
+  "next_action": "",
+  "created_at": "not-a-date"
+}

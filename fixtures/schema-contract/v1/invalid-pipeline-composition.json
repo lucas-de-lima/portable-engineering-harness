@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "composition_id": "",
+  "request_id": "request-002",
+  "run_id": "run-002",
+  "decision": "unknown",
+  "selected_pipeline_ref": null,
+  "rationale": "",
+  "rejected_candidates": [],
+  "execution_order": [],
+  "provenance": {"kind": "unknown", "sources": []},
+  "pipeline": null,
+  "snapshotRef": "sha256:bad",
+  "snapshotSha256": "bad"
+}

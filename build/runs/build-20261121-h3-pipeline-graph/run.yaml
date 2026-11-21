@@ -1,0 +1,35 @@
+schema_version: 1
+run_id: build-20261121-h3-pipeline-graph
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H3-05
+status: completed
+started_at: "2026-11-21T11:33:08-03:00"
+completed_at: "2026-11-21T11:35:03-03:00"
+objective: Define and validate pipeline graphs for unique stages, known dependencies, acyclic order, declared inputs/outputs, and registered roles before execution.
+expected_outputs:
+  - schemas/v1/pipeline-graph.schema.json
+  - src/application/pipeline-graph.mts
+  - scripts/test-h3-05-pipeline-graph.mts
+  - docs/architecture/pipeline-graph-validation.md
+acceptance_criteria:
+  - Pipelines with unknown agents or stages, missing outputs, or invalid dependencies are rejected before execution.
+  - Cycles and duplicate stage IDs are detected deterministically.
+  - Valid graphs return a stable execution order and output/input contract findings.
+evidence:
+  - schemas/v1/pipeline-graph.schema.json
+  - src/application/pipeline-graph.mts
+  - scripts/test-h3-05-pipeline-graph.mts
+  - fixtures/schema-contract/v1/valid-pipeline-graph.json
+  - fixtures/schema-contract/v1/invalid-pipeline-graph.json
+  - docs/architecture/pipeline-graph-validation.md
+  - build/runs/build-20261121-h3-pipeline-graph/events.jsonl
+  - build/runs/build-20261121-h3-pipeline-graph/evidence-index.json
+  - build/runs/build-20261121-h3-pipeline-graph/checkpoint.json
+  - build/evidence/h3-05-intermediate-validation.txt
+  - build/evidence/h3-05-final-validation.txt
+  - node scripts/test-h3-05-pipeline-graph.mts
+  - node scripts/validate-h1-02-fixtures.mjs
+limitations:
+  - Validation covers graph structure only; dynamic composition is H3-06.
+next_ready_item: H3-06

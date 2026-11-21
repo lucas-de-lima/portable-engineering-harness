@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "event_id": "event-001",
+  "event_type": "run.started",
+  "occurred_at": "2026-11-21T11:24:41-03:00",
+  "actor": "master",
+  "run_id": "fixture-run",
+  "correlation_id": "correlation-001",
+  "payload_classification": "synthetic",
+  "caused_by": null,
+  "artifact_refs": ["build/runs/fixture-run/run.yaml"]
+}

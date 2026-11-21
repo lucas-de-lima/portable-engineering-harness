@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "run_id": "build-20261121-h3-pipeline-composer",
+  "evidence": [
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-06-validation",
+      "kind": "test",
+      "location": "build/evidence/h3-06-final-validation.txt",
+      "observed_at": "2026-11-21T14:40:43.949Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H1-H3/H2 regression and contract validation"
+        ]
+      },
+      "sha256": "8a2be49e94dc0df187d01ca1d3a7082cc6461a4aca40ac0563cb78f1173e8910"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-06-schema",
+      "kind": "file",
+      "location": "schemas/v1/pipeline-composition.schema.json",
+      "observed_at": "2026-11-21T14:40:43.949Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-06 composition contract"
+        ]
+      },
+      "sha256": "78565fec419da6ae6b5602c36e06fc44af322fe5b4376d136fe529424b3becb0"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-06-composer",
+      "kind": "file",
+      "location": "src/application/pipeline-composer.mts",
+      "observed_at": "2026-11-21T14:40:43.949Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-06 proportional composer"
+        ]
+      },
+      "sha256": "f06219d886bd1ecc59114875d0c10587b9508d408160a3ceb82bb6bed19e771d"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-06-snapshot-adapter",
+      "kind": "file",
+      "location": "src/adapters/local/pipeline-snapshots.mts",
+      "observed_at": "2026-11-21T14:40:43.949Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-06 durable snapshot adapter"
+        ]
+      },
+      "sha256": "0d68ff47027922f99930c8f619e30c49274673ae5eb3bd46752fdf5e920c633b"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-06-tests",
+      "kind": "file",
+      "location": "scripts/test-h3-06-pipeline-composer.mts",
+      "observed_at": "2026-11-21T14:40:43.949Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-06 focused tests"
+        ]
+      },
+      "sha256": "ce132cc03ef54c20eb144b0fe91361a613da6b8d4822b38b60cd11d74d08449f"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-06-valid-fixture",
+      "kind": "file",
+      "location": "fixtures/schema-contract/v1/valid-pipeline-composition.json",
+      "observed_at": "2026-11-21T14:40:43.949Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-06 valid contract fixture"
+        ]
+      },
+      "sha256": "8ce25c05b84cff4b60fe62ee8b00e806e8027844df26a9d69c5d058facd8dda7"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-06-invalid-fixture",
+      "kind": "file",
+      "location": "fixtures/schema-contract/v1/invalid-pipeline-composition.json",
+      "observed_at": "2026-11-21T14:40:43.949Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-06 invalid contract fixture"
+        ]
+      },
+      "sha256": "3b7eecea81d65fcac27787658d5a1593c57ee2976447050cd838f86358787fda"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-06-docs",
+      "kind": "file",
+      "location": "docs/architecture/pipeline-composition.md",
+      "observed_at": "2026-11-21T14:40:43.949Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-06 architecture documentation"
+        ]
+      },
+      "sha256": "f663c8a6c770bf34e40c2d506f1b3bf9e6f5dae74e4533042145c21f18bcf7dc"
+    }
+  ]
+}

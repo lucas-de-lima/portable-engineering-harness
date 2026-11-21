@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "h3-03-final",
+  "run_id": "build-20261121-h3-run-artifacts",
+  "created_at": "2026-11-21T14:28:27.523Z",
+  "status": "completed",
+  "summary": "Append-only event log, evidence index, checkpoint and handoff persistence completed and regression-tested.",
+  "completed_refs": [
+    "src/adapters/local/run-artifacts.mts",
+    "schemas/v1/run-artifacts.schema.json",
+    "docs/architecture/run-events-evidence-and-checkpoints.md"
+  ],
+  "remaining_work": [],
+  "next_action": "Start H3-04 build-state recovery and ready work-item selection.",
+  "build_state_ref": "harness-build.yaml",
+  "evidence_refs": [
+    "h3-03-intermediate-validation",
+    "h3-03-final-validation"
+  ]
+}

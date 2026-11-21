@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portable-engineering-harness.local/schemas/v1/pipeline-graph.schema.json",
+  "title": "Validated Harness pipeline graph",
+  "type": "object",
+  "required": ["schema_version", "pipeline_id", "version", "purpose", "kind", "inputs", "stages", "terminal_conditions", "provenance"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "pipeline_id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+    "version": {"type": "string", "minLength": 1},
+    "purpose": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["upstream", "project", "temporary", "derived"]},
+    "inputs": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["schema_version", "stage_id", "version", "pillar", "purpose", "executor_kind", "inputs", "outputs", "completion_policy", "failure_policy", "retry_policy"],
+        "properties": {
+          "schema_version": {"const": 1},
+          "stage_id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+          "version": {"type": "string", "minLength": 1},
+          "pillar": {"enum": ["architecture", "engineering", "backlog", "development", "cross_cutting"]},
+          "purpose": {"type": "string", "minLength": 1},
+          "executor_kind": {"enum": ["agent", "deterministic_tool", "hybrid"]},
+          "agent_roles": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+          "depends_on": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+          "inputs": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+          "outputs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+          "completion_policy": {"type": "string", "minLength": 1},
+          "failure_policy": {"type": "string", "minLength": 1},
+          "retry_policy": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "terminal_conditions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "provenance": {
+      "type": "object",
+      "required": ["kind", "sources"],
+      "properties": {
+        "kind": {"enum": ["observed", "inferred", "proposed", "human_confirmed"]},
+        "sources": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

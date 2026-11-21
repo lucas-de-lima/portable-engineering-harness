@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "handoff_id": "handoff-001",
+  "run_id": "fixture-run",
+  "status": "paused",
+  "completed_refs": ["build/evidence/report.txt"],
+  "remaining_work": ["Resume validation."],
+  "next_action": "Read checkpoint.json.",
+  "created_at": "2026-11-21T11:24:41-03:00",
+  "evidence_refs": ["test-report"]
+}

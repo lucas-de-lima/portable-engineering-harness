@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "h3-07-start",
+  "run_id": "build-20261121-h3-stage-lifecycle",
+  "created_at": "2026-11-21T14:40:43.949Z",
+  "status": "running",
+  "summary": "H3-06 closed with full regression; H3-07 lifecycle work started.",
+  "completed_refs": [
+    "build/runs/build-20261121-h3-pipeline-composer/checkpoint.json"
+  ],
+  "remaining_work": [
+    "Inspect lifecycle and artifact contracts",
+    "Implement and validate stage state, gates, pause/resume, retries, and exception routing"
+  ],
+  "next_action": "Read the H3 lifecycle and artifact contracts in the blueprint.",
+  "build_state_ref": "harness-build.yaml",
+  "evidence_refs": [
+    "h3-07-run-record",
+    "h3-07-handoff"
+  ]
+}

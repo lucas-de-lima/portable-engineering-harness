@@ -1,0 +1,45 @@
+H3-06 final validation | 2026-11-21T11:40:25.8343942-03:00
+=== scripts/test-h3-01-project-storage.mts ===
+H3-01 project storage layout and atomic persistence tests passed.
+=== scripts/test-h3-02-canonical-memory.mts ===
+H3-02 canonical memory and artifact index tests passed.
+=== scripts/test-h3-03-run-artifacts.mts ===
+H3-03 run events, evidence index, checkpoint and handoff tests passed.
+=== scripts/test-h3-04-build-recovery.mts ===
+H3-04 build-state recovery and ready work-item selection tests passed.
+=== scripts/test-h3-05-pipeline-graph.mts ===
+H3-05 pipeline graph schema and validation tests passed.
+=== scripts/test-h3-06-pipeline-composer.mts ===
+H3-06 proportional pipeline composition and immutable snapshot tests passed.
+=== scripts/test-h2-02-bootstrap.mjs ===
+H2-02 AI-first bootstrap tests passed.
+=== scripts/test-h2-03-workspace-resolution.mjs ===
+H2-03 workspace resolution tests passed.
+=== scripts/test-h2-04-context-loader.mjs ===
+H2-04 contextual instruction loader tests passed.
+=== scripts/test-h2-05-executor-adapter.mjs ===
+H2-05 Codex executor adapter tests passed.
+=== scripts/test-h2-06-role-registry.mjs ===
+H2-06 role registry and delegation dispatch tests passed.
+=== scripts/test-h2-07-delegation-lifecycle.mjs ===
+H2-07 delegation lifecycle tests passed.
+=== scripts/test-h2-08-capability-matrix.mjs ===
+H2-08 capability matrix tests passed.
+=== scripts/test-h2-09-master-synthesis.mts ===
+H2-09 Master synthesis and escalation tests passed.
+=== scripts/validate-h1-02-fixtures.mjs ===
+Validated 26 schema-contract fixtures.
+=== scripts/validate-h1-04-transitions.mjs ===
+Validated 8 state-transition invariants.
+=== scripts/validate-h1-policy-contracts.mjs ===
+Validated 5 authority, event and compatibility invariants.
+=== node --check src/application/pipeline-composer.mts ===
+=== node --check src/adapters/local/pipeline-snapshots.mts ===
+=== node --check scripts/test-h3-06-pipeline-composer.mts ===
+=== git diff --check ===
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'LOG.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'MEMORY.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'harness-build.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/validate-h1-02-fixtures.mjs', LF will be replaced by CRLF the next time Git touches it
+All validation commands passed.

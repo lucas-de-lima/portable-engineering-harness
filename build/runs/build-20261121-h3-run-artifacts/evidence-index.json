@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "run_id": "build-20261121-h3-run-artifacts",
+  "evidence": [
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-03-intermediate-validation",
+      "kind": "test",
+      "location": "build/evidence/h3-03-intermediate-validation.txt",
+      "observed_at": "2026-11-21T14:27:05.015Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "tool execution: H3-03 interim validation"
+        ]
+      },
+      "sha256": "10f55eb30de26e73cc9413789d18d18520c5fa7f15770cd06343f440232b726e"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-03-final-validation",
+      "kind": "test",
+      "location": "build/evidence/h3-03-final-validation.txt",
+      "observed_at": "2026-11-21T14:28:27.516Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "tool execution: full H3-03 regression validation"
+        ]
+      },
+      "sha256": "0564d1a6e499c058bab62bad9de5d3bb87b5ce339635589347da91ab9f92419d"
+    }
+  ]
+}
