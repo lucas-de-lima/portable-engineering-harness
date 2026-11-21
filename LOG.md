@@ -297,3 +297,19 @@
   escalation, and H1-05 authority validation. Silence, timeout, or missing
   evidence must never become approval. The H3-08 start checkpoint is
   `build/runs/build-20261121-h3-human-review/`.
+
+## 2026-11-21 — H3-08 completed; H3-09 started
+
+- H3-08 added policy-pinned grouped human reviews, actor/action checks,
+  append-only decisions, evidence-backed escalation, bounded deadlines, and
+  explicit timeouts. Silence and late responses cannot approve; production
+  deployment is denied.
+- Full H2/H3 regressions passed with 32 schema-contract fixtures, 8
+  transition invariants, 5 authority/event/compatibility invariants, JavaScript
+  syntax, and whitespace checks. Final evidence is in the H3-08 run.
+- No live notification or human identity provider is configured. Actor IDs are
+  checked against policy but are not authenticated identities; trusted host
+  attestation remains required for real approvals.
+- H3-09 is active for idempotent installation/reconciliation through the
+  AI-first workflow. Source `harness-build.yaml` and blueprint status/memory/log
+  now agree on H3-09.

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "h3-09-started",
+  "run_id": "build-20261121-h3-install-reconciliation",
+  "created_at": "2026-11-21T15:10:53.000Z",
+  "status": "running",
+  "summary": "H3-09 starts from complete H2-03 workspace resolution, H2-02 AI-first bootstrap, and H3-01 project storage.",
+  "completed_refs": [
+    "schemas/v1/installation-record.schema.json",
+    "src/application/ai-first-bootstrap.mjs",
+    "src/application/workspace-resolution.mjs"
+  ],
+  "remaining_work": [
+    "Inspect installation-record and managed-project identity contracts",
+    "Implement idempotent reconciliation based on artifact and timestamp evidence",
+    "Test that bad toggles never reinstall or overwrite"
+  ],
+  "next_action": "Define reconciliation dispositions and immutable evidence inputs before adding any installation effect.",
+  "build_state_ref": "harness-build.yaml",
+  "evidence_refs": [
+    "h3-09-readiness",
+    "h3-09-installation-record",
+    "h3-09-bootstrap-protocol",
+    "h3-09-workspace-resolution"
+  ]
+}

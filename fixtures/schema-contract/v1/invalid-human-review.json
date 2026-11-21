@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "review_id": "review-fixture-review",
+  "run_id": "fixture-run",
+  "created_by": "master",
+  "authority_policy_id": "release-1-authority-policy",
+  "authority_policy_sha256": "2850ff30aaaf7c9f0c6441e8533835f96c80f861d848cbf015b270ffa6914d2b",
+  "status": "open",
+  "revision": 0,
+  "created_at": "2026-11-21T17:00:00.000Z",
+  "updated_at": "2026-11-21T17:00:00.000Z",
+  "questions": [
+    {
+      "question_id": "approve-architecture",
+      "action": "approve_architecture_baseline",
+      "prompt": "Approve the proposed architecture baseline?",
+      "context_refs": ["decisions/architecture.md"],
+      "evidence_refs": [],
+      "eligible_deciders": ["master"],
+      "requires_evidence": true,
+      "requires_assigned_scope": false,
+      "assigned_scope_ref": null,
+      "response_deadline": "2026-11-21T18:00:00.000Z",
+      "status": "approved",
+      "escalated_to": null
+    }
+  ],
+  "history": [],
+  "state_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

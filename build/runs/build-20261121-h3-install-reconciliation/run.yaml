@@ -1,0 +1,29 @@
+schema_version: 1
+run_id: build-20261121-h3-install-reconciliation
+workspace_kind: harness_source
+work_mode: harness_build
+work_item_id: H3-09
+status: in_progress
+started_at: "2026-11-21T12:10:53-03:00"
+objective: Implement idempotent Harness installation and reconciliation through the AI-first workflow using artifact and timestamp evidence without unsafe reinstall or overwrite.
+expected_outputs:
+  - src/application/installation-reconciliation.mts
+  - src/adapters/local/installation-reconciliation.mts
+  - scripts/test-h3-09-installation-reconciliation.mts
+  - docs/architecture/installation-reconciliation.md
+acceptance_criteria:
+  - Installation begins with AI-first workspace identity and bounded discovery; helpers do not make installation decisions.
+  - Repeated reconciliation is idempotent and an incorrect toggle does not reinstall or overwrite.
+  - Existing installation artifacts and timestamps are reconciled explicitly and all decisions are logged.
+  - Conflicting or insufficient evidence requires explicit human input rather than implicit repair.
+limitations:
+  - No managed target installation or external provider side effects are performed during this source-repository build run.
+evidence:
+  - build/evidence/h3-09-readiness.txt
+  - schemas/v1/installation-record.schema.json
+  - src/application/ai-first-bootstrap.mjs
+  - src/application/workspace-resolution.mjs
+  - build/runs/build-20261121-h3-install-reconciliation/events.jsonl
+  - build/runs/build-20261121-h3-install-reconciliation/evidence-index.json
+  - build/runs/build-20261121-h3-install-reconciliation/checkpoint.json
+next_ready_item: null

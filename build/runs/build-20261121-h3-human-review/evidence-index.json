@@ -7,7 +7,7 @@
       "evidence_id": "h3-08-readiness",
       "kind": "test",
       "location": "build/evidence/h3-08-readiness.txt",
-      "observed_at": "2026-11-21T14:59:38.000Z",
+      "observed_at": "2026-11-21T15:10:53.000Z",
       "result": "passed",
       "provenance": {
         "kind": "observed",
@@ -22,7 +22,7 @@
       "evidence_id": "h3-08-authority-policy",
       "kind": "file",
       "location": "schemas/v1/authority-policy.json",
-      "observed_at": "2026-11-21T14:59:38.000Z",
+      "observed_at": "2026-11-21T15:10:53.000Z",
       "result": "observed",
       "provenance": {
         "kind": "observed",
@@ -37,7 +37,7 @@
       "evidence_id": "h3-08-h3-07-final-validation",
       "kind": "test",
       "location": "build/evidence/h3-07-final-validation.txt",
-      "observed_at": "2026-11-21T14:59:38.000Z",
+      "observed_at": "2026-11-21T15:10:53.000Z",
       "result": "passed",
       "provenance": {
         "kind": "observed",
@@ -46,6 +46,158 @@
         ]
       },
       "sha256": "92aaeae0b8422d5bc1d0476ec0b0628536c6f3902ec62a2ca8016c90a14b82c9"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-final-validation",
+      "kind": "test",
+      "location": "build/evidence/h3-08-final-validation.txt",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H2/H3 regression scripts",
+          "H1 contract, transition, and policy validators",
+          "JavaScript syntax and whitespace checks"
+        ]
+      },
+      "sha256": "ecfcee925ef75fc0c6676014aca7fec33601efb7bd08323558fd875b68c88173"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-schema",
+      "kind": "file",
+      "location": "schemas/v1/human-review.schema.json",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-08 grouped human review schema"
+        ]
+      },
+      "sha256": "876aa9f340bff0d83add0f919d05cb7b7b0b3ddf48184bba36da0bba3ffd611e"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-application",
+      "kind": "file",
+      "location": "src/application/human-review.mts",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-08 authority and review state machine"
+        ]
+      },
+      "sha256": "9512b262ef58ea485a29e0901f2509005d4d5239befd48de8b41364346fd293c"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-storage",
+      "kind": "file",
+      "location": "src/adapters/local/human-review.mts",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-08 pinned policy and durable review adapter"
+        ]
+      },
+      "sha256": "d5eedc3ad6089bcad2b273adadc3ec583440da49322d53a03cf3b822ff5c170b"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-tests",
+      "kind": "file",
+      "location": "scripts/test-h3-08-human-review.mts",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-08 human review tests"
+        ]
+      },
+      "sha256": "0fe4151292d37b0f4fb8281841b86e74cb1fb7f4e3cad93e25a088bc046aff27"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-valid-fixture",
+      "kind": "file",
+      "location": "fixtures/schema-contract/v1/valid-human-review.json",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-08 valid review fixture"
+        ]
+      },
+      "sha256": "955b7d0cfcd077688890751dfc5d68de44d6f4a37994e8a40ab8cb6bc3adfded"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-invalid-fixture",
+      "kind": "file",
+      "location": "fixtures/schema-contract/v1/invalid-human-review.json",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-08 invalid review fixture"
+        ]
+      },
+      "sha256": "5f451ec5d7eeee7ef92bee3710bee05a23be1ec09def317f1cae2d4a46329546"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-docs",
+      "kind": "file",
+      "location": "docs/architecture/human-in-the-loop.md",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-08 human review documentation"
+        ]
+      },
+      "sha256": "4a5500bdfd4cdaa94c6eec1105b714bd04215b5bfcb407eb31f7a577b785b6f6"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-run-record",
+      "kind": "file",
+      "location": "build/runs/build-20261121-h3-human-review/run.yaml",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-08 completed run record"
+        ]
+      },
+      "sha256": "84698656adda49f5a8832b73f2c1a1171a45bcffed92f06a87796abda49d99d8"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-08-handoff",
+      "kind": "file",
+      "location": "build/runs/build-20261121-h3-human-review/handoff.md",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-08 completed handoff"
+        ]
+      },
+      "sha256": "4efdc1ec546c62b4b57921321148535a235d5f50f57835af464b89d16d42c794"
     }
   ]
 }

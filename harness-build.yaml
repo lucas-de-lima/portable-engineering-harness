@@ -12,10 +12,10 @@ blueprint:
   package: portable-engineering-harness-blueprint
   package_version: 1.0.0
   active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
-active_run_id: build-20261121-h3-human-review
-active_work_item: H3-08
-next_ready_item: H3-08
-last_updated_at: "2026-11-21T11:59:38-03:00"
+active_run_id: build-20261121-h3-install-reconciliation
+active_work_item: H3-09
+next_ready_item: H3-09
+last_updated_at: "2026-11-21T12:10:53-03:00"
 work_items:
   H0-01:
     status: done
@@ -407,8 +407,9 @@ work_items:
       - fixtures/schema-contract/v1/invalid-pipeline-revision-review.json
       - docs/architecture/pipeline-lifecycle.md
   H3-08:
-    status: in_progress
+    status: done
     started_at: "2026-11-21T11:59:38-03:00"
+    completed_at: "2026-11-21T12:10:53-03:00"
     evidence:
       - build/runs/build-20261121-h3-human-review/run.yaml
       - build/runs/build-20261121-h3-human-review/handoff.md
@@ -419,3 +420,24 @@ work_items:
       - schemas/v1/authority-policy.json
       - build/runs/build-20261121-h3-stage-lifecycle/checkpoint.json
       - build/evidence/h3-07-final-validation.txt
+      - schemas/v1/human-review.schema.json
+      - src/application/human-review.mts
+      - src/adapters/local/human-review.mts
+      - scripts/test-h3-08-human-review.mts
+      - fixtures/schema-contract/v1/valid-human-review.json
+      - fixtures/schema-contract/v1/invalid-human-review.json
+      - docs/architecture/human-in-the-loop.md
+      - build/evidence/h3-08-final-validation.txt
+  H3-09:
+    status: in_progress
+    started_at: "2026-11-21T12:10:53-03:00"
+    evidence:
+      - build/runs/build-20261121-h3-install-reconciliation/run.yaml
+      - build/runs/build-20261121-h3-install-reconciliation/handoff.md
+      - build/runs/build-20261121-h3-install-reconciliation/events.jsonl
+      - build/runs/build-20261121-h3-install-reconciliation/evidence-index.json
+      - build/runs/build-20261121-h3-install-reconciliation/checkpoint.json
+      - build/evidence/h3-09-readiness.txt
+      - schemas/v1/installation-record.schema.json
+      - src/application/ai-first-bootstrap.mjs
+      - src/application/workspace-resolution.mjs

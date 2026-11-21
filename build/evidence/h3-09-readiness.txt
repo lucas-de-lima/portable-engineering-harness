@@ -1,0 +1,10 @@
+H3-09 readiness checkpoint
+Timestamp: 2026-11-21T12:10:53-03:00
+
+H2-03 workspace/work-mode resolution is complete, and H3-01 project storage
+and atomic persistence are complete. H2-02 defines the AI-first bootstrap
+sequence and bounded, read-only discovery helpers.
+
+The authoritative build plan requires idempotent installation/reconciliation
+through the AI-first workflow. An incorrect toggle must not reinstall or
+overwrite; artifacts and timestamps must determine state with an auditable log.

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "run_id": "build-20261121-h3-install-reconciliation",
+  "evidence": [
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-09-readiness",
+      "kind": "test",
+      "location": "build/evidence/h3-09-readiness.txt",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "passed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H3-09 prerequisite and plan readiness"
+        ]
+      },
+      "sha256": "a1b1021564ea57fe04480277fe3811d031a3f8ee5a9ae95156000497650661c7"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-09-installation-record",
+      "kind": "file",
+      "location": "schemas/v1/installation-record.schema.json",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "Existing installation record contract"
+        ]
+      },
+      "sha256": "6a1b8febac8c45d7ac5397bf79c6c717cde5c14cd1a9601d4433d71c9860377f"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-09-bootstrap-protocol",
+      "kind": "file",
+      "location": "src/application/ai-first-bootstrap.mjs",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H2-02 AI-first bootstrap protocol"
+        ]
+      },
+      "sha256": "5467408b45ce013950888818753bffe88e4e2e4a1f89f56f4f24478c9eac2c09"
+    },
+    {
+      "schema_version": 1,
+      "evidence_id": "h3-09-workspace-resolution",
+      "kind": "file",
+      "location": "src/application/workspace-resolution.mjs",
+      "observed_at": "2026-11-21T15:10:53.000Z",
+      "result": "observed",
+      "provenance": {
+        "kind": "observed",
+        "sources": [
+          "H2-03 workspace and work-mode resolution"
+        ]
+      },
+      "sha256": "ac1a98bcc120878efc44e9633a5b9e1709b5c6bc6e6be4c89aab095cd2f86375"
+    }
+  ]
+}
