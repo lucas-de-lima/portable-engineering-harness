@@ -20,6 +20,7 @@ OmniRoute
 - Existing Docker image: diegosouzapw/omniroute:latest
 - Existing loopback health: GET http://127.0.0.1:20128/api/health -> 200 ok
 - Exact upstream route and credential-backed model call: not observed
+- Dashboard login: requires local password and setup complete
 - Result: unconfigured; health-only evidence does not claim a model integration
 
 ai-memory

@@ -1,5 +1,14 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-11-21 — Ready-for-target-use decision 0.2.0
+
+- Lucas explicitly selected `ready_for_target_use=true` for version 0.2.0.
+- CodeGraph 1.6.4 and Graphify 0.9.115 retain live smoke evidence.
+- OmniRoute remains loopback-healthy but not credential/model-smoke verified:
+  dashboard login requires a local password and no upstream model call was
+  executed. ai-memory, ECC, Matt Pocock, Anthropic publications and Harness2
+  remain unconfigured or contract-only as recorded by the provider manifest.
+
 ## 2026-11-21 — H8-12 release-candidate decision
 
 - Lucas selected `release_candidate` with version `0.2.0`.

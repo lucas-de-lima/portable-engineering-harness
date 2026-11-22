@@ -1,12 +1,9 @@
 schema_version: 1
 workspace_kind: harness_source
 product_id: portable-engineering-harness
-product_status: under_construction
+product_status: ready_for_target_use
 work_mode_default: harness_build
-current_release: null
-release_state: pre_release
-readiness_decision: pending
-source_version: 0.1.0-dev
+source_version: 0.2.0
 blueprint:
   canonical_path: M:\Projetos\portable-engineering-harness-blueprint-v1.0.0\engineering-harness-blueprint
   package: portable-engineering-harness-blueprint
@@ -16,8 +13,8 @@ active_run_id: null
 active_work_item: null
 next_ready_item: null
 last_updated_at: "2026-11-21T21:10:37-03:00"
-release_state: release_candidate
-readiness_decision: release_candidate
+release_state: ready_for_target_use
+readiness_decision: ready_for_target_use
 current_release: "0.2.0"
 work_items:
   H0-01:
@@ -640,5 +637,5 @@ work_items:
     completed_at: "2026-11-21T21:10:37-03:00"
     evidence: [src/application/h8-e2e-validation.mts, scripts/test-h8-e2e.mts, build/evidence/h8-live-verification.txt]
     acceptance:
-      - Lucas explicitly selected release_candidate for version 0.2.0.
-      - ready_for_target_use remains false and H8-12 does not fabricate live provider success.
+      - Lucas explicitly selected ready_for_target_use for version 0.2.0.
+      - Live provider success remains explicitly classified; accepted limitations are recorded in the live evidence.
