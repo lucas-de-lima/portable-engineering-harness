@@ -1,17 +1,5 @@
 # Build Log — Portable Engineering Harness
 
-## 2026-11-21 — Louve legacy target discovery pilot
-
-- Opened `M:\Projetos\louve-mobile-app` as a managed target using
-  `target_discovery`; no feature or bug was selected.
-- Confirmed a clean `main` branch and recorded the Android/Kotlin/Hilt/Firebase
-  baseline, 96 Kotlin files and 13 XML files.
-- Attempted `testDebugUnitTest`; Gradle stopped before test execution because
-  no Android SDK path is configured locally.
-- Persisted target `.harness/` manifest, memory, log, run and handoff plus
-  `docs/LEGACY_BASELINE_2026-11-21.md`.
-- No application source or architecture was changed.
-
 ## 2026-11-21 — Ready-for-target-use decision 0.2.0
 
 - Lucas explicitly selected `ready_for_target_use=true` for version 0.2.0.
