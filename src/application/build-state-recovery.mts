@@ -160,7 +160,17 @@ export function selectReadyBuildItem(state: BuildState, plan: PlanItem[]) {
     const status = state.statuses.get(item.id) ?? "not_started";
     return (status === "ready" || status === "not_started") && item.dependsOn.every((dependency) => state.statuses.get(dependency) === "done");
   });
-  if (!candidate) throw new BuildRecoveryError("no_ready_work_item", "no_ready_work_item");
+  if (!candidate) {
+    if (state.nextReadyItem === null && plan.length > 0 &&
+      plan.every((item) => state.statuses.get(item.id) === "done")) {
+      return Object.freeze({
+        decision: "maintenance_complete" as const,
+        workItem: null,
+        runId: null,
+      });
+    }
+    throw new BuildRecoveryError("no_ready_work_item", "no_ready_work_item");
+  }
   if (state.nextReadyItem !== candidate.id) {
     throw new BuildRecoveryError("next_ready_item_conflict", `next_ready_item_conflict:${state.nextReadyItem ?? "null"}:${candidate.id}`);
   }

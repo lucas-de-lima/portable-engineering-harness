@@ -1,0 +1,49 @@
+H8 live integration verification - 2026-11-21 native Windows
+
+CodeGraph
+- Official source: https://github.com/colbymchenry/codegraph
+- Observed package/CLI: 1.6.4
+- License: MIT
+- Temporary fixture smoke: 2 TypeScript files indexed, 46 nodes, 134 edges
+- Result: smoke_verified
+
+Graphify
+- Official source: https://github.com/Graphify-Labs/graphify
+- Observed package/CLI: 0.9.115
+- License: Apache-2.0
+- Runtime: uv-managed Python 3.14.10
+- Temporary fixture smoke: 2 code files, 44 nodes, 61 edges, query exit 0
+- Result: smoke_verified
+
+OmniRoute
+- Official source: https://github.com/cheaper-inference/OmniRoute
+- Existing Docker image: diegosouzapw/omniroute:latest
+- Existing loopback health: GET http://127.0.0.1:20128/api/health -> 200 ok
+- Exact upstream route and credential-backed model call: not observed
+- Result: unconfigured; health-only evidence does not claim a model integration
+
+ai-memory
+- Official source: https://github.com/akitaonrails/ai-memory
+- Native Windows support: experimental
+- Result: unconfigured
+
+ECC
+- Official source: https://github.com/affaan-m/ECC
+- Result: unconfigured; no curated skill selected or live agent invocation
+
+Matt Pocock
+- Official source: https://github.com/mattpocock/skills
+- Result: unconfigured; no curated skill selected or live agent invocation
+
+Anthropic publications
+- Result: unconfigured; publication source list and provenance index not installed
+
+Harness2
+- Official source: https://github.com/google-research/harness2
+- Result: unconfigured; no isolated benchmark host or licensed dataset
+
+OpenTelemetry
+- Result: contract_only; local fallback remains active
+
+Phoenix
+- Result: optional-unconfigured

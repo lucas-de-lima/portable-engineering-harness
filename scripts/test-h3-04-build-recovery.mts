@@ -14,8 +14,13 @@ const sourceRoot = resolve(import.meta.dirname, "..");
 const actual = await recoverHarnessBuildState(sourceRoot);
 assert.equal(actual.workspaceKind, "harness_source");
 assert.equal(actual.workMode, "harness_build");
-assert.ok(["resume_active", "start_ready"].includes(actual.decision));
-assert.match(actual.workItem.id, /^H\d+-\d+$/);
+assert.ok(["resume_active", "start_ready", "maintenance_complete"].includes(actual.decision));
+if (actual.decision === "maintenance_complete") {
+  assert.equal(actual.workItem, null);
+  assert.equal(actual.runId, null);
+} else {
+  assert.match(actual.workItem.id, /^H\d+-\d+$/);
+}
 if (actual.decision === "resume_active") assert.ok(actual.runId);
 
 const temporaryRoot = await mkdtemp(join(tmpdir(), "harness-build-recovery-h3-04-"));

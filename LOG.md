@@ -1,5 +1,15 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-11-21 — H8-12 release-candidate decision
+
+- Lucas selected `release_candidate` with version `0.2.0`.
+- `ready_for_target_use` remains false; this decision does not convert
+  contract-only or unconfigured providers into smoke-verified integrations.
+- H9 and H10 do not exist in the master plan and were removed as a prompt-entry
+  mistake.
+- Next operation is evidence-backed native-Windows integration verification.
+- Live native-Windows smoke: CodeGraph 1.6.4 indexed 2 TypeScript files (46 nodes, 134 edges); Graphify 0.9.115 extracted 2 files (44 nodes, 61 edges) and returned a query answer. OmniRoute loopback `/api/health` returned 200 but no upstream model call was attempted.
+
 ## 2026-11-21 — H8-01 through H8-11 integrated E2E validation completed
 
 - Added an H8 synthetic validation module and test for H8-01 through H8-12

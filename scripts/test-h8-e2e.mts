@@ -106,9 +106,11 @@ const release = recordReleaseDecision({
   fixtureId: "release-h8",
   actor: "lucas",
   readiness,
-  releaseVersion: null,
+  releaseVersion: "0.2.0",
+  releaseState: "release_candidate",
 });
 assert.equal(release.ready_for_target_use, false);
 assert.equal(release.state, "release_candidate");
+assert.equal(release.release_version, "0.2.0");
 
 console.log("H8-01 through H8-12 synthetic integrated validation tests passed.");

@@ -342,21 +342,27 @@ export function recordReleaseDecision({
   actor,
   readiness,
   releaseVersion,
+  releaseState = "release_candidate",
 }: {
   fixtureId: string;
   actor: string;
   readiness: Record<string, unknown>;
   releaseVersion: string | null;
+  releaseState?: "release_candidate" | "ready_for_target_use";
 }) {
   if (!idPattern.test(fixtureId) || actor !== "lucas" || readiness.status !== "release_candidate" ||
-    (releaseVersion !== null && typeof releaseVersion !== "string")) fail("h8_release_decision_invalid");
+    (releaseVersion !== null && typeof releaseVersion !== "string") ||
+    !["release_candidate", "ready_for_target_use"].includes(releaseState)) fail("h8_release_decision_invalid");
+  if (releaseState === "ready_for_target_use" && releaseVersion === null) {
+    fail("h8_release_ready_requires_version");
+  }
   if (releaseVersion === null) {
     const body = {
       schema_version: 1,
       work_item: "H8-12",
       fixture_id: fixtureId,
-      state: "release_candidate",
-      ready_for_target_use: false,
+      state: releaseState,
+      ready_for_target_use: releaseState === "ready_for_target_use",
       release_version: null,
       decided_by: "lucas",
     };
@@ -367,8 +373,8 @@ export function recordReleaseDecision({
     schema_version: 1,
     work_item: "H8-12",
     fixture_id: fixtureId,
-    state: "ready_for_target_use",
-    ready_for_target_use: true,
+    state: releaseState,
+    ready_for_target_use: releaseState === "ready_for_target_use",
     release_version: releaseVersion,
     decided_by: "lucas",
   };

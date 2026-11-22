@@ -37,14 +37,14 @@ const codegraph = queryStructuralProvider({
   manifest,
   revision: "fixture-revision",
 });
-assert.equal(codegraph.status, "contract_only");
+assert.equal(codegraph.status, "smoke_verified");
 const graphify = queryStructuralProvider({
   providerId: "graphify",
   intent: "Find document and SQL relationships",
   manifest,
   revision: "fixture-revision",
 });
-assert.equal(graphify.status, "contract_only");
+assert.equal(graphify.status, "smoke_verified");
 const routing = routeStructuralQueries({
   intent: "Compare symbol and document graphs",
   revision: "fixture-revision",

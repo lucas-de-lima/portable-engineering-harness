@@ -115,7 +115,28 @@ export function queryStructuralProvider({
       evidence_refs: Object.freeze([]),
     });
   }
-  fail("h5_smoke_verified_result_requires_external_observation");
+  if (provider.status === "smoke_verified") {
+    const evidenceRefs = Array.isArray(provider.evidence_refs)
+      ? provider.evidence_refs.filter((ref) => typeof ref === "string" && ref)
+      : [];
+    if (!evidenceRefs.length) fail("h5_smoke_verified_evidence_required");
+    return Object.freeze({
+      provider_id: providerId,
+      status: "smoke_verified" as const,
+      reason: "live_local_smoke_observed",
+      intent,
+      revision,
+      evidence_refs: Object.freeze(evidenceRefs),
+    });
+  }
+  return Object.freeze({
+    provider_id: providerId,
+    status: "unavailable" as const,
+    reason: "provider_status_not_queryable",
+    intent,
+    revision,
+    evidence_refs: Object.freeze([]),
+  });
 }
 
 export function routeStructuralQueries({
