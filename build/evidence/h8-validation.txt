@@ -1,0 +1,4 @@
+H8 integrated validation passed 2026-11-21.
+Validated H8-01 through H8-12 module contracts with scripts/test-h8-e2e.mts.
+Validated all H1-H8 test modules and H1 contract fixtures.
+H8-12 remains release-candidate only; ready_for_target_use=false pending Lucas.

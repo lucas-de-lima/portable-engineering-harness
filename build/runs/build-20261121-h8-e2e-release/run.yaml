@@ -1,0 +1,17 @@
+schema_version: 1
+run_id: build-20261121-h8-e2e-release
+work_item: H8-01
+status: completed
+work_mode: harness_build
+started_at: "2026-11-21T21:05:00-03:00"
+finished_at: "2026-11-21T21:15:00-03:00"
+objective: Complete H8-01 through H8-11 synthetic integrated validation and leave H8-12 for Lucas.
+evidence:
+  - src/application/h8-e2e-validation.mts
+  - scripts/test-h8-e2e.mts
+  - docs/architecture/h8-e2e-release-readiness.md
+  - build/evidence/h8-validation.txt
+limitations:
+  - Live provider smoke evidence is not available.
+  - Linux and WSL2 live probes are not available.
+  - H8-12 requires explicit Lucas release approval.

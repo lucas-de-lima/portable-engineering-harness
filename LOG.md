@@ -1,5 +1,20 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-11-21 — H8-01 through H8-11 integrated E2E validation completed
+
+- Added an H8 synthetic validation module and test for H8-01 through H8-12
+  contracts, including new-system, legacy, four-pillar, reopen, GMUD,
+  pipeline audit, provider collaboration, Harness2 isolation, traceability,
+  operations documentation and readiness reporting.
+- Corrected a stale H2-08 capability-matrix assertion from five roles to the
+  actual nine-role H4 catalog.
+- All H2 through H8 test modules and H1 contract validators passed:
+  34 schema fixtures, 8 state-transition invariants and 5 authority/event/
+  compatibility invariants.
+- H8-12 remains pending because Lucas has not granted an explicit
+  `ready_for_target_use` release decision. External provider smoke evidence and
+  Linux/WSL2 live probes remain unavailable.
+
 ## 2026-11-21 — H6-01 through H6-09 and H7-01 through H7-07 completed
 
 - Added capability profiles, isolated writer scopes, untrusted-input handling,

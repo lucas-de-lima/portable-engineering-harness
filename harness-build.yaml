@@ -12,10 +12,10 @@ blueprint:
   package: portable-engineering-harness-blueprint
   package_version: 1.0.0
   active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
-active_run_id: null
+active_run_id: build-20261121-h8-e2e-release
 active_work_item: null
-next_ready_item: H8-01
-last_updated_at: "2026-11-21T21:30:00-03:00"
+next_ready_item: H8-12
+last_updated_at: "2026-11-21T21:15:00-03:00"
 work_items:
   H0-01:
     status: done
@@ -599,3 +599,39 @@ work_items:
   H7-07:
     status: done
     evidence: [src/application/h7-portability.mts, scripts/test-h6-h7.mts]
+  H8-01:
+    status: done
+    evidence: [src/application/h8-e2e-validation.mts, scripts/test-h8-e2e.mts, build/evidence/h8-validation.txt]
+  H8-02:
+    status: done
+    evidence: [src/application/h8-e2e-validation.mts, scripts/test-h8-e2e.mts, build/evidence/h8-validation.txt]
+  H8-03:
+    status: done
+    evidence: [src/application/h8-e2e-validation.mts, scripts/test-h8-e2e.mts, build/evidence/h8-validation.txt]
+  H8-04:
+    status: done
+    evidence: [src/application/h8-e2e-validation.mts, scripts/test-h8-e2e.mts, build/evidence/h8-validation.txt]
+  H8-05:
+    status: done
+    evidence: [src/application/h8-e2e-validation.mts, scripts/test-h8-e2e.mts, build/evidence/h8-validation.txt]
+  H8-06:
+    status: done
+    evidence: [src/application/h8-e2e-validation.mts, scripts/test-h8-e2e.mts, build/evidence/h8-validation.txt]
+  H8-07:
+    status: done
+    evidence: [src/application/h8-e2e-validation.mts, scripts/test-h8-e2e.mts, build/evidence/h8-validation.txt]
+  H8-08:
+    status: done
+    evidence: [src/application/h8-e2e-validation.mts, scripts/test-h8-e2e.mts, build/evidence/h8-validation.txt]
+  H8-09:
+    status: done
+    evidence: [src/application/h8-e2e-validation.mts, scripts/test-h8-e2e.mts, build/evidence/h8-validation.txt]
+  H8-10:
+    status: done
+    evidence: [docs/architecture/h8-e2e-release-readiness.md, src/application/h8-e2e-validation.mts, scripts/test-h8-e2e.mts]
+  H8-11:
+    status: done
+    evidence: [src/application/h8-e2e-validation.mts, scripts/test-h8-e2e.mts, build/evidence/h8-validation.txt]
+  H8-12:
+    status: pending
+    evidence: [src/application/h8-e2e-validation.mts]
