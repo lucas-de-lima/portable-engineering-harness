@@ -1,0 +1,17 @@
+ai-memory Live Smoke Verification (Native Windows + Docker Desktop)
+Date: 2026-12-17
+Docker Wrapper: C:\Users\Lucas\bin\ai-memory.cmd (v3.7.5)
+Native Host Client: C:\Users\Lucas\AppData\Local\Programs\ai-memory\ai-memory.exe (v3.7.5)
+Server: Docker container `ai-memory` (akitaonrails/ai-memory:latest, v3.7.5)
+Endpoint: http://127.0.0.1:49374 (Dashboard: http://127.0.0.1:49374/web)
+
+Verification:
+- `ai-memory.cmd status` exited 0
+- Reported server/client version 3.7.5, data-dir `/data`, wiki format `OKF v0.3`
+- LLM provider: `openai-compat/auto/coding:free` (via OmniRoute http://host.docker.internal:20128/v1)
+- Embedding provider: `local/all-MiniLM-L6-v2 (384d)`
+- Dashboard `/web` returned HTTP 200
+- `install-mcp --client antigravity-cli --apply` updated `~/.gemini/config/mcp_config.json`
+- `ai-memory.exe install-hooks --agent antigravity-cli --apply` staged 10 hook scripts and created `~/.gemini/config/hooks.json` and `~/.gemini/antigravity-cli/settings.json`
+- Round-trip `write-page` + `search` passed (`fts: pages 1/1`, `embeddings: 1 rows; 0 latest pages missing`)
+- Auth: currently `none` on loopback; optional `AI_MEMORY_AUTH_TOKEN` supported on server

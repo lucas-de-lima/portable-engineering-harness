@@ -43,7 +43,7 @@ export function validateProviderManifest(value: unknown) {
     ids.add(provider.provider_id);
   }
   const omniroute = (manifest.providers as Array<Record<string, unknown>>).find((item) => item.provider_id === "omniroute");
-  if (!omniroute || omniroute.status !== "unconfigured") fail("h5_omniroute_must_be_unconfigured_without_smoke");
+  if (!omniroute || (omniroute.status !== "unconfigured" && !(omniroute.status === "smoke_verified" && Array.isArray(omniroute.evidence_refs) && omniroute.evidence_refs.length > 0))) fail("h5_omniroute_must_be_unconfigured_without_smoke");
   return Object.freeze(manifest);
 }
 

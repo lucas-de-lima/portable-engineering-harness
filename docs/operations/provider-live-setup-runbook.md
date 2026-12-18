@@ -1,0 +1,103 @@
+# Provider Live Setup & Verification Runbook (Native Windows)
+
+This runbook records reproducible installation, configuration, failure modes, and live smoke-test steps for external Harness providers on **Native Windows + Docker Desktop**.
+
+---
+
+## 1. OmniRoute (`model_gateway`)
+
+### Requirements & Non-Obvious Caveat
+- **Two-layer authentication:** Even when upstream provider keys (e.g., NVIDIA NIM) are configured inside the OmniRoute dashboard, **OmniRoute itself requires its own local gateway API key** (`Authorization: Bearer <OMNIROUTE_API_KEY>`) on `/v1/models` and `/v1/chat/completions`.
+- **Failure observed without local key:** `GET http://localhost:20128/v1/models` returns `401 Unauthorized` while `GET /api/health` returns `200 OK`.
+- **Where to get the key:** Generate/copy it in the OmniRoute dashboard (`http://localhost:20128/home` -> API Keys / Settings) and supply it via `OMNIROUTE_API_KEY` (never commit the key).
+
+### Reproducible Smoke Test (PowerShell)
+```powershell
+# 1. Health check (no auth required)
+Invoke-WebRequest -Uri "http://localhost:20128/api/health" -UseBasicParsing
+
+# 2. List models (requires OMNIROUTE_API_KEY)
+$headers = @{ Authorization = "Bearer $env:OMNIROUTE_API_KEY" }
+(Invoke-RestMethod -Uri "http://localhost:20128/v1/models" -Headers $headers).data | Select-Object -First 10 -ExpandProperty id
+
+# 3. Smoke completion call
+$body = @{
+  model = "openrouter/nvidia/nemotron-3.5-lightning:free"
+  messages = @(@{ role = "user"; content = "Reply with exactly: OMNIROUTE_SMOKE_OK" })
+  max_tokens = 32
+} | ConvertTo-Json -Depth 4
+Invoke-RestMethod -Uri "http://localhost:20128/v1/chat/completions" -Method Post -Headers ($headers + @{"Content-Type"="application/json"}) -Body $body
+```
+
+### Observed Result (2026-12-17)
+- `/api/health`: HTTP 200 `{"status":"ok"}`
+- `/v1/models`: HTTP 200 (listed `NVIDIA-Coding`, `openrouter/nvidia/nemotron-3.5-lightning:free`, etc.)
+- `/v1/chat/completions`: HTTP 200 (`model: nvidia/nemotron-3.5-lightning:free`)
+
+---
+
+## 2. ai-memory (`akitaonrails/ai-memory`, `memory`)
+
+### Architecture Mode Used
+- **Mode:** Scenario B (**Native Windows wrapper + Docker Desktop server**) from `akitaonrails/ai-memory` `docs/windows.md`.
+- **Dashboard Web UI:** `http://127.0.0.1:49374/web` (note: `/` returns 404; `--enable-web` mounts the UI at `/web`).
+- **LLM:** `openai-compat` routed through **OmniRoute** (`http://host.docker.internal:20128/v1`), default model alias `auto/coding:free`.
+- **Embeddings:** `local` (`all-MiniLM-L6-v2`, 384d on CPU — private, zero-cost, no external embedding API needed).
+- **Loopback & Auth:** Bound to `127.0.0.1:49374:49374`. Currently `auth: none` on loopback; set `AI_MEMORY_AUTH_TOKEN` on the container if authentication is desired.
+
+### Reproducible Installation (PowerShell)
+```powershell
+# 1. Install Windows wrapper into $HOME\bin with SHA-256 verification
+$UserBin = "$HOME\bin"
+New-Item -ItemType Directory -Force $UserBin | Out-Null
+$ReleaseBase = "https://github.com/akitaonrails/ai-memory/releases/latest/download"
+$WrapperAssets = @{ "ai-memory.ps1" = "ai-memory-wrapper.ps1"; "ai-memory.cmd" = "ai-memory-wrapper.cmd" }
+foreach ($Entry in $WrapperAssets.GetEnumerator()) {
+    Invoke-WebRequest -Uri "$ReleaseBase/$($Entry.Value)" -OutFile "$UserBin\$($Entry.Key)"
+    Invoke-WebRequest -Uri "$ReleaseBase/$($Entry.Value).sha256" -OutFile "$UserBin\$($Entry.Key).sha256"
+    $Expected = ((Get-Content "$UserBin\$($Entry.Key).sha256" -Raw) -split '\s+')[0]
+    $Actual = (Get-FileHash "$UserBin\$($Entry.Key)" -Algorithm SHA256).Hash.ToLower()
+    if ($Actual -ne $Expected.ToLower()) { throw "Checksum mismatch for $($Entry.Value)" }
+    Remove-Item "$UserBin\$($Entry.Key).sha256"
+}
+Get-ChildItem "$UserBin\ai-memory.*" | Unblock-File
+
+# 2. Start server container (LLM via OmniRoute + local CPU embeddings)
+# Prerequisite: $env:OMNIROUTE_API_KEY must be set to your local OmniRoute API key.
+docker run -d --name ai-memory --restart unless-stopped `
+  -p 127.0.0.1:49374:49374 `
+  -v ai-memory-data:/data `
+  -e AI_MEMORY_LLM_PROVIDER=openai-compat `
+  -e AI_MEMORY_LLM_BASE_URL=http://host.docker.internal:20128/v1 `
+  -e AI_MEMORY_LLM_MODEL=auto/coding:free `
+  -e LLM_API_KEY=$env:OMNIROUTE_API_KEY `
+  -e AI_MEMORY_EMBEDDING_PROVIDER=local `
+  akitaonrails/ai-memory:latest
+
+# 3. Verify server, dashboard, and round-trip
+ai-memory status
+# Open http://127.0.0.1:49374/web in browser
+
+# 4. Wire MCP to your agent (agent-agnostic; pick your client)
+# Supported clients include: antigravity-cli, codex, claude-code, cursor, gemini-cli, open-code, etc.
+ai-memory install-mcp --client antigravity-cli --apply
+
+# 5. Lifecycle hooks (requires native Windows ai-memory.exe client)
+irm https://github.com/akitaonrails/ai-memory/releases/latest/download/install.ps1 | iex
+ai-memory.exe install-hooks --agent antigravity-cli --apply
+# Note: replace `antigravity-cli` with your agent (`codex`, `claude-code`, `cursor`, `gemini-cli`, etc.).
+# For agents without a conversation-end event (such as Antigravity), run:
+# ai-memory.exe finalize-session --agent antigravity-cli
+```
+
+### How to Customize Later
+- **Change LLM alias/model:** Replace `AI_MEMORY_LLM_MODEL=auto/coding:free` with any OmniRoute alias/combo (e.g. `auto/best-free`, `auto/chaos`, or a custom combo) and recreate the container keeping `-v ai-memory-data:/data`.
+- **Change Embeddings:** Replace `AI_MEMORY_EMBEDDING_PROVIDER=local` with `openai-compat` + `AI_MEMORY_EMBEDDING_BASE_URL`, `AI_MEMORY_EMBEDDING_MODEL`, `AI_MEMORY_EMBEDDING_DIM` (note: switching embedding provider/dim requires `ai-memory embed --force`).
+
+### Observed Result (2026-12-17)
+- `ai-memory.cmd status` exited 0 (`3.7.5`, `llm: openai-compat/auto/coding:free`, `embedding: local/all-MiniLM-L6-v2 (384d)`).
+- Dashboard `/web` returned `HTTP 200`.
+- `install-mcp --client antigravity-cli --apply` updated `~/.gemini/config/mcp_config.json`.
+- Native Windows client `ai-memory.exe` `3.7.5` installed to `C:\Users\Lucas\AppData\Local\Programs\ai-memory\ai-memory.exe`.
+- `ai-memory.exe install-hooks --agent antigravity-cli --apply` staged 10 hook scripts and created `~/.gemini/config/hooks.json` and `~/.gemini/antigravity-cli/settings.json`.
+- Round-trip `write-page` + `search` passed with `fts: pages 1/1` and `embeddings: 1 rows; 0 latest pages missing`.

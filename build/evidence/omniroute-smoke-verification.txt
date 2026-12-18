@@ -1,0 +1,24 @@
+OmniRoute Live Smoke Verification (Native Windows)
+Date: 2026-12-17
+Endpoint: http://localhost:20128
+
+1. Health check:
+   GET /api/health -> HTTP 200 {"status":"ok"}
+
+2. Model listing:
+   GET /v1/models (with OmniRoute local Bearer token) -> HTTP 200
+   Observed NVIDIA/Nemotron models including:
+   - NVIDIA-Coding
+   - openrouter/nvidia/nemotron-3.5-lightning:free
+   - openrouter/nvidia/nemotron-3.5-super-vl:free
+
+3. Chat completion smoke call:
+   POST /v1/chat/completions
+   Model: openrouter/nvidia/nemotron-3.5-lightning:free
+   Result: HTTP 200, returned model: nvidia/nemotron-3.5-lightning:free
+
+Note:
+- OmniRoute requires its own local gateway API key (generated in the OmniRoute
+  dashboard and supplied via OMNIROUTE_API_KEY) in addition to the upstream
+  provider API key configured inside OmniRoute.
+- No secrets or API keys are stored in this repository.
