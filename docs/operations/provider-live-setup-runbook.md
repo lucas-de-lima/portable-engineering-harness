@@ -183,3 +183,20 @@ docker run --rm python:3.12-slim bash -c "apt-get update -qq && apt-get install 
 ### Observed Result (2026-12-17)
 - `pytest -q`: `70 passed, 73 subtests passed`.
 - `harness2-demo --output /tmp/h2-demo --k 2`: `2 tasks completed; 0 failed` (`ledger-1`, `ledger-2`).
+
+---
+
+## 8. CodeGraph (`@colbymchenry/codegraph`)
+
+### Design Rule
+- Must be installed globally on `PATH` (do not rely on `npx` temporary cache).
+
+### Reproducible Setup (PowerShell)
+```powershell
+npm install -g @colbymchenry/codegraph
+codegraph --version
+```
+
+### Observed Result (2026-12-18)
+- `Get-Command codegraph` resolved to `C:\Users\Lucas\AppData\Roaming\npm\codegraph.ps1`.
+- `codegraph --version` returned `1.6.7`.
