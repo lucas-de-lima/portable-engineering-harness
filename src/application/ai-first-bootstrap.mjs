@@ -15,7 +15,15 @@ export const BOOTSTRAP_PASSES = Object.freeze([
 export function createBootstrapBrief({ harnessRef = "unknown", executorId = "unknown" } = {}) {
   return {
     protocolVersion: 1, harnessRef, executorId, mode: "harness_installation",
-    agentOwns: ["choosing the next evidence to inspect", "interpreting helper output", "asking for approval before project writes", "recording provenance and uncertainty"],
+    agentOwns: [
+      "choosing the next evidence to inspect",
+      "interpreting helper output",
+      "asking for approval before project writes",
+      "recording provenance and uncertainty",
+      "confirming .gitignore ignores runtime paths (.harness/runs/, .harness-local/) before completing onboarding",
+      "keeping committed manifest references portable without machine-specific absolute host paths",
+      "persisting owner-approved CONFIRMED baselines in canonical local .harness/ files rather than only in auxiliary memory",
+    ],
     helperConstraints: ["Helpers are optional and subordinate to the agent.", "Helpers never recurse through a repository.", "Helpers never use network access, install packages, run application code, or write the target project.", "Helpers report uncertainty rather than architecture conclusions."],
     passes: BOOTSTRAP_PASSES,
   };

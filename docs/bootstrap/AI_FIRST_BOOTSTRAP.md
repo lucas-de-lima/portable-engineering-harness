@@ -13,8 +13,11 @@ Classify each material claim as `OBSERVED`, `INFERRED`, `CONFIRMED`, or `UNKNOWN
 1. Use native agent tools for the smallest useful orientation: root files, README, existing instructions, Git status, and likely manifests.
 2. Choose the next files or harmless commands based on that evidence. Read only relevant manifests and representative source/test paths; do not scan all source files.
 3. Decide explicitly whether structural intelligence would help. If so, explain the scope, coverage, revision, ignored paths, and limitations before running a provider.
-4. Propose the project profile, architecture evidence, glossary, conventions, and integration state (reading `.harness/blueprint/providers.snapshot.json` when present). Ask before creating project files or native pointers. During `pending` onboarding, record `OBSERVED` discovery facts in `LOG.md`, and promote architecture/profile baselines to `CONFIRMED` in `MEMORY.md` only after explicit owner approval.
-5. Validate any accepted writes and report evidence, assumptions, unknowns, configured/unconfigured integrations, and the next action.
+4. Propose the project profile, architecture evidence, glossary, conventions, and integration state (reading `.harness/blueprint/providers.snapshot.json` when present). Ask before creating project files or native pointers. During `pending` onboarding, record `OBSERVED` discovery facts in `LOG.md`. Only after explicit owner approval, promote profile and architecture baselines to `CONFIRMED` in canonical local `.harness/` artifacts (`.harness/MEMORY.md`, `PROFILE.md`/`ARCHITECTURE.md`, or local `decisions/`) — auxiliary `ai-memory` entries do not replace canonical project files.
+5. Validate any accepted writes before marking `onboarding_status: completed`:
+   - Confirm `.gitignore` exists and ignores runtime/ephemeral paths (`.harness/runs/`, `.harness-local/`, local caches/artifacts).
+   - Confirm `.harness/project-manifest.yaml` and committed `.harness/` files do not store machine-specific absolute host paths (prefer `.harness/blueprint/providers.snapshot.json` and portable references).
+   - Report evidence, assumptions, unknowns, configured/unconfigured integrations, and the next action.
 
 ## Optional bounded helper
 

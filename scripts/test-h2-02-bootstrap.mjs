@@ -11,6 +11,9 @@ const brief = createBootstrapBrief({ harnessRef: "fixture", executorId: "test" }
 assert.equal(brief.mode, "harness_installation");
 assert.equal(brief.passes[0].helper, "none");
 assert.match(brief.helperConstraints.join(" "), /never recurse/i);
+assert.match(brief.agentOwns.join(" "), /\.gitignore/i);
+assert.match(brief.agentOwns.join(" "), /absolute host paths/i);
+assert.match(brief.agentOwns.join(" "), /CONFIRMED/i);
 const orientation = await orientRepository(root);
 const candidates = orientation.facts.find((fact) => fact.key === "orientation.candidates").value;
 assert.ok(candidates.some((candidate) => candidate.path === "package.json"));
