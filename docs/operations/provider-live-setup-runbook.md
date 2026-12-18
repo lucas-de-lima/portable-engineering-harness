@@ -106,10 +106,11 @@ ai-memory.exe install-hooks --agent antigravity-cli --apply
 
 ## 3. Curated Skills (`matt-pocock` + `ecc`)
 
-### Design Rule
-- One canonical skill per capability (no overlapping duplicates):
-  - **`matt-pocock` (v1.3.2, MIT):** methodology skills (`tdd`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grill-me`, `improve-codebase-architecture`, `retro`, `to-spec`).
-  - **`ecc` (v2.2.3, MIT):** complementary skills (`agent-security-hardening`, `api-design`, `architecture-decision-records`, `backend-patterns`, `change-impact`, `brownfield-retrospective`, `agent-eval`).
+### Design Rule & Curation Rationale
+- **Blueprint rule (`05_COMPONENT_INTEGRATION_CATALOG.md`):** Keep one canonical skill per capability (no overlapping duplicates) and do not install ECC's full catalog by default.
+  - **`matt-pocock` (v1.3.2, MIT) as canonical methodology base:** Blueprint explicitly named `tdd`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `improve-codebase-architecture`, and `retro`.
+  - **Practical additions from `matt-pocock`:** Added `grill-me` (initial alignment) and `to-spec` (spec generation) to cover early discovery/specification steps.
+  - **Practical selection from `ecc` (v2.2.3, MIT):** Selected 7 stack-agnostic complementary skills (`agent-security-hardening`, `api-design`, `architecture-decision-records`, `backend-patterns`, `change-impact`, `brownfield-retrospective`, `agent-eval`). Stack-specific ECC skills (e.g., `angular-developer`, `bengali-nlp`, `cisco-ios-patterns`) and ECC hooks/rules/scaffolds were intentionally excluded to keep the core portable and avoid conflicts with `ai-memory` hooks.
 - Registry: `config/skills-registry.v1.json` (git-tracked).
 - Local source clones: `.harness-local/skills-sources/` (git-ignored).
 
@@ -120,3 +121,25 @@ New-Item -ItemType Directory -Force $dir | Out-Null
 git clone --depth 1 https://github.com/mattpocock/skills.git "$dir/matt-pocock"
 git clone --depth 1 https://github.com/affaan-m/ECC.git "$dir/ecc"
 ```
+
+---
+
+## 4. GitHub Spec Kit (`spec-kit`)
+
+### Design Rule
+- Adopt Spec Kit's artifact structure (`constitution`, `spec`, `plan`, `tasks`, `checklist`) mapped onto Harness canonical directories (`decisions/`, `backlog/architecture/`, `engineering/`, `backlog/tasks/`, `qa/`).
+- **No competing pipeline:** `duplicate_status_authority: false` (Harness remains the sole source of pipeline/stage status).
+- Config: `config/spec-kit-mapping.v1.json` (pinned commit `ef49c03881f773da55019f50bc41156a6334ec43`, MIT).
+
+### Reproducible Setup (PowerShell)
+```powershell
+git clone --depth 1 https://github.com/github/spec-kit.git .harness-local/spec-kit
+```
+
+---
+
+## 5. Anthropic Publications (`anthropic-publications`)
+
+### Design Rule
+- Official published sources only, citation/metadata-driven (no bulk scraping).
+- Config: `config/anthropic-publications.v1.json` (curated from `SOURCE_CATALOG.md`, `licenseScope: public-official-reference`).

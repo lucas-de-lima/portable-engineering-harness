@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "index_id": "portable-engineering-harness-anthropic-publications-v1",
+  "provenance_policy": "official-published-sources-citation-only",
+  "topics": [
+    "agents",
+    "subagents",
+    "claude-docs"
+  ],
+  "sources": [
+    {
+      "title": "Building agents: When to fold subagents into your main agent loop",
+      "ref": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "updatedAt": "2026-12-17T00:00:00Z",
+      "licenseScope": "public-official-reference"
+    },
+    {
+      "title": "Claude Code custom subagents",
+      "ref": "https://code.claude.com/docs/en/sub-agents",
+      "updatedAt": "2026-12-17T00:00:00Z",
+      "licenseScope": "public-official-reference"
+    },
+    {
+      "title": "Anthropic public Claude documentation index",
+      "ref": "https://docs.anthropic.com/en/docs/intro",
+      "updatedAt": "2026-12-17T00:00:00Z",
+      "licenseScope": "public-official-reference"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "mapping_id": "portable-engineering-harness-spec-kit-v1",
+  "source": {
+    "repository": "https://github.com/github/spec-kit",
+    "pinned_commit": "ef49c03881f773da55019f50bc41156a6334ec43",
+    "license": "MIT",
+    "local_cache": ".harness-local/spec-kit"
+  },
+  "duplicate_status_authority": false,
+  "template_mapping": [
+    { "template": "templates/constitution-template.md", "harness_target": "decisions/", "role": "architect" },
+    { "template": "templates/spec-template.md", "harness_target": "backlog/architecture/", "role": "architect" },
+    { "template": "templates/plan-template.md", "harness_target": "engineering/", "role": "engineer" },
+    { "template": "templates/tasks-template.md", "harness_target": "backlog/tasks/", "role": "backlog" },
+    { "template": "templates/checklist-template.md", "harness_target": "qa/", "role": "qa" }
+  ]
+}
