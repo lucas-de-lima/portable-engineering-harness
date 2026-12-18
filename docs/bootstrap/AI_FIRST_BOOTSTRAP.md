@@ -17,6 +17,8 @@ Classify each material claim as `OBSERVED`, `INFERRED`, `CONFIRMED`, or `UNKNOWN
 5. Validate any accepted writes before marking `onboarding_status: completed`:
    - Confirm `.gitignore` exists and ignores runtime/ephemeral paths (`.harness/runs/`, `.harness-local/`, local caches/artifacts).
    - Confirm `.harness/project-manifest.yaml` and committed `.harness/` files do not store machine-specific absolute host paths (prefer `.harness/blueprint/providers.snapshot.json` and portable references).
+   - Confirm a thin root-level `AGENTS.md` (and executor-native pointers such as `.agents/rules/` or `CLAUDE.md` when applicable) exists at the repository root and points to `.harness/AGENTS.md` so fresh sessions never bypass the Harness.
+   - Confirm `.harness/AGENTS.md` includes a mandatory **Daily Delivery Protocol** (before editing code on any task: read `.harness/MEMORY.md`/`PROFILE.md`/`ARCHITECTURE.md`, define Spec/ACs, apply TDD Red → Green, delegate independent review without write scope, run the local deterministic runner, emit OTel or indexed fallback, and update `.harness/MEMORY.md`/`LOG.md`).
    - Report evidence, assumptions, unknowns, configured/unconfigured integrations, and the next action.
 
 ## Optional bounded helper

@@ -14,6 +14,8 @@ assert.match(brief.helperConstraints.join(" "), /never recurse/i);
 assert.match(brief.agentOwns.join(" "), /\.gitignore/i);
 assert.match(brief.agentOwns.join(" "), /absolute host paths/i);
 assert.match(brief.agentOwns.join(" "), /CONFIRMED/i);
+assert.match(brief.agentOwns.join(" "), /root-level AGENTS\.md/i);
+assert.match(brief.agentOwns.join(" "), /Daily Delivery Protocol/i);
 const orientation = await orientRepository(root);
 const candidates = orientation.facts.find((fact) => fact.key === "orientation.candidates").value;
 assert.ok(candidates.some((candidate) => candidate.path === "package.json"));

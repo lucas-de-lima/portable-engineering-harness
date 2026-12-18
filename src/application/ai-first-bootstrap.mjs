@@ -23,6 +23,8 @@ export function createBootstrapBrief({ harnessRef = "unknown", executorId = "unk
       "confirming .gitignore ignores runtime paths (.harness/runs/, .harness-local/) before completing onboarding",
       "keeping committed manifest references portable without machine-specific absolute host paths",
       "persisting owner-approved CONFIRMED baselines in canonical local .harness/ files rather than only in auxiliary memory",
+      "creating a thin root-level AGENTS.md pointing to .harness/AGENTS.md so fresh sessions never bypass the Harness",
+      "including a mandatory Daily Delivery Protocol in .harness/AGENTS.md before completing onboarding",
     ],
     helperConstraints: ["Helpers are optional and subordinate to the agent.", "Helpers never recurse through a repository.", "Helpers never use network access, install packages, run application code, or write the target project.", "Helpers report uncertainty rather than architecture conclusions."],
     passes: BOOTSTRAP_PASSES,

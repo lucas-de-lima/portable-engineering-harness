@@ -1,0 +1,140 @@
+import { createHash, randomBytes } from "node:crypto";
+import { execFile } from "node:child_process";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { promisify } from "node:util";
+import { encodeExportTraceServiceRequest, exportOtlpProtoTraces } from "./otlp-proto-exporter.mjs";
+
+const execFileAsync = promisify(execFile);
+
+function sha256Hex(content) {
+  return createHash("sha256").update(content).digest("hex");
+}
+
+async function safeExec(cmd, args, cwd) {
+  try {
+    const { stdout, stderr } = await execFileAsync(cmd, args, { cwd, windowsHide: true, maxBuffer: 4 * 1024 * 1024 });
+    return { ok: true, exitCode: 0, stdout, stderr };
+  } catch (error) {
+    return {
+      ok: false,
+      exitCode: typeof error?.code === "number" ? error.code : 1,
+      stdout: error?.stdout ?? "",
+      stderr: error?.stderr ?? (error instanceof Error ? error.message : String(error)),
+    };
+  }
+}
+
+async function collectGitInfo(rootDir) {
+  const commit = await safeExec("git", ["rev-parse", "HEAD"], rootDir);
+  const branch = await safeExec("git", ["branch", "--show-current"], rootDir);
+  const dirty = await safeExec("git", ["status", "--short"], rootDir);
+  return {
+    commit: commit.ok ? commit.stdout.trim() : null,
+    branch: branch.ok ? branch.stdout.trim() : null,
+    dirty: dirty.ok ? dirty.stdout.trim().length > 0 : null,
+  };
+}
+
+/**
+ * Stack-agnostic deterministic target runner implementing blueprint doc 25.
+ */
+export async function runTargetChecks({
+  rootDir,
+  objective = "Run approved project checks",
+  workMode = "validation",
+  checks = [],
+  toolVersionProbes = [],
+  otlpEndpoint = "http://127.0.0.1:6006/v1/traces",
+  serviceName = "managed-target",
+} = {}) {
+  const root = resolve(rootDir);
+  const startedAt = new Date();
+  const runId = `run-${startedAt.toISOString().replace(/[:.]/g, "-")}`;
+  const runDir = resolve(root, ".harness", "runs", runId);
+  const artifactsDir = resolve(runDir, "artifacts");
+  await mkdir(artifactsDir, { recursive: true });
+
+  const git = await collectGitInfo(root);
+  const tools = { node: { available: true, version: process.version } };
+  for (const probe of toolVersionProbes) {
+    const res = await safeExec(probe.cmd, probe.args ?? ["--version"], root);
+    tools[probe.id] = { available: res.ok, version: res.ok ? res.stdout.trim().split(/\r?\n/)[0] : null };
+  }
+
+  const events = [{ ts: startedAt.toISOString(), event: "run_started", run_id: runId, objective }];
+  const artifacts = [];
+  const checkResults = [];
+  const spans = [];
+  const rootSpanId = randomBytes(8).toString("hex");
+  const runStartNs = BigInt(startedAt.getTime()) * 1_000_000n;
+
+  for (const check of checks) {
+    const cStart = new Date();
+    const res = await safeExec(check.cmd, check.args ?? [], root);
+    const cEnd = new Date();
+    const status = res.ok ? "passed" : "failed";
+
+    for (const [kind, text] of [["stdout", res.stdout], ["stderr", res.stderr]]) {
+      const rel = `artifacts/${check.id}.${kind}.txt`;
+      const abs = resolve(runDir, rel);
+      await writeFile(abs, text, "utf8");
+      artifacts.push({ id: `${check.id}-${kind}`, path: rel, sha256: sha256Hex(text), bytes: Buffer.byteLength(text) });
+    }
+
+    checkResults.push({
+      id: check.id,
+      command: [check.cmd, ...(check.args ?? [])].join(" "),
+      exit_code: res.exitCode,
+      status,
+      started_at: cStart.toISOString(),
+      finished_at: cEnd.toISOString(),
+    });
+    events.push({ ts: cEnd.toISOString(), event: "check_finished", check_id: check.id, status, exit_code: res.exitCode });
+    spans.push({
+      spanId: randomBytes(8).toString("hex"),
+      parentSpanId: rootSpanId,
+      name: `check.${check.id}`,
+      startUnixNano: BigInt(cStart.getTime()) * 1_000_000n,
+      endUnixNano: BigInt(cEnd.getTime()) * 1_000_000n,
+      status: res.ok ? "ok" : "error",
+      attributes: { "harness.run_id": runId, "check.id": check.id, "check.exit_code": res.exitCode },
+    });
+  }
+
+  const finishedAt = new Date();
+  const overallStatus = checkResults.some((c) => c.status === "failed") ? "failed" : "completed";
+  spans.unshift({
+    spanId: rootSpanId,
+    name: "harness.target_run",
+    startUnixNano: runStartNs,
+    endUnixNano: BigInt(finishedAt.getTime()) * 1_000_000n,
+    status: overallStatus === "completed" ? "ok" : "error",
+    attributes: { "harness.run_id": runId, "harness.work_mode": workMode, "harness.status": overallStatus },
+  });
+
+  const { traceId, payload } = encodeExportTraceServiceRequest({
+    serviceName,
+    resourceAttributes: { "harness.run_id": runId, "vcs.branch": git.branch ?? "unknown" },
+    spans,
+  });
+  const otelResult = otlpEndpoint
+    ? await exportOtlpProtoTraces({ endpoint: otlpEndpoint, payload })
+    : { endpoint: null, ok: false, status: null, body: "otlpEndpoint disabled", contentType: "application/x-protobuf", fallback: true };
+
+  const traceJson = JSON.stringify({ traceId, serviceName, spans: spans.map((s) => ({ ...s, startUnixNano: s.startUnixNano.toString(), endUnixNano: s.endUnixNano.toString() })) }, null, 2);
+  const otelResultJson = JSON.stringify(otelResult, null, 2);
+  await writeFile(resolve(artifactsDir, "otel-trace.json"), traceJson, "utf8");
+  await writeFile(resolve(artifactsDir, "otel-export-result.json"), otelResultJson, "utf8");
+  artifacts.push({ id: "otel-trace", path: "artifacts/otel-trace.json", sha256: sha256Hex(traceJson), bytes: Buffer.byteLength(traceJson) });
+  artifacts.push({ id: "otel-export-result", path: "artifacts/otel-export-result.json", sha256: sha256Hex(otelResultJson), bytes: Buffer.byteLength(otelResultJson) });
+
+  const runJsonText = JSON.stringify({ schema_version: 1, run_id: runId, workspace: root, work_mode: workMode, objective, git, tools, checks: checkResults, status: overallStatus, finished_at: finishedAt.toISOString() }, null, 2);
+  await writeFile(resolve(runDir, "run.json"), runJsonText, "utf8");
+  await writeFile(resolve(runDir, "events.jsonl"), events.map((e) => JSON.stringify(e)).join("\n") + "\n", "utf8");
+  await writeFile(resolve(runDir, "checkpoint.json"), JSON.stringify({ schema_version: 1, run_id: runId, status: overallStatus, finished_at: finishedAt.toISOString() }, null, 2), "utf8");
+  await writeFile(resolve(runDir, "evidence-index.json"), JSON.stringify({ schema_version: 1, run_id: runId, artifacts, run_json_sha256: sha256Hex(runJsonText) }, null, 2), "utf8");
+  await writeFile(resolve(runDir, "handoff.md"), `# Run Handoff — ${runId}\n\n- Status: \`${overallStatus}\`\n- OTel Export: \`${otelResult.ok ? `HTTP ${otelResult.status}` : "fallback"}\`\n`, "utf8");
+
+  return { runId, runDir, status: overallStatus, otelResult, checks: checkResults };
+}
