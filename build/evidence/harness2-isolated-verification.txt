@@ -1,0 +1,12 @@
+Harness2 Isolated Evaluation Verification (Linux Python 3.12 Docker Container)
+Date: 2026-12-17
+Source: https://github.com/google-research/harness2 (commit 6868817518876de8fd170c6a8354daca273b6191, Apache-2.0)
+Container: python:3.12-slim (isolated Linux container, no host/product runtime coupling)
+
+Verification:
+- `pytest -q`: 70 passed, 73 subtests passed in 57.63s
+- `harness2-demo --output /tmp/h2-demo --k 2`: 2 tasks completed; 0 failed (`ledger-1`, `ledger-2`)
+
+Caveat:
+- Mounting a Windows-checked-out repo with CRLF causes 27 failures (fixture SHA-256 mismatch and bash `.sh` runner errors). Always clone with LF inside the Linux container (or `git -c core.autocrlf=false`).
+- External licensed benchmarks (JobBench, LAB, WorkBuddy-Bench, SWE-bench) remain unconfigured unless explicitly provisioned in the isolated host.

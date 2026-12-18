@@ -171,5 +171,15 @@ docker run -d --name phoenix --restart unless-stopped `
 ## 7. Harness² (`harness2`)
 
 ### Design Rule & Platform Caveat
-- **Source:** `https://github.com/google-research/harness2` (pinned commit `6868817518876de8fd170c6a8354daca273b6191`, Apache-2.0, cloned in `.harness-local/harness2`).
-- **Isolation:** Must run only in an isolated Linux + Python 3.12 evaluation host/container with segregated credentials and licensed benchmarks (`SWE-bench` / `Terminal-Bench`), never inside product runtime (`createHarness2EvaluationProposal` enforces `isolatedHost: true` and `dataScope: "synthetic" | "public"`).
+- **Source:** `https://github.com/google-research/harness2` (pinned commit `6868817518876de8fd170c6a8354daca273b6191`, Apache-2.0).
+- **Isolation:** Must run only in an isolated Linux + Python 3.12 evaluation host/container with segregated credentials (`createHarness2EvaluationProposal` enforces `isolatedHost: true` and `dataScope: "synthetic" | "public"`).
+- **Non-obvious Windows caveat:** Do not mount a Windows CRLF checkout into the Linux container (CRLF breaks fixture SHA-256 checks and `.sh` runner scripts). Clone inside the Linux container (or use `git -c core.autocrlf=false`).
+
+### Reproducible Isolated Smoke Test (Docker)
+```powershell
+docker run --rm python:3.12-slim bash -c "apt-get update -qq && apt-get install -y -qq git >/dev/null && git clone --depth 1 https://github.com/google-research/harness2.git /tmp/h2 && cd /tmp/h2 && pip install --no-cache-dir -q -e . pytest && pytest -q && harness2-demo --output /tmp/h2-demo --k 2"
+```
+
+### Observed Result (2026-12-17)
+- `pytest -q`: `70 passed, 73 subtests passed`.
+- `harness2-demo --output /tmp/h2-demo --k 2`: `2 tasks completed; 0 failed` (`ledger-1`, `ledger-2`).
