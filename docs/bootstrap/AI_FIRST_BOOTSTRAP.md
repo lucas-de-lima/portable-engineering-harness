@@ -32,3 +32,7 @@ node <harness-root>/src/composition/bootstrap-cli.mjs inspect --root <project-ro
 ```
 
 `orient` lists one directory level and identifies only candidate names. `inspect` reads only explicit, root-relative regular files up to 128 KiB and emits hashes plus bounded package metadata. Both commands are read-only, non-recursive, and offline. The agent interprets the output; neither command creates a profile, chooses an architecture, installs dependencies, executes project code, or uploads data.
+
+## Reusable target runner & OTLP protobuf exporter
+
+Target-local runners (`.harness/runner.mjs`) should reuse `src/adapters/local/target-runner.mjs` (`runTargetChecks`) and `src/adapters/local/otlp-proto-exporter.mjs` (`encodeExportTraceServiceRequest`, `exportOtlpProtoTraces`) parameterized by project-approved commands, rather than reimplementing `run.json`, `events.jsonl`, `evidence-index.json` (aligned with `schemas/v1/run-artifacts.schema.json`), `checkpoint.json`, `handoff.md`, or OTLP protobuf serialization (`application/x-protobuf` for Phoenix `/v1/traces`) from scratch.

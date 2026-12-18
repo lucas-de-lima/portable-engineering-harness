@@ -1,5 +1,10 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-18 — Pilot onboarding safeguards, OTLP protobuf exporter, and schema-aligned target runner
+
+- Promoted blueprint onboarding refinements into `docs/bootstrap/AI_FIRST_BOOTSTRAP.md`, `src/application/ai-first-bootstrap.mjs`, and `scripts/test-h2-02-bootstrap.mjs` (`.gitignore` coverage for `.harness/runs/`, portable manifest refs, canonical local `CONFIRMED` baselines, thin root `AGENTS.md`, and Daily Delivery Protocol).
+- Added zero-dependency `src/adapters/local/otlp-proto-exporter.mjs` (`application/x-protobuf` with sensitive-key redaction, live-verified against Phoenix `http://127.0.0.1:6006/v1/traces` returning `HTTP 200`) and `src/adapters/local/target-runner.mjs` aligned with `schemas/v1/run-artifacts.schema.json`, covered by `scripts/test-target-runner-and-otlp.mjs`.
+
 ## 2026-11-21 — Ready-for-target-use decision 0.2.0
 
 - Lucas explicitly selected `ready_for_target_use=true` for version 0.2.0.

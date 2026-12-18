@@ -62,3 +62,8 @@
 - Prompt correction: H9 and H10 were never work items in the master plan and are removed from the build backlog. H8-12 was decided by Lucas as `release_candidate` 0.2.0, with `ready_for_target_use=false`; live provider success remains evidence-gated.
 - Native-Windows live verification observed CodeGraph 1.6.4 and Graphify 0.9.115 in temporary fixtures; both are marked smoke_verified with durable evidence. OmniRoute health returned 200 but exact upstream route/model credentials remain unconfigured. ai-memory, ECC, Matt Pocock, Anthropic publications, Harness2, OpenTelemetry and Phoenix retain unconfigured/contract-only states.
 - Lucas explicitly authorized `ready_for_target_use=true` for version 0.2.0. The release is registered without reclassifying provider limitations or live OmniRoute model success. OmniRoute is loopback-only and still requires dashboard login/credential setup for a real upstream model call.
+
+## Pilot onboarding & observability refinements — 2026-12-18
+
+- Updated `docs/bootstrap/AI_FIRST_BOOTSTRAP.md` and `src/application/ai-first-bootstrap.mjs` to require `.gitignore` coverage for `.harness/runs/` and `.harness-local/`, portable manifest references (no machine-specific absolute host paths), canonical local `CONFIRMED` baseline persistence, a thin root-level `AGENTS.md` pointing to `.harness/AGENTS.md`, and a mandatory Daily Delivery Protocol in `.harness/AGENTS.md`.
+- Added `src/adapters/local/otlp-proto-exporter.mjs` (`otlp-http-proto` with key redaction, verified live against Phoenix `127.0.0.1:6006/v1/traces` -> `HTTP 200`) and `src/adapters/local/target-runner.mjs` aligned with `schemas/v1/run-artifacts.schema.json`.

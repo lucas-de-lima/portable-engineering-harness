@@ -18,7 +18,7 @@ assert.ok(!decodedText.includes("super-secret-token"));
 assert.ok(!decodedText.includes("abc123"));
 assert.ok(decodedText.includes("[REDACTED]"));
 
-// 2. Verify reusable target runner in isolated temp dir
+// 2. Verify reusable target runner against schemas/v1/run-artifacts.schema.json fields
 const tempRoot = await mkdtemp(join(tmpdir(), "harness-target-runner-"));
 try {
   const result = await runTargetChecks({
@@ -28,11 +28,20 @@ try {
     otlpEndpoint: null,
   });
   assert.equal(result.status, "completed");
+
   const runJson = JSON.parse(await readFile(join(result.runDir, "run.json"), "utf8"));
-  const evidence = JSON.parse(await readFile(join(result.runDir, "evidence-index.json"), "utf8"));
+  const evidenceIndex = JSON.parse(await readFile(join(result.runDir, "evidence-index.json"), "utf8"));
+  const checkpoint = JSON.parse(await readFile(join(result.runDir, "checkpoint.json"), "utf8"));
+  const events = (await readFile(join(result.runDir, "events.jsonl"), "utf8")).trim().split("\n").map((l) => JSON.parse(l));
+
   assert.equal(runJson.status, "completed");
-  assert.ok(evidence.artifacts.some((a) => a.id === "otel-trace"));
-  assert.ok(evidence.artifacts.some((a) => a.id === "node-ok-stdout"));
+  assert.equal(evidenceIndex.schema_version, 1);
+  assert.ok(Array.isArray(evidenceIndex.evidence));
+  assert.ok(evidenceIndex.evidence.some((e) => e.evidence_id === "otel-trace" && /^[a-f0-9]{64}$/.test(e.sha256)));
+  assert.ok(evidenceIndex.evidence.some((e) => e.evidence_id === "node-ok-stdout" && e.provenance.kind === "observed"));
+  assert.equal(checkpoint.checkpoint_id, `${result.runId}-final`);
+  assert.ok(Array.isArray(checkpoint.completed_refs) && checkpoint.completed_refs.includes("node-ok"));
+  assert.ok(events.every((ev) => ev.schema_version === 1 && ev.actor === "target-runner" && ev.payload_classification === "internal"));
 } finally {
   await rm(tempRoot, { recursive: true, force: true });
 }

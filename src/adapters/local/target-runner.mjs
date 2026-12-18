@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { execFile } from "node:child_process";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { promisify } from "node:util";
 import { encodeExportTraceServiceRequest, exportOtlpProtoTraces } from "./otlp-proto-exporter.mjs";
@@ -36,8 +36,36 @@ async function collectGitInfo(rootDir) {
   };
 }
 
+function makeEvent({ id, type, ts, runId, causedBy = null, artifactRefs = [] }) {
+  return {
+    schema_version: 1,
+    event_id: id,
+    event_type: type,
+    occurred_at: ts,
+    actor: "target-runner",
+    run_id: runId,
+    correlation_id: runId,
+    payload_classification: "internal",
+    caused_by: causedBy,
+    artifact_refs: artifactRefs,
+  };
+}
+
+function makeEvidence({ id, kind, location, observedAt, result, sources, sha256 }) {
+  return {
+    schema_version: 1,
+    evidence_id: id,
+    kind,
+    location,
+    observed_at: observedAt,
+    result,
+    provenance: { kind: "observed", sources },
+    sha256,
+  };
+}
+
 /**
- * Stack-agnostic deterministic target runner implementing blueprint doc 25.
+ * Stack-agnostic deterministic target runner aligned with schemas/v1/run-artifacts.schema.json.
  */
 export async function runTargetChecks({
   rootDir,
@@ -62,8 +90,8 @@ export async function runTargetChecks({
     tools[probe.id] = { available: res.ok, version: res.ok ? res.stdout.trim().split(/\r?\n/)[0] : null };
   }
 
-  const events = [{ ts: startedAt.toISOString(), event: "run_started", run_id: runId, objective }];
-  const artifacts = [];
+  const events = [makeEvent({ id: `${runId}-start`, type: "run_started", ts: startedAt.toISOString(), runId })];
+  const evidence = [];
   const checkResults = [];
   const spans = [];
   const rootSpanId = randomBytes(8).toString("hex");
@@ -74,23 +102,40 @@ export async function runTargetChecks({
     const res = await safeExec(check.cmd, check.args ?? [], root);
     const cEnd = new Date();
     const status = res.ok ? "passed" : "failed";
+    const cmdLine = [check.cmd, ...(check.args ?? [])].join(" ");
+    const checkArtifactRefs = [];
 
     for (const [kind, text] of [["stdout", res.stdout], ["stderr", res.stderr]]) {
       const rel = `artifacts/${check.id}.${kind}.txt`;
-      const abs = resolve(runDir, rel);
-      await writeFile(abs, text, "utf8");
-      artifacts.push({ id: `${check.id}-${kind}`, path: rel, sha256: sha256Hex(text), bytes: Buffer.byteLength(text) });
+      await writeFile(resolve(runDir, rel), text, "utf8");
+      checkArtifactRefs.push(rel);
+      evidence.push(makeEvidence({
+        id: `${check.id}-${kind}`,
+        kind: "command",
+        location: rel,
+        observedAt: cEnd.toISOString(),
+        result: status,
+        sources: [cmdLine],
+        sha256: sha256Hex(text),
+      }));
     }
 
     checkResults.push({
       id: check.id,
-      command: [check.cmd, ...(check.args ?? [])].join(" "),
+      command: cmdLine,
       exit_code: res.exitCode,
       status,
       started_at: cStart.toISOString(),
       finished_at: cEnd.toISOString(),
     });
-    events.push({ ts: cEnd.toISOString(), event: "check_finished", check_id: check.id, status, exit_code: res.exitCode });
+    events.push(makeEvent({
+      id: `${runId}-${check.id}`,
+      type: "check_finished",
+      ts: cEnd.toISOString(),
+      runId,
+      causedBy: `${runId}-start`,
+      artifactRefs: checkArtifactRefs,
+    }));
     spans.push({
       spanId: randomBytes(8).toString("hex"),
       parentSpanId: rootSpanId,
@@ -126,14 +171,30 @@ export async function runTargetChecks({
   const otelResultJson = JSON.stringify(otelResult, null, 2);
   await writeFile(resolve(artifactsDir, "otel-trace.json"), traceJson, "utf8");
   await writeFile(resolve(artifactsDir, "otel-export-result.json"), otelResultJson, "utf8");
-  artifacts.push({ id: "otel-trace", path: "artifacts/otel-trace.json", sha256: sha256Hex(traceJson), bytes: Buffer.byteLength(traceJson) });
-  artifacts.push({ id: "otel-export-result", path: "artifacts/otel-export-result.json", sha256: sha256Hex(otelResultJson), bytes: Buffer.byteLength(otelResultJson) });
+  evidence.push(makeEvidence({ id: "otel-trace", kind: "file", location: "artifacts/otel-trace.json", observedAt: finishedAt.toISOString(), result: "observed", sources: ["otlp-proto-exporter"], sha256: sha256Hex(traceJson) }));
+  evidence.push(makeEvidence({ id: "otel-export-result", kind: "file", location: "artifacts/otel-export-result.json", observedAt: finishedAt.toISOString(), result: otelResult.ok ? "passed" : "observed", sources: ["otlp-proto-exporter"], sha256: sha256Hex(otelResultJson) }));
 
   const runJsonText = JSON.stringify({ schema_version: 1, run_id: runId, workspace: root, work_mode: workMode, objective, git, tools, checks: checkResults, status: overallStatus, finished_at: finishedAt.toISOString() }, null, 2);
   await writeFile(resolve(runDir, "run.json"), runJsonText, "utf8");
+  evidence.push(makeEvidence({ id: "run-json", kind: "file", location: "run.json", observedAt: finishedAt.toISOString(), result: overallStatus === "completed" ? "passed" : "failed", sources: ["target-runner"], sha256: sha256Hex(runJsonText) }));
+
   await writeFile(resolve(runDir, "events.jsonl"), events.map((e) => JSON.stringify(e)).join("\n") + "\n", "utf8");
-  await writeFile(resolve(runDir, "checkpoint.json"), JSON.stringify({ schema_version: 1, run_id: runId, status: overallStatus, finished_at: finishedAt.toISOString() }, null, 2), "utf8");
-  await writeFile(resolve(runDir, "evidence-index.json"), JSON.stringify({ schema_version: 1, run_id: runId, artifacts, run_json_sha256: sha256Hex(runJsonText) }, null, 2), "utf8");
+  await writeFile(resolve(runDir, "evidence-index.json"), JSON.stringify({ schema_version: 1, run_id: runId, evidence }, null, 2), "utf8");
+
+  const evidenceRefs = evidence.map((e) => e.location);
+  await writeFile(resolve(runDir, "checkpoint.json"), JSON.stringify({
+    schema_version: 1,
+    checkpoint_id: `${runId}-final`,
+    run_id: runId,
+    created_at: finishedAt.toISOString(),
+    status: overallStatus,
+    summary: `${objective} (${overallStatus})`,
+    completed_refs: checkResults.map((c) => c.id),
+    remaining_work: overallStatus === "completed" ? [] : checkResults.filter((c) => c.status === "failed").map((c) => `Fix failing check: ${c.id}`),
+    next_action: overallStatus === "completed" ? "Review handoff and proceed" : "Inspect failing check stderr",
+    build_state_ref: null,
+    evidence_refs: evidenceRefs,
+  }, null, 2), "utf8");
   await writeFile(resolve(runDir, "handoff.md"), `# Run Handoff — ${runId}\n\n- Status: \`${overallStatus}\`\n- OTel Export: \`${otelResult.ok ? `HTTP ${otelResult.status}` : "fallback"}\`\n`, "utf8");
 
   return { runId, runDir, status: overallStatus, otelResult, checks: checkResults };
