@@ -1,0 +1,17 @@
+Skills Curation & Pin Verification (matt-pocock + ECC)
+Date: 2026-12-17
+
+1. matt-pocock (https://github.com/mattpocock/skills)
+   - Version: 1.3.2
+   - Pinned Commit: 61703f8f71d668e40369940cc95e0d758d02e67b
+   - License: MIT (verified in LICENSE)
+   - Curated canonical methodology skills (10): tdd, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-with-docs, grill-me, improve-codebase-architecture, retro, to-spec
+
+2. ECC / Everything Claude Code (https://github.com/affaan-m/ECC)
+   - Version: 2.2.3
+   - Pinned Commit: 9e53ecea6400ec3ded1c1dfeaff1a88ed7b50b79
+   - License: MIT (verified in LICENSE)
+   - Curated complementary skills (7, zero overlap with matt-pocock): agent-security-hardening, api-design, architecture-decision-records, backend-patterns, change-impact, brownfield-retrospective, agent-eval
+
+3. Registry: config/skills-registry.v1.json
+4. Local cache (git-ignored): .harness-local/skills-sources/

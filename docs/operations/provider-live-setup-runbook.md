@@ -101,3 +101,22 @@ ai-memory.exe install-hooks --agent antigravity-cli --apply
 - Native Windows client `ai-memory.exe` `3.7.5` installed to `C:\Users\Lucas\AppData\Local\Programs\ai-memory\ai-memory.exe`.
 - `ai-memory.exe install-hooks --agent antigravity-cli --apply` staged 10 hook scripts and created `~/.gemini/config/hooks.json` and `~/.gemini/antigravity-cli/settings.json`.
 - Round-trip `write-page` + `search` passed with `fts: pages 1/1` and `embeddings: 1 rows; 0 latest pages missing`.
+
+---
+
+## 3. Curated Skills (`matt-pocock` + `ecc`)
+
+### Design Rule
+- One canonical skill per capability (no overlapping duplicates):
+  - **`matt-pocock` (v1.3.2, MIT):** methodology skills (`tdd`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grill-me`, `improve-codebase-architecture`, `retro`, `to-spec`).
+  - **`ecc` (v2.2.3, MIT):** complementary skills (`agent-security-hardening`, `api-design`, `architecture-decision-records`, `backend-patterns`, `change-impact`, `brownfield-retrospective`, `agent-eval`).
+- Registry: `config/skills-registry.v1.json` (git-tracked).
+- Local source clones: `.harness-local/skills-sources/` (git-ignored).
+
+### Reproducible Setup (PowerShell)
+```powershell
+$dir = ".harness-local/skills-sources"
+New-Item -ItemType Directory -Force $dir | Out-Null
+git clone --depth 1 https://github.com/mattpocock/skills.git "$dir/matt-pocock"
+git clone --depth 1 https://github.com/affaan-m/ECC.git "$dir/ecc"
+```
