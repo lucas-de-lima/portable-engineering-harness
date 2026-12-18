@@ -143,3 +143,33 @@ git clone --depth 1 https://github.com/github/spec-kit.git .harness-local/spec-k
 ### Design Rule
 - Official published sources only, citation/metadata-driven (no bulk scraping).
 - Config: `config/anthropic-publications.v1.json` (curated from `SOURCE_CATALOG.md`, `licenseScope: public-official-reference`).
+
+---
+
+## 6. OpenTelemetry & Arize Phoenix (`opentelemetry` + `phoenix`)
+
+### Design Rule
+- Both are optional for target projects (toggleable during onboarding); Harness always retains local trace fallback with secret redaction.
+- **OpenTelemetry** emits OTLP/HTTP (`application/x-protobuf`) traces; **Arize Phoenix** receives and displays them on `http://127.0.0.1:6006/`.
+- **Non-obvious caveat:** Phoenix's latest Docker image returns `401 Unauthorized` on `/v1/traces` unless `PHOENIX_ENABLE_AUTH=false` is set for local loopback (enable auth if exposed beyond `127.0.0.1`).
+
+### Reproducible Setup (PowerShell)
+```powershell
+docker run -d --name phoenix --restart unless-stopped `
+  -p 127.0.0.1:6006:6006 -p 127.0.0.1:4317:4317 `
+  -v phoenix-data:/root/.phoenix `
+  -e PHOENIX_ENABLE_AUTH=false `
+  arizephoenix/phoenix:latest
+```
+
+### Observed Result (2026-12-17)
+- `GET http://127.0.0.1:6006/` -> HTTP 200.
+- `POST http://127.0.0.1:6006/v1/traces` (`application/x-protobuf`) -> HTTP 200.
+
+---
+
+## 7. Harness² (`harness2`)
+
+### Design Rule & Platform Caveat
+- **Source:** `https://github.com/google-research/harness2` (pinned commit `6868817518876de8fd170c6a8354daca273b6191`, Apache-2.0, cloned in `.harness-local/harness2`).
+- **Isolation:** Must run only in an isolated Linux + Python 3.12 evaluation host/container with segregated credentials and licensed benchmarks (`SWE-bench` / `Terminal-Bench`), never inside product runtime (`createHarness2EvaluationProposal` enforces `isolatedHost: true` and `dataScope: "synthetic" | "public"`).

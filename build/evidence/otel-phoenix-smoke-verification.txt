@@ -1,0 +1,13 @@
+OpenTelemetry & Arize Phoenix Live Smoke Verification (Native Windows + Docker Desktop)
+Date: 2026-12-17
+Phoenix Container: `phoenix` (arizephoenix/phoenix:latest)
+Endpoints:
+- Web UI: http://127.0.0.1:6006/
+- OTLP HTTP: http://127.0.0.1:6006/v1/traces
+- OTLP gRPC: http://127.0.0.1:4317
+
+Verification:
+- `GET http://127.0.0.1:6006/` -> HTTP 200
+- `POST http://127.0.0.1:6006/v1/traces` (Content-Type: application/x-protobuf) -> HTTP 200
+- Note: On loopback (`127.0.0.1`), `PHOENIX_ENABLE_AUTH=false` was set on the container so local OTLP ingestion works without a token; enable auth if ever exposed beyond loopback.
+- Secret redaction and local trace fallback remain enforced by `createTracePayload` in `src/application/h5-integrations.mts`.
