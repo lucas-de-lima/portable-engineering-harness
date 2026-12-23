@@ -19,22 +19,247 @@
     }
   },
   "curated_skills": [
-    { "skill_id": "tdd", "source": "matt-pocock", "path": "skills/engineering/tdd/SKILL.md", "roles": ["developer", "tester"] },
-    { "skill_id": "code-review", "source": "matt-pocock", "path": "skills/engineering/code-review/SKILL.md", "roles": ["reviewer", "qa"] },
-    { "skill_id": "codebase-design", "source": "matt-pocock", "path": "skills/engineering/codebase-design/SKILL.md", "roles": ["architect", "engineer"] },
-    { "skill_id": "diagnosing-bugs", "source": "matt-pocock", "path": "skills/engineering/diagnosing-bugs/SKILL.md", "roles": ["developer", "qa"] },
-    { "skill_id": "domain-modeling", "source": "matt-pocock", "path": "skills/engineering/domain-modeling/SKILL.md", "roles": ["architect"] },
-    { "skill_id": "grill-with-docs", "source": "matt-pocock", "path": "skills/engineering/grill-with-docs/SKILL.md", "roles": ["architect", "backlog"] },
-    { "skill_id": "grill-me", "source": "matt-pocock", "path": "skills/productivity/grill-me/SKILL.md", "roles": ["master", "architect"] },
-    { "skill_id": "improve-codebase-architecture", "source": "matt-pocock", "path": "skills/engineering/improve-codebase-architecture/SKILL.md", "roles": ["architect", "engineer"] },
-    { "skill_id": "retro", "source": "matt-pocock", "path": "skills/engineering/retro/SKILL.md", "roles": ["master"] },
-    { "skill_id": "to-spec", "source": "matt-pocock", "path": "skills/engineering/to-spec/SKILL.md", "roles": ["architect", "backlog"] },
-    { "skill_id": "agent-security-hardening", "source": "ecc", "path": "skills/agent-security-hardening/SKILL.md", "roles": ["engineer", "reviewer"] },
-    { "skill_id": "api-design", "source": "ecc", "path": "skills/api-design/SKILL.md", "roles": ["architect", "developer"] },
-    { "skill_id": "architecture-decision-records", "source": "ecc", "path": "skills/architecture-decision-records/SKILL.md", "roles": ["architect"] },
-    { "skill_id": "backend-patterns", "source": "ecc", "path": "skills/backend-patterns/SKILL.md", "roles": ["developer", "engineer"] },
-    { "skill_id": "change-impact", "source": "ecc", "path": "skills/change-impact/SKILL.md", "roles": ["engineer", "qa"] },
-    { "skill_id": "brownfield-retrospective", "source": "ecc", "path": "skills/brownfield-retrospective/SKILL.md", "roles": ["architect", "engineer"] },
-    { "skill_id": "agent-eval", "source": "ecc", "path": "skills/agent-eval/SKILL.md", "roles": ["qa", "release"] }
+    {
+      "skill_id": "tdd",
+      "source": "matt-pocock",
+      "path": "skills/engineering/tdd/SKILL.md",
+      "roles": [
+        "developer",
+        "tester"
+      ],
+      "role_ids": [
+        "development-specialist",
+        "test-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/tdd/SKILL.md"
+    },
+    {
+      "skill_id": "code-review",
+      "source": "matt-pocock",
+      "path": "skills/engineering/code-review/SKILL.md",
+      "roles": [
+        "reviewer",
+        "qa"
+      ],
+      "role_ids": [
+        "review-specialist",
+        "qa-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/code-review/SKILL.md"
+    },
+    {
+      "skill_id": "codebase-design",
+      "source": "matt-pocock",
+      "path": "skills/engineering/codebase-design/SKILL.md",
+      "roles": [
+        "architect",
+        "engineer"
+      ],
+      "role_ids": [
+        "architecture-specialist",
+        "engineering-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/codebase-design/SKILL.md"
+    },
+    {
+      "skill_id": "diagnosing-bugs",
+      "source": "matt-pocock",
+      "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "roles": [
+        "developer",
+        "qa"
+      ],
+      "role_ids": [
+        "development-specialist",
+        "qa-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/diagnosing-bugs/SKILL.md"
+    },
+    {
+      "skill_id": "domain-modeling",
+      "source": "matt-pocock",
+      "path": "skills/engineering/domain-modeling/SKILL.md",
+      "roles": [
+        "architect"
+      ],
+      "role_ids": [
+        "architecture-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/domain-modeling/SKILL.md"
+    },
+    {
+      "skill_id": "grill-with-docs",
+      "source": "matt-pocock",
+      "path": "skills/engineering/grill-with-docs/SKILL.md",
+      "roles": [
+        "architect",
+        "backlog",
+        "challenger"
+      ],
+      "role_ids": [
+        "architecture-specialist",
+        "backlog-specialist",
+        "challenger-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/grill-with-docs/SKILL.md"
+    },
+    {
+      "skill_id": "grill-me",
+      "source": "matt-pocock",
+      "path": "skills/productivity/grill-me/SKILL.md",
+      "roles": [
+        "master",
+        "architect",
+        "engineer",
+        "challenger"
+      ],
+      "role_ids": [
+        "master",
+        "architecture-specialist",
+        "engineering-specialist",
+        "challenger-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/grill-me/SKILL.md"
+    },
+    {
+      "skill_id": "improve-codebase-architecture",
+      "source": "matt-pocock",
+      "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "roles": [
+        "architect",
+        "engineer"
+      ],
+      "role_ids": [
+        "architecture-specialist",
+        "engineering-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/improve-codebase-architecture/SKILL.md"
+    },
+    {
+      "skill_id": "retro",
+      "source": "matt-pocock",
+      "path": "skills/engineering/retro/SKILL.md",
+      "roles": [
+        "master"
+      ],
+      "role_ids": [
+        "master"
+      ],
+      "installed_path": ".harness/skills/curated/retro/SKILL.md"
+    },
+    {
+      "skill_id": "to-spec",
+      "source": "matt-pocock",
+      "path": "skills/engineering/to-spec/SKILL.md",
+      "roles": [
+        "architect",
+        "backlog"
+      ],
+      "role_ids": [
+        "architecture-specialist",
+        "backlog-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/to-spec/SKILL.md"
+    },
+    {
+      "skill_id": "agent-security-hardening",
+      "source": "ecc",
+      "path": "skills/agent-security-hardening/SKILL.md",
+      "roles": [
+        "engineer",
+        "reviewer",
+        "challenger"
+      ],
+      "role_ids": [
+        "engineering-specialist",
+        "review-specialist",
+        "challenger-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/agent-security-hardening/SKILL.md"
+    },
+    {
+      "skill_id": "api-design",
+      "source": "ecc",
+      "path": "skills/api-design/SKILL.md",
+      "roles": [
+        "architect",
+        "developer"
+      ],
+      "role_ids": [
+        "architecture-specialist",
+        "development-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/api-design/SKILL.md"
+    },
+    {
+      "skill_id": "architecture-decision-records",
+      "source": "ecc",
+      "path": "skills/architecture-decision-records/SKILL.md",
+      "roles": [
+        "architect"
+      ],
+      "role_ids": [
+        "architecture-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/architecture-decision-records/SKILL.md"
+    },
+    {
+      "skill_id": "backend-patterns",
+      "source": "ecc",
+      "path": "skills/backend-patterns/SKILL.md",
+      "roles": [
+        "developer",
+        "engineer"
+      ],
+      "role_ids": [
+        "development-specialist",
+        "engineering-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/backend-patterns/SKILL.md"
+    },
+    {
+      "skill_id": "change-impact",
+      "source": "ecc",
+      "path": "skills/change-impact/SKILL.md",
+      "roles": [
+        "engineer",
+        "qa",
+        "challenger"
+      ],
+      "role_ids": [
+        "engineering-specialist",
+        "qa-specialist",
+        "challenger-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/change-impact/SKILL.md"
+    },
+    {
+      "skill_id": "brownfield-retrospective",
+      "source": "ecc",
+      "path": "skills/brownfield-retrospective/SKILL.md",
+      "roles": [
+        "architect",
+        "engineer"
+      ],
+      "role_ids": [
+        "architecture-specialist",
+        "engineering-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/brownfield-retrospective/SKILL.md"
+    },
+    {
+      "skill_id": "agent-eval",
+      "source": "ecc",
+      "path": "skills/agent-eval/SKILL.md",
+      "roles": [
+        "qa",
+        "release"
+      ],
+      "role_ids": [
+        "qa-specialist",
+        "release-readiness-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/agent-eval/SKILL.md"
+    }
   ]
 }
