@@ -1,5 +1,9 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — v0.6.0: Project Identity & Git Bootstrap Gate
+
+- Updated `docs/bootstrap/AI_FIRST_BOOTSTRAP.md`, `src/application/ai-first-bootstrap.mjs`, and `VERSION` (`0.6.0`) with the Pass 0 provisional name check (up to 5 suggestions) and the Onboarding Exit Gate (official name/slug, `git init` + initial baseline commit, 3 GitHub remote options).
+
 ## 2026-12-24 — v0.5.0: Context Isolation & Delta Re-validation Gate
 
 - Added `contextMode` (`continuity` | `fresh_adversarial`), `requiredContextRefs`, and `forbiddenContext` to `role-registry.mjs` and `roles-catalog.v1.json`.

@@ -4,9 +4,16 @@
 
 - `workspace_kind`: `harness_source`
 - `work_mode_default`: `harness_build`
-- Product status: `under_construction` (current version `0.5.0`)
+- Product status: `under_construction` (current version `0.6.0`)
 - Source blueprint: `M:\Projetos\portable-engineering-harness-blueprint-v1.0.0\engineering-harness-blueprint`
 - Product owner: Lucas de Lima
+
+## 2026-12-24 — v0.6.0: Project Identity & Git Bootstrap Gate (Greenfield)
+
+- Added the two-stage greenfield **Project Identity & Git Bootstrap Gate** to `docs/bootstrap/AI_FIRST_BOOTSTRAP.md` and `src/application/ai-first-bootstrap.mjs`:
+  - End of Pass 0: ask for product/project name, offering up to 5 provisional suggestions if undefined (`project_name_status: provisional`).
+  - Onboarding Exit Gate (before `completed` / `delivery`): confirm official name + `project_slug`, run `git init` + initial baseline commit, and offer 3 explicit GitHub remote options (private + push, public + push, local-only). Persist in `.harness/project-manifest.yaml`.
+- Bumped `VERSION` to `0.6.0`.
 
 ## 2026-12-24 — v0.5.0: Context Isolation (`continuity` vs. `fresh_adversarial`) & Delta Re-validation Gate
 

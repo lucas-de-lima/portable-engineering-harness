@@ -26,6 +26,7 @@ export function createBootstrapBrief({ harnessRef = "unknown", executorId = "unk
       "creating a thin root-level AGENTS.md pointing to .harness/AGENTS.md so fresh sessions never bypass the Harness",
       "producing .harness/SECURITY-BASELINE.md via Shift-Left security-specialist (with 3-gate Supply Chain vetting and AC-SEC-* criteria) before locking backlog",
       "enforcing role contextMode (continuity vs. fresh_adversarial) and running the Delta Re-validation Gate whenever an operator answer diverges from presented options or introduces a new requirement before stamping CONFIRMED",
+      "resolving the Project Identity & Git Bootstrap Gate (official name/slug, git init + initial baseline commit, and 3-option GitHub remote decision) before setting onboarding_status: completed / work_mode: delivery",
       "including a mandatory Daily Delivery Protocol in .harness/AGENTS.md (reading SECURITY-BASELINE.md and running parallel review-specialist + security-specialist Shift-Right gate on risk triggers) before completing onboarding",
     ],
     helperConstraints: ["Helpers are optional and subordinate to the agent.", "Helpers never recurse through a repository.", "Helpers never use network access, install packages, run application code, or write the target project.", "Helpers report uncertainty rather than architecture conclusions."],
