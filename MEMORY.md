@@ -4,9 +4,13 @@
 
 - `workspace_kind`: `harness_source`
 - `work_mode_default`: `harness_build`
-- Product status: `under_construction` (current version `0.6.1`)
+- Product status: `under_construction` (current version `0.6.2`)
 - Source blueprint: `M:\Projetos\portable-engineering-harness-blueprint-v1.0.0\engineering-harness-blueprint`
 - Product owner: Lucas de Lima
+
+## 2026-12-24 — v0.6.2: Story Delivery Hard-Gate
+
+- Tightened `AI_FIRST_BOOTSTRAP.md` and `ai-first-bootstrap.mjs` to prohibit inline coding in the Orchestrator (mandatory `development-specialist` delegation), mandate automatic parallel Shift-Right (`review-specialist` + `security-specialist`, forbidden to ask/skip), and require `dev_agent` / `review_gate` / `security_gate` proof in `.harness/LOG.md` before declaring any `US-*` complete. Bumped `VERSION` to `0.6.2`.
 
 ## 2026-12-24 — v0.6.1: Presentable Repository Baseline
 

@@ -1,5 +1,9 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — v0.6.2: Story Delivery Hard-Gate
+
+- Updated `AI_FIRST_BOOTSTRAP.md`, `ai-first-bootstrap.mjs`, and `VERSION` (`0.6.2`) with mandatory `development-specialist` delegation, automatic parallel Shift-Right (`review-specialist` + `security-specialist`, never optional/never ask), and required `.harness/LOG.md` proof (`dev_agent`, `review_gate`, `security_gate`) before reporting any `US-*` as complete.
+
 ## 2026-12-24 — v0.6.1: Presentable Repository Baseline
 
 - Refined the `v0.6.0` Git Bootstrap Gate in `AI_FIRST_BOOTSTRAP.md`, `ai-first-bootstrap.mjs`, and `VERSION` (`0.6.1`) to require root `README.md`, GitHub `description`, 4–6 `topics`, and optional `v0.0.1-baseline` tag when creating a remote repository.
