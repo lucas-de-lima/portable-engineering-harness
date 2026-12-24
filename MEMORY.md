@@ -4,9 +4,16 @@
 
 - `workspace_kind`: `harness_source`
 - `work_mode_default`: `harness_build`
-- Product status: `under_construction` (current version `0.4.0`)
+- Product status: `under_construction` (current version `0.5.0`)
 - Source blueprint: `M:\Projetos\portable-engineering-harness-blueprint-v1.0.0\engineering-harness-blueprint`
 - Product owner: Lucas de Lima
+
+## 2026-12-24 — v0.5.0: Context Isolation (`continuity` vs. `fresh_adversarial`) & Delta Re-validation Gate
+
+- Added `contextMode`, `requiredContextRefs`, and `forbiddenContext` to all 12 roles in `src/application/role-registry.mjs` and `config/roles-catalog.v1.json`.
+- Updated `createDelegationRequest` to expose `contextMode`, `isolateAuthorReasoning`, `decisionType`, `previousDecisionRef`, and `operatorDelta`.
+- Updated `docs/bootstrap/AI_FIRST_BOOTSTRAP.md` and `src/application/ai-first-bootstrap.mjs` with the binary **Delta Re-validation Gate** (`option_selected` vs. `delta_proposed`) and auditable `LOG.md` trace fields.
+- Bumped `VERSION` to `0.5.0` with 27/27 regression scripts green.
 
 ## 2026-12-24 — v0.4.0: 6th Pillar (Cyber Security) & 3-Gate Supply Chain Governance
 

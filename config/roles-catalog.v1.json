@@ -29,7 +29,13 @@
           "skill_id": "retro",
           "path": ".harness/skills/curated/retro/SKILL.md"
         }
-      ]
+      ],
+      "contextMode": "continuity",
+      "requiredContextRefs": [
+        ".harness/MEMORY.md",
+        ".harness/LOG.md"
+      ],
+      "forbiddenContext": []
     },
     {
       "roleId": "product-specialist",
@@ -82,7 +88,14 @@
           "skill_id": "stakeholder-comms",
           "path": ".harness/skills/curated/stakeholder-comms/SKILL.md"
         }
-      ]
+      ],
+      "contextMode": "continuity",
+      "requiredContextRefs": [
+        "PRODUCT-BRIEF.md",
+        ".harness/MEMORY.md",
+        "decisions/"
+      ],
+      "forbiddenContext": []
     },
     {
       "roleId": "architecture-specialist",
@@ -136,7 +149,15 @@
           "skill_id": "brownfield-retrospective",
           "path": ".harness/skills/curated/brownfield-retrospective/SKILL.md"
         }
-      ]
+      ],
+      "contextMode": "continuity",
+      "requiredContextRefs": [
+        "ARCHITECTURE.md",
+        "PROFILE.md",
+        ".harness/SECURITY-BASELINE.md",
+        "decisions/"
+      ],
+      "forbiddenContext": []
     },
     {
       "roleId": "engineering-specialist",
@@ -178,7 +199,15 @@
           "skill_id": "grill-me",
           "path": ".harness/skills/curated/grill-me/SKILL.md"
         }
-      ]
+      ],
+      "contextMode": "continuity",
+      "requiredContextRefs": [
+        "ARCHITECTURE.md",
+        "PROFILE.md",
+        "CONVENTIONS.md",
+        "decisions/"
+      ],
+      "forbiddenContext": []
     },
     {
       "roleId": "backlog-specialist",
@@ -203,7 +232,15 @@
           "skill_id": "to-spec",
           "path": ".harness/skills/curated/to-spec/SKILL.md"
         }
-      ]
+      ],
+      "contextMode": "continuity",
+      "requiredContextRefs": [
+        "PRODUCT-BRIEF.md",
+        "ARCHITECTURE.md",
+        ".harness/SECURITY-BASELINE.md",
+        ".harness/MEMORY.md"
+      ],
+      "forbiddenContext": []
     },
     {
       "roleId": "development-specialist",
@@ -238,7 +275,14 @@
           "skill_id": "backend-patterns",
           "path": ".harness/skills/curated/backend-patterns/SKILL.md"
         }
-      ]
+      ],
+      "contextMode": "continuity",
+      "requiredContextRefs": [
+        "ARCHITECTURE.md",
+        "CONVENTIONS.md",
+        ".harness/SECURITY-BASELINE.md"
+      ],
+      "forbiddenContext": []
     },
     {
       "roleId": "test-specialist",
@@ -261,7 +305,14 @@
           "skill_id": "tdd",
           "path": ".harness/skills/curated/tdd/SKILL.md"
         }
-      ]
+      ],
+      "contextMode": "continuity",
+      "requiredContextRefs": [
+        "ARCHITECTURE.md",
+        "CONVENTIONS.md",
+        ".harness/SECURITY-BASELINE.md"
+      ],
+      "forbiddenContext": []
     },
     {
       "roleId": "qa-specialist",
@@ -296,6 +347,12 @@
           "skill_id": "agent-eval",
           "path": ".harness/skills/curated/agent-eval/SKILL.md"
         }
+      ],
+      "contextMode": "fresh_adversarial",
+      "requiredContextRefs": [],
+      "forbiddenContext": [
+        "author_reasoning_trace",
+        "implementation_chat_history"
       ]
     },
     {
@@ -322,6 +379,15 @@
           "skill_id": "change-impact",
           "path": ".harness/skills/curated/change-impact/SKILL.md"
         }
+      ],
+      "contextMode": "fresh_adversarial",
+      "requiredContextRefs": [
+        "ARCHITECTURE.md",
+        "CONVENTIONS.md"
+      ],
+      "forbiddenContext": [
+        "author_reasoning_trace",
+        "implementation_chat_history"
       ]
     },
     {
@@ -345,7 +411,14 @@
           "skill_id": "agent-eval",
           "path": ".harness/skills/curated/agent-eval/SKILL.md"
         }
-      ]
+      ],
+      "contextMode": "continuity",
+      "requiredContextRefs": [
+        ".harness/LOG.md",
+        ".harness/SECURITY-BASELINE.md",
+        "decisions/"
+      ],
+      "forbiddenContext": []
     },
     {
       "roleId": "challenger-specialist",
@@ -376,6 +449,15 @@
           "skill_id": "change-impact",
           "path": ".harness/skills/curated/change-impact/SKILL.md"
         }
+      ],
+      "contextMode": "fresh_adversarial",
+      "requiredContextRefs": [
+        "PRODUCT-BRIEF.md",
+        "ARCHITECTURE.md",
+        "PROFILE.md"
+      ],
+      "forbiddenContext": [
+        "author_reasoning_trace"
       ]
     },
     {
@@ -440,6 +522,14 @@
           "skill_id": "agent-security-hardening",
           "path": ".harness/skills/curated/agent-security-hardening/SKILL.md"
         }
+      ],
+      "contextMode": "fresh_adversarial",
+      "requiredContextRefs": [
+        ".harness/SECURITY-BASELINE.md"
+      ],
+      "forbiddenContext": [
+        "author_reasoning_trace",
+        "implementation_chat_history"
       ]
     }
   ]

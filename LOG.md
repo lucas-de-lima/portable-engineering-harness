@@ -1,5 +1,11 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — v0.5.0: Context Isolation & Delta Re-validation Gate
+
+- Added `contextMode` (`continuity` | `fresh_adversarial`), `requiredContextRefs`, and `forbiddenContext` to `role-registry.mjs` and `roles-catalog.v1.json`.
+- Updated `createDelegationRequest` (`isolateAuthorReasoning`, `decisionType`, `previousDecisionRef`, `operatorDelta`), `AI_FIRST_BOOTSTRAP.md`, `ai-first-bootstrap.mjs`, and `test-h2-06-role-registry.mjs`.
+- Bumped `VERSION` to `0.5.0`.
+
 ## 2026-12-24 — v0.4.0: 6th Pillar (Cyber Security / `security-specialist`) & Supply Chain Governance
 
 - Implemented Doc 26 (`26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`) from the Blueprint into `portable-engineering-harness` `0.4.0`:
