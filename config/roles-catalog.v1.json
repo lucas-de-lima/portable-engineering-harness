@@ -4,7 +4,7 @@
   "source": "src/application/role-registry.mjs",
   "roles": [
     {
-      "roleId": "master",
+      "roleId": "orchestrator",
       "pillar": "cross_cutting",
       "mission": "Coordinate work, preserve authority boundaries, and synthesize evidence without impersonating a specialist.",
       "allowedCapabilities": [
@@ -19,7 +19,7 @@
         "delegation_records",
         "handoff"
       ],
-      "escalationPolicy": "Escalate reserved authority decisions to Lucas; never approve architecture, homologation, GMUD, or production.",
+      "escalationPolicy": "Escalate reserved authority decisions to the product owner / operator; never approve product scope, architecture, homologation, GMUD, or production.",
       "curated_skills": [
         {
           "skill_id": "grill-me",
@@ -28,6 +28,59 @@
         {
           "skill_id": "retro",
           "path": ".harness/skills/curated/retro/SKILL.md"
+        }
+      ]
+    },
+    {
+      "roleId": "product-specialist",
+      "pillar": "product",
+      "mission": "Lead end-to-end product discovery and management (from Pass 0 greenfield ideation through post-launch metrics and stakeholder alignment), distilling mini-briefings, medium briefings, and raw dumps into a confirmed PRODUCT-BRIEF.md; never approve product scope or pivots autonomously.",
+      "allowedCapabilities": [
+        "artifact.read",
+        "project_memory.recall"
+      ],
+      "writeScope": "read_only",
+      "outputContract": [
+        "product_brief_proposal",
+        "anti_goals_and_open_decisions"
+      ],
+      "escalationPolicy": "Escalate scope, pivot, MVP cuts, and PRODUCT-BRIEF.md approval to the product owner / operator through the Orchestrator.",
+      "curated_skills": [
+        {
+          "skill_id": "grill-me",
+          "path": ".harness/skills/curated/grill-me/SKILL.md"
+        },
+        {
+          "skill_id": "product-brainstorming",
+          "path": ".harness/skills/curated/product-brainstorming/SKILL.md"
+        },
+        {
+          "skill_id": "write-spec",
+          "path": ".harness/skills/curated/write-spec/SKILL.md"
+        },
+        {
+          "skill_id": "competitive-brief",
+          "path": ".harness/skills/curated/competitive-brief/SKILL.md"
+        },
+        {
+          "skill_id": "roadmap-management",
+          "path": ".harness/skills/curated/roadmap-management/SKILL.md"
+        },
+        {
+          "skill_id": "sprint-planning",
+          "path": ".harness/skills/curated/sprint-planning/SKILL.md"
+        },
+        {
+          "skill_id": "metrics-review",
+          "path": ".harness/skills/curated/metrics-review/SKILL.md"
+        },
+        {
+          "skill_id": "user-research-synthesis",
+          "path": ".harness/skills/curated/user-research-synthesis/SKILL.md"
+        },
+        {
+          "skill_id": "stakeholder-comms",
+          "path": ".harness/skills/curated/stakeholder-comms/SKILL.md"
         }
       ]
     },
