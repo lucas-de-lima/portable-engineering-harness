@@ -163,10 +163,6 @@
           "path": ".harness/skills/curated/improve-codebase-architecture/SKILL.md"
         },
         {
-          "skill_id": "agent-security-hardening",
-          "path": ".harness/skills/curated/agent-security-hardening/SKILL.md"
-        },
-        {
           "skill_id": "backend-patterns",
           "path": ".harness/skills/curated/backend-patterns/SKILL.md"
         },
@@ -323,8 +319,8 @@
           "path": ".harness/skills/curated/code-review/SKILL.md"
         },
         {
-          "skill_id": "agent-security-hardening",
-          "path": ".harness/skills/curated/agent-security-hardening/SKILL.md"
+          "skill_id": "change-impact",
+          "path": ".harness/skills/curated/change-impact/SKILL.md"
         }
       ]
     },
@@ -379,6 +375,66 @@
         {
           "skill_id": "change-impact",
           "path": ".harness/skills/curated/change-impact/SKILL.md"
+        }
+      ]
+    },
+    {
+      "roleId": "security-specialist",
+      "pillar": "security",
+      "mission": "Execute cross-cutting Shift-Left threat modeling (STRIDE, business-logic abuse, sharp edges, insecure defaults, LGPD/PII data classification, initial Supply Chain vetting) and Shift-Right adversarial diff/exploit-path and dependency auditing without silently editing application code. Load curated skills progressively on demand by phase and surface (Shift-Left: security-review, grill-with-docs, sharp-edges, insecure-defaults; Shift-Right: differential-review, security-bounty-hunter; on-demand: supply-chain-risk-auditor, web-perimeter-owasp-2025-audit, cloud-infrastructure-security, production-audit, agent-security-hardening).",
+      "allowedCapabilities": [
+        "artifact.read",
+        "code_structure.query",
+        "cross_artifact.query",
+        "project_memory.recall"
+      ],
+      "writeScope": "read_only",
+      "outputContract": [
+        "security_baseline_or_audit",
+        "attack_paths_and_supply_chain_risks",
+        "blocking_security_findings"
+      ],
+      "escalationPolicy": "Block promotion on CRITICAL/HIGH exploitable or supply-chain findings; escalate architectural security conflicts to architecture-specialist and residual-risk acceptance exclusively to the product owner / operator through the Orchestrator.",
+      "curated_skills": [
+        {
+          "skill_id": "security-review",
+          "path": ".harness/skills/curated/security-review/SKILL.md"
+        },
+        {
+          "skill_id": "grill-with-docs",
+          "path": ".harness/skills/curated/grill-with-docs/SKILL.md"
+        },
+        {
+          "skill_id": "sharp-edges",
+          "path": ".harness/skills/curated/sharp-edges/SKILL.md"
+        },
+        {
+          "skill_id": "insecure-defaults",
+          "path": ".harness/skills/curated/insecure-defaults/SKILL.md"
+        },
+        {
+          "skill_id": "differential-review",
+          "path": ".harness/skills/curated/differential-review/SKILL.md"
+        },
+        {
+          "skill_id": "security-bounty-hunter",
+          "path": ".harness/skills/curated/security-bounty-hunter/SKILL.md"
+        },
+        {
+          "skill_id": "supply-chain-risk-auditor",
+          "path": ".harness/skills/curated/supply-chain-risk-auditor/SKILL.md"
+        },
+        {
+          "skill_id": "web-perimeter-owasp-2025-audit",
+          "path": ".harness/skills/curated/web-perimeter-owasp-2025-audit/SKILL.md"
+        },
+        {
+          "skill_id": "cloud-infrastructure-security",
+          "path": ".harness/skills/curated/cloud-infrastructure-security/SKILL.md"
+        },
+        {
+          "skill_id": "production-audit",
+          "path": ".harness/skills/curated/production-audit/SKILL.md"
         },
         {
           "skill_id": "agent-security-hardening",

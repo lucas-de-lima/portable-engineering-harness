@@ -1,5 +1,16 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — v0.4.0: 6th Pillar (Cyber Security / `security-specialist`) & Supply Chain Governance
+
+- Implemented Doc 26 (`26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`) from the Blueprint into `portable-engineering-harness` `0.4.0`:
+  - `src/application/role-registry.mjs`: added `product` and `security` pillars and `product-specialist` + `security-specialist` (`read_only`, `blocking_security_findings`) — 12 roles total.
+  - `config/roles-catalog.v1.json`: added `security-specialist` with 11 curated security skills (progressive on-demand loading) and removed `agent-security-hardening` from `challenger-specialist`, `review-specialist`, and `engineering-specialist`.
+  - `config/skills-registry.v1.json` & `config/skills-NOTICE.md`: added `trailofbits/skills` (commit `c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5`, `CC-BY-SA-4.0`) and all 10 new security skill entries (`security-review`, `security-bounty-hunter`, `web-perimeter-owasp-2025-audit`, `cloud-infrastructure-security`, `production-audit`, `sharp-edges`, `insecure-defaults`, `supply-chain-risk-auditor`, `differential-review`, plus `agent-security-hardening` reassigned).
+  - `docs/bootstrap/AI_FIRST_BOOTSTRAP.md` & `src/application/ai-first-bootstrap.mjs`: added Shift-Left `SECURITY-BASELINE.md` + `AC-SEC-*`, 3-Gate Supply Chain vetting, Security Retro-Trigger, and Shift-Right parallel `review-specialist` + `security-specialist` gate in the Daily Delivery Protocol.
+  - `scripts/verify-phase-a.mjs`: enforces >= 12 canonical roles including `security-specialist` and `product-specialist` alongside physical `SKILL.md` checks.
+  - Tests updated for 12 roles (`test-h2-06-role-registry.mjs`, `test-h2-08-capability-matrix.mjs`, `test-h4-pillars.mts`). All 27/27 regression scripts passed.
+  - `VERSION` bumped to `0.4.0`.
+
 ## 2026-12-18 — Pilot onboarding safeguards, OTLP protobuf exporter, and schema-aligned target runner
 
 - Promoted blueprint onboarding refinements into `docs/bootstrap/AI_FIRST_BOOTSTRAP.md`, `src/application/ai-first-bootstrap.mjs`, and `scripts/test-h2-02-bootstrap.mjs` (`.gitignore` coverage for `.harness/runs/`, portable manifest refs, canonical local `CONFIRMED` baselines, thin root `AGENTS.md`, and Daily Delivery Protocol).

@@ -50,12 +50,23 @@ for (const dirRel of [".harness/schemas/v1", ".harness/adapters/local"]) {
   }
 }
 
-// Verify EVERY curated SKILL.md referenced in roles-catalog.json exists physically
+// Verify roles-catalog.json contains the 12 canonical roles (including security-specialist)
+// and EVERY curated SKILL.md referenced exists physically
 const rolesCatalogPath = path.join(root, ".harness/roles/roles-catalog.json");
 if (fs.existsSync(rolesCatalogPath)) {
   const catalog = JSON.parse(fs.readFileSync(rolesCatalogPath, "utf8"));
+  const roles = catalog.roles || [];
+  if (roles.length < 12) {
+    errors.push(`ROLES CATALOG COUNT: expected at least 12 roles, found ${roles.length}`);
+  }
+  const roleIds = new Set(roles.map((r) => r.roleId));
+  for (const requiredRole of ["product-specialist", "security-specialist", "challenger-specialist", "review-specialist"]) {
+    if (!roleIds.has(requiredRole)) {
+      errors.push(`MISSING REQUIRED ROLE in roles-catalog.json: ${requiredRole}`);
+    }
+  }
   const checked = new Set();
-  for (const role of catalog.roles || []) {
+  for (const role of roles) {
     for (const skill of role.curated_skills || []) {
       const rel = skill.path;
       if (checked.has(rel)) continue;

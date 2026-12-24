@@ -22,7 +22,7 @@ import {
 
 const registry = createRoleRegistry();
 const catalog = validateH4SpecialistCatalog(registry);
-assert.equal(catalog.role_ids.length, 9);
+assert.equal(catalog.role_ids.length, 12);
 const architecturePipeline = createArchitecturePipeline({
   requestId: "h4-architecture-request",
   runId: "run-h4-architecture",

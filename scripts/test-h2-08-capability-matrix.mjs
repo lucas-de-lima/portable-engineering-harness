@@ -4,7 +4,7 @@ import { createRoleRegistry } from "../src/application/role-registry.mjs";
 
 const registry = createRoleRegistry();
 const empty = buildCapabilityMatrix({ registry, observedAt: "2026-11-21T00:00:00.000Z" });
-assert.equal(empty.rows.length, 9);
+assert.equal(empty.rows.length, 12);
 assert.equal(empty.summary.unavailable, registry.list().reduce((total, role) => total + role.allowedCapabilities.length, 0));
 assert.throws(() => assertCapabilityAvailable(empty, "architecture-specialist", "artifact.read"), (error) => error instanceof CapabilityMatrixError && error.code === "capability_not_available");
 

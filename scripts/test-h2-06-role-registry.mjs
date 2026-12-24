@@ -3,7 +3,13 @@ import { createCodexDesktopWindowsExecutorAdapter } from "../src/adapters/codex-
 import { createDelegationRequest, createRoleRegistry, dispatchDelegation, RoleRegistryError } from "../src/application/role-registry.mjs";
 
 const registry = createRoleRegistry();
-assert.equal(registry.list().length, 10);
+assert.equal(registry.list().length, 12);
+const securityRole = registry.get("security-specialist");
+assert.ok(securityRole);
+assert.equal(securityRole.pillar, "security");
+assert.equal(securityRole.writeScope, "read_only");
+const securityDelegation = createDelegationRequest({ registry, delegationId: "delegation-security-test", runId: "run-role-test", stageId: "security.audit", roleId: "security-specialist", objective: "Audit diff for OWASP 2025 and supply-chain risks.", contextRefs: [".harness/SECURITY-BASELINE.md"], writeScope: "read_only" });
+assert.deepEqual(securityDelegation.outputContract, ["security_baseline_or_audit", "attack_paths_and_supply_chain_risks", "blocking_security_findings"]);
 const delegation = createDelegationRequest({ registry, delegationId: "delegation-role-test", runId: "run-role-test", stageId: "architecture.discover", roleId: "architecture-specialist", objective: "Assess the supplied architecture evidence.", contextRefs: ["docs/evidence.md"], writeScope: "read_only" });
 assert.deepEqual(delegation.outputContract, ["architecture_evidence", "alternatives_or_needs_input"]);
 assert.throws(() => createDelegationRequest({ registry, delegationId: "bad", runId: "run", stageId: "stage", roleId: "architecture-specialist", objective: "bad", contextRefs: [], writeScope: "read_only" }), (error) => error instanceof RoleRegistryError && error.code === "delegation_context_required");

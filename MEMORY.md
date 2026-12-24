@@ -4,9 +4,18 @@
 
 - `workspace_kind`: `harness_source`
 - `work_mode_default`: `harness_build`
-- Product status: `under_construction`
+- Product status: `under_construction` (current version `0.4.0`)
 - Source blueprint: `M:\Projetos\portable-engineering-harness-blueprint-v1.0.0\engineering-harness-blueprint`
 - Product owner: Lucas de Lima
+
+## 2026-12-24 — v0.4.0: 6th Pillar (Cyber Security) & 3-Gate Supply Chain Governance
+
+- Propagated Blueprint Doc 26 (`26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`) into `portable-engineering-harness` `0.4.0`.
+- Added pillars `product` and `security` and roles `product-specialist` and `security-specialist` (`writeScope: "read_only"`) to `src/application/role-registry.mjs` (12 total roles, keeping `master` for H1–H8 compatibility) and aligned `config/roles-catalog.v1.json`.
+- Cleaned `challenger-specialist`, `review-specialist`, and `engineering-specialist` skill lists to separate cognitive responsibility cleanly from `security-specialist`.
+- Cloned `trailofbits/skills` (pinned commit `c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5`, `CC-BY-SA-4.0`) into `.harness-local/skills-sources/trailofbits`, added `config/skills-NOTICE.md` attribution, and registered all 11 curated security skills (`ecc` MIT + `trailofbits` CC-BY-SA-4.0 + `matt-pocock` MIT) in `config/skills-registry.v1.json`.
+- Updated `docs/bootstrap/AI_FIRST_BOOTSTRAP.md`, `src/application/ai-first-bootstrap.mjs`, and `scripts/verify-phase-a.mjs` with Shift-Left `SECURITY-BASELINE.md` + `AC-SEC-*`, 3-Gate Supply Chain vetting, Security Retro-Trigger, and parallel Shift-Right `review-specialist` + `security-specialist` gate.
+- All 27/27 regression scripts passed after updating role-count assertions from `10`/`9` to `12` in `test-h2-06-role-registry.mjs`, `test-h2-08-capability-matrix.mjs`, and `test-h4-pillars.mts`.
 
 ## Initial decisions
 

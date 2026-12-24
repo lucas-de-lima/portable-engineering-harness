@@ -16,6 +16,14 @@
       "pinned_commit": "9e53ecea6400ec3ded1c1dfeaff1a88ed7b50b79",
       "license": "MIT",
       "local_cache": ".harness-local/skills-sources/ecc"
+    },
+    "trailofbits": {
+      "repository": "https://github.com/trailofbits/skills",
+      "version": "pinned",
+      "pinned_commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Trail of Bits (https://github.com/trailofbits/skills) — see NOTICE.md",
+      "local_cache": ".harness-local/skills-sources/trailofbits"
     }
   },
   "curated_skills": [
@@ -94,12 +102,14 @@
       "roles": [
         "architect",
         "backlog",
-        "challenger"
+        "challenger",
+        "security"
       ],
       "role_ids": [
         "architecture-specialist",
         "backlog-specialist",
-        "challenger-specialist"
+        "challenger-specialist",
+        "security-specialist"
       ],
       "installed_path": ".harness/skills/curated/grill-with-docs/SKILL.md"
     },
@@ -166,16 +176,124 @@
       "source": "ecc",
       "path": "skills/agent-security-hardening/SKILL.md",
       "roles": [
-        "engineer",
-        "reviewer",
-        "challenger"
+        "security"
       ],
       "role_ids": [
-        "engineering-specialist",
-        "review-specialist",
-        "challenger-specialist"
+        "security-specialist"
       ],
       "installed_path": ".harness/skills/curated/agent-security-hardening/SKILL.md"
+    },
+    {
+      "skill_id": "security-review",
+      "source": "ecc",
+      "path": "skills/security-review/SKILL.md",
+      "roles": [
+        "security"
+      ],
+      "role_ids": [
+        "security-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/security-review/SKILL.md"
+    },
+    {
+      "skill_id": "security-bounty-hunter",
+      "source": "ecc",
+      "path": "skills/security-bounty-hunter/SKILL.md",
+      "roles": [
+        "security"
+      ],
+      "role_ids": [
+        "security-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/security-bounty-hunter/SKILL.md"
+    },
+    {
+      "skill_id": "web-perimeter-owasp-2025-audit",
+      "source": "ecc",
+      "path": "skills/web-perimeter-owasp-2025-audit/SKILL.md",
+      "roles": [
+        "security"
+      ],
+      "role_ids": [
+        "security-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/web-perimeter-owasp-2025-audit/SKILL.md"
+    },
+    {
+      "skill_id": "cloud-infrastructure-security",
+      "source": "ecc",
+      "path": "skills/security-review/cloud-infrastructure-security.md",
+      "roles": [
+        "security"
+      ],
+      "role_ids": [
+        "security-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/cloud-infrastructure-security/SKILL.md"
+    },
+    {
+      "skill_id": "production-audit",
+      "source": "ecc",
+      "path": "skills/production-audit/SKILL.md",
+      "roles": [
+        "security"
+      ],
+      "role_ids": [
+        "security-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/production-audit/SKILL.md"
+    },
+    {
+      "skill_id": "sharp-edges",
+      "source": "trailofbits",
+      "license": "CC-BY-SA-4.0",
+      "path": "plugins/sharp-edges/skills/sharp-edges/SKILL.md",
+      "roles": [
+        "security"
+      ],
+      "role_ids": [
+        "security-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/sharp-edges/SKILL.md"
+    },
+    {
+      "skill_id": "insecure-defaults",
+      "source": "trailofbits",
+      "license": "CC-BY-SA-4.0",
+      "path": "plugins/insecure-defaults/commands/audit.md",
+      "roles": [
+        "security"
+      ],
+      "role_ids": [
+        "security-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/insecure-defaults/SKILL.md"
+    },
+    {
+      "skill_id": "supply-chain-risk-auditor",
+      "source": "trailofbits",
+      "license": "CC-BY-SA-4.0",
+      "path": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/SKILL.md",
+      "roles": [
+        "security"
+      ],
+      "role_ids": [
+        "security-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/supply-chain-risk-auditor/SKILL.md"
+    },
+    {
+      "skill_id": "differential-review",
+      "source": "trailofbits",
+      "license": "CC-BY-SA-4.0",
+      "path": "plugins/differential-review/skills/differential-review/SKILL.md",
+      "roles": [
+        "security"
+      ],
+      "role_ids": [
+        "security-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/differential-review/SKILL.md"
     },
     {
       "skill_id": "api-design",
