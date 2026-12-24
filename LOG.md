@@ -1,5 +1,9 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — v0.6.1: Presentable Repository Baseline
+
+- Refined the `v0.6.0` Git Bootstrap Gate in `AI_FIRST_BOOTSTRAP.md`, `ai-first-bootstrap.mjs`, and `VERSION` (`0.6.1`) to require root `README.md`, GitHub `description`, 4–6 `topics`, and optional `v0.0.1-baseline` tag when creating a remote repository.
+
 ## 2026-12-24 — v0.6.0: Project Identity & Git Bootstrap Gate
 
 - Updated `docs/bootstrap/AI_FIRST_BOOTSTRAP.md`, `src/application/ai-first-bootstrap.mjs`, and `VERSION` (`0.6.0`) with the Pass 0 provisional name check (up to 5 suggestions) and the Onboarding Exit Gate (official name/slug, `git init` + initial baseline commit, 3 GitHub remote options).

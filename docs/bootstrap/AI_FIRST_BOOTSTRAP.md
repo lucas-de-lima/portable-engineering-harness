@@ -45,6 +45,7 @@ Classify each material claim as `OBSERVED`, `INFERRED`, `CONFIRMED`, or `UNKNOWN
      - If `project_name_status` is still `provisional`, ask explicitly whether to make `<working_title>` official or choose another name, and record `project_name`, `project_slug` (`kebab-case`), and `project_name_status` in `.harness/project-manifest.yaml`.
      - Ensure `git init` (if not yet initialized) and create the **initial baseline commit** (`PRODUCT-BRIEF.md`, `ARCHITECTURE.md`, `PROFILE.md`, `BACKLOG.md`, `SECURITY-BASELINE.md`, `.harness/`).
      - Offer **3 explicit remote GitHub options**: (1) create now as **private** and push, (2) create now as **public** and push, or (3) keep **local-only for now** (recording future intent). Persist `git_status` and `remote_repo` in `.harness/project-manifest.yaml`.
+     - **Presentable Repository Baseline (when creating a remote repo):** never leave GitHub bare ("Add a README" / empty About). Generate a concise root **`README.md`** (name, 1–2 line summary, current status, stack summary, links to `PRODUCT-BRIEF.md`, `ARCHITECTURE.md`, `BACKLOG.md`, `.harness/SECURITY-BASELINE.md`), set GitHub **`description`** and **4–6 relevant `topics`** (via `gh` when authenticated), and optionally tag `v0.0.1-baseline`. Do **not** add premature CI/CD, fake badges, or an unapproved `LICENSE`.
    - Report evidence, assumptions, unknowns, configured/unconfigured integrations, and the next action.
 
 ## Optional bounded helper

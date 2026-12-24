@@ -4,9 +4,13 @@
 
 - `workspace_kind`: `harness_source`
 - `work_mode_default`: `harness_build`
-- Product status: `under_construction` (current version `0.6.0`)
+- Product status: `under_construction` (current version `0.6.1`)
 - Source blueprint: `M:\Projetos\portable-engineering-harness-blueprint-v1.0.0\engineering-harness-blueprint`
 - Product owner: Lucas de Lima
+
+## 2026-12-24 — v0.6.1: Presentable Repository Baseline
+
+- Refined the `v0.6.0` Project Identity & Git Bootstrap Gate to include a concise root `README.md`, GitHub `description`, 4–6 relevant `topics` (via `gh` when authenticated), and optional `v0.0.1-baseline` tag when creating a remote repository. Bumped `VERSION` to `0.6.1`.
 
 ## 2026-12-24 — v0.6.0: Project Identity & Git Bootstrap Gate (Greenfield)
 
