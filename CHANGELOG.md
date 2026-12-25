@@ -41,6 +41,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - Initial `harness_source` repository bootstrap (`H0-01` through `H0-07`).
 
+## [1.2.1] - 2026-12-25
+- Patch release consolidating 42/42 aligned skills (added 8 `product-specialist` skills to `skills-registry.v1.json`, mapped 8 Frontend/UI/UX/A11y/SEO/E2E skills to `roles-catalog.v1.json`, renamed stale `master` to `orchestrator`).
+- Hardened `harness-update.mjs --apply` to check `curated_skills` physically and fail closed on missing/empty `SKILL.md`.
+
 ## [1.2.0] - 2026-12-25
 - Added 8 curated Frontend/UI/UX/A11y/SEO/E2E skills (`frontend-patterns`, `accessibility`, `frontend-a11y`, `e2e-testing`, mandatory `ui-demo`, `frontend-design`, `webapp-testing`, `web-quality-seo`) mapped into `roles-catalog.v1.json`.
 - Added Vertical Slices, Surface Completeness on MVP Close, and No Dev Status Dashboard rules in `CORE_PROTOCOL.md`.
