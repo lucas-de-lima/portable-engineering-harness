@@ -498,6 +498,102 @@
         "review-specialist"
       ],
       "installed_path": ".harness/skills/curated/web-quality-seo/SKILL.md"
+    },
+    {
+      "skill_id": "product-brainstorming",
+      "source": "anthropic-pm",
+      "path": "skills/product-brainstorming/SKILL.md",
+      "roles": [
+        "product"
+      ],
+      "role_ids": [
+        "product-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/product-brainstorming/SKILL.md"
+    },
+    {
+      "skill_id": "write-spec",
+      "source": "anthropic-pm",
+      "path": "skills/write-spec/SKILL.md",
+      "roles": [
+        "product"
+      ],
+      "role_ids": [
+        "product-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/write-spec/SKILL.md"
+    },
+    {
+      "skill_id": "competitive-brief",
+      "source": "anthropic-pm",
+      "path": "skills/competitive-brief/SKILL.md",
+      "roles": [
+        "product"
+      ],
+      "role_ids": [
+        "product-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/competitive-brief/SKILL.md"
+    },
+    {
+      "skill_id": "roadmap-management",
+      "source": "anthropic-pm",
+      "path": "skills/roadmap-update/SKILL.md",
+      "roles": [
+        "product"
+      ],
+      "role_ids": [
+        "product-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/roadmap-management/SKILL.md"
+    },
+    {
+      "skill_id": "sprint-planning",
+      "source": "anthropic-pm",
+      "path": "skills/sprint-planning/SKILL.md",
+      "roles": [
+        "product"
+      ],
+      "role_ids": [
+        "product-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/sprint-planning/SKILL.md"
+    },
+    {
+      "skill_id": "metrics-review",
+      "source": "anthropic-pm",
+      "path": "skills/metrics-review/SKILL.md",
+      "roles": [
+        "product"
+      ],
+      "role_ids": [
+        "product-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/metrics-review/SKILL.md"
+    },
+    {
+      "skill_id": "user-research-synthesis",
+      "source": "anthropic-pm",
+      "path": "skills/synthesize-research/SKILL.md",
+      "roles": [
+        "product"
+      ],
+      "role_ids": [
+        "product-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/user-research-synthesis/SKILL.md"
+    },
+    {
+      "skill_id": "stakeholder-comms",
+      "source": "anthropic-pm",
+      "path": "skills/stakeholder-update/SKILL.md",
+      "roles": [
+        "product"
+      ],
+      "role_ids": [
+        "product-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/stakeholder-comms/SKILL.md"
     }
   ]
 }

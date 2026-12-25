@@ -40,3 +40,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 - Initial `harness_source` repository bootstrap (`H0-01` through `H0-07`).
+
+## [1.2.0] - 2026-12-25
+- Added 8 curated Frontend/UI/UX/A11y/SEO/E2E skills (`frontend-patterns`, `accessibility`, `frontend-a11y`, `e2e-testing`, mandatory `ui-demo`, `frontend-design`, `webapp-testing`, `web-quality-seo`) mapped into `roles-catalog.v1.json`.
+- Added Vertical Slices, Surface Completeness on MVP Close, and No Dev Status Dashboard rules in `CORE_PROTOCOL.md`.
+- Hardened `harness-update.mjs --apply` to fail closed if any `curated_skills` `SKILL.md` is missing or empty.
+- Fixed stale `master` role_id references to `orchestrator` in `skills-registry.v1.json`.
+
+## [1.1.0] - 2026-12-25
+- Added Section 6 (cross-cutting protocol/gate, NOT a new pillar): Local Runtime, E2E Test Pyramid & Operator-First Handoff (`local_runtime_mode`, `--mvp-close`).
