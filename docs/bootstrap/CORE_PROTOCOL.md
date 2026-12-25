@@ -66,3 +66,7 @@
    - **Backend / API** *(if any)*: local URL + `/healthz` status, DB connection status, ready-to-paste `curl` (and note spec/collection for Bruno / Postman / Insomnia).
    - **Database & Local Services** *(if any)*: container status, applied migrations, RLS/emulator status and ports.
    - **Friction & Next Step**: obstacles encountered, known limits, and a direct check-in asking whether it meets the operator's expectations before proceeding.
+6. **Vertical Slices, Surface Completeness & Frontend/A11y/SEO Balance (`v1.2.0`, NOT a new pillar):**
+   - **Vertical Slices by Default (`backlog-specialist`):** User-facing stories deliver the real path (**UI + API + DB**), avoiding backend-only batches without a usable interface.
+   - **Surface Completeness on MVP Close:** If `PRODUCT-BRIEF.md` defines a UI surface, an MVP **cannot** be declared complete with backend/API/DB alone — all agreed surfaces must run locally and be ready for human inspection.
+   - **No Stub / No UI Slop (`development-specialist`, `review-specialist`):** Never approve user-facing stories with placeholder UI or service-layer-only tests; apply WCAG 2.2 AA accessibility (`accessibility`, `frontend-a11y`), SEO/semantic HTML (`web-quality-skills`), visual polish (`frontend-design`), and browser verification (`e2e-testing`, `webapp-testing`, mandatory `ui-demo`).

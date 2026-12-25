@@ -378,6 +378,126 @@
         "release-readiness-specialist"
       ],
       "installed_path": ".harness/skills/curated/agent-eval/SKILL.md"
+    },
+    {
+      "skill_id": "frontend-patterns",
+      "source": "ecc",
+      "path": "skills/frontend-patterns/SKILL.md",
+      "roles": [
+        "engineer",
+        "developer",
+        "reviewer"
+      ],
+      "role_ids": [
+        "engineering-specialist",
+        "development-specialist",
+        "review-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/frontend-patterns/SKILL.md"
+    },
+    {
+      "skill_id": "accessibility",
+      "source": "ecc",
+      "path": "skills/accessibility/SKILL.md",
+      "roles": [
+        "engineer",
+        "developer",
+        "reviewer"
+      ],
+      "role_ids": [
+        "engineering-specialist",
+        "development-specialist",
+        "review-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/accessibility/SKILL.md"
+    },
+    {
+      "skill_id": "frontend-a11y",
+      "source": "ecc",
+      "path": "skills/frontend-a11y/SKILL.md",
+      "roles": [
+        "engineer",
+        "developer",
+        "reviewer"
+      ],
+      "role_ids": [
+        "engineering-specialist",
+        "development-specialist",
+        "review-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/frontend-a11y/SKILL.md"
+    },
+    {
+      "skill_id": "e2e-testing",
+      "source": "ecc",
+      "path": "skills/e2e-testing/SKILL.md",
+      "roles": [
+        "developer",
+        "reviewer"
+      ],
+      "role_ids": [
+        "development-specialist",
+        "review-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/e2e-testing/SKILL.md"
+    },
+    {
+      "skill_id": "ui-demo",
+      "source": "ecc",
+      "path": "skills/ui-demo/SKILL.md",
+      "roles": [
+        "developer"
+      ],
+      "role_ids": [
+        "development-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/ui-demo/SKILL.md"
+    },
+    {
+      "skill_id": "frontend-design",
+      "source": "anthropics-skills",
+      "path": "skills/frontend-design/SKILL.md",
+      "roles": [
+        "engineer",
+        "developer",
+        "reviewer"
+      ],
+      "role_ids": [
+        "engineering-specialist",
+        "development-specialist",
+        "review-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/frontend-design/SKILL.md"
+    },
+    {
+      "skill_id": "webapp-testing",
+      "source": "anthropics-skills",
+      "path": "skills/webapp-testing/SKILL.md",
+      "roles": [
+        "developer",
+        "reviewer"
+      ],
+      "role_ids": [
+        "development-specialist",
+        "review-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/webapp-testing/SKILL.md"
+    },
+    {
+      "skill_id": "web-quality-seo",
+      "source": "addyosmani-web-quality-skills",
+      "path": "skills/web-quality-seo/SKILL.md",
+      "roles": [
+        "engineer",
+        "developer",
+        "reviewer"
+      ],
+      "role_ids": [
+        "engineering-specialist",
+        "development-specialist",
+        "review-specialist"
+      ],
+      "installed_path": ".harness/skills/curated/web-quality-seo/SKILL.md"
     }
   ]
 }
