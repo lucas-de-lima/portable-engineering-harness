@@ -47,6 +47,8 @@
 
 ## 6. Local Runtime, E2E Test Pyramid & Operator-First Handoff (`v1.1.0`)
 
+> **Terminology:** This section is a **cross-cutting protocol and gate**, **NOT a new pillar**. The 6 pillars defined in Section 2 (`product`, `architecture`, `engineering`, `security` / Cyber Security, `backlog`, `development`) remain unchanged.
+
 1. **Honest Feasibility Tiers (`local_runtime_mode`):** During Architecture & Engineering (before Backlog), record `Local Runtime & Test Topology` in `ARCHITECTURE.md` / `PROFILE.md` with one honest tier:
    - `full_local` — entire stack runs locally (e.g., 1-command `docker compose up`) with automated integration & E2E tests.
    - `partial_local` — viable subset runs locally; external dependencies use mocks/emulators or sandbox.
