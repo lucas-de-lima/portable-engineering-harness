@@ -248,7 +248,12 @@ if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, "/")}` || proc
     const missingSkills = [];
     if (fs.existsSync(registryPath)) {
       const registry = JSON.parse(fs.readFileSync(registryPath, "utf8").replace(/^\uFEFF/, ""));
-      for (const entry of registry.skills || []) {
+      const skillEntries = registry.curated_skills;
+      if (!Array.isArray(skillEntries) || skillEntries.length === 0) {
+        console.error("[HARNESS-UPDATE FAIL] skills-registry.v1.json has no 'curated_skills' entries!");
+        process.exit(1);
+      }
+      for (const entry of skillEntries) {
         if (!entry.installed_path) continue;
         const full = path.join(path.resolve(targetRoot), entry.installed_path);
         if (!fs.existsSync(full) || fs.statSync(full).size < 100) {
