@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] — 2026-12-24
+
+### Added
+- **Git Branching & GMUD Release Governance (`verify-git-gate.mjs`):** Blocks direct commits/pushes to `main`/`master` during `work_mode: delivery`; enforces `feat/us-XX-*` from `main` → `homolog` → operator-approved `gmud/<id>-<slug>` via `cherry-pick`.
+- **Story Delivery Hard-Gate Verifier (`verify-delivery-gate.mjs`) & Shift-Right Severity Remediation:** Enforces branch, runner evidence, and Shift-Right proof (`dev_agent`, `review_gate`, `security_gate`), with `MEDIUM` fix-before-close and `LOW` tracked in `.harness/TECH-DEBT.md` (`low_debt_cap: 10`).
+- **Upgradable `.harness/upstream/` Architecture, Self-Update & Uninstall (`CORE_PROTOCOL.md`, `harness-update.mjs`, `harness-uninstall.mjs`):** Physical separation of immutable `.harness/upstream/` from project-owned files (`PROJECT_OVERRIDES.md`, `project-manifest.yaml`, `runner.mjs`, baselines), `.harness/upstream-lock.json` 3-way SHA-256 drift detection with automatic backups, and clean uninstall stripping only `<!-- HARNESS:START/END -->` blocks.
+- **Harness-Level Security:** Pre-LLM secret redaction (`redactSecrets`) in `target-runner.mjs` and Workspace Trust Gate (`verify-workspace-trust.mjs`).
+- **Agnostic Commands & IDE Wrapper Generator (`docs/commands/*.md`, `sync-ide-wrappers.mjs`):** Canonical English recipes (`status`, `backlog`, `update`, `security-audit`, `gmud`, `dev-join`) + thin IDE wrapper generator.
+- **Complexity Tiers (`T0`/`T1`/`T2`), Circuit-Breakers & Prompt-0 Language Detection:** Formalized in `CORE_PROTOCOL.md` and `AI_FIRST_BOOTSTRAP.md`.
+
 ## [0.3.0] — 2026-12-23
 
 ### Added

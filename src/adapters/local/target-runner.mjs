@@ -11,6 +11,31 @@ function sha256Hex(content) {
   return createHash("sha256").update(content).digest("hex");
 }
 
+const SECRET_PATTERNS = [
+  /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----/g,
+  /\bBearer\s+[A-Za-z0-9\-._~+/]+=*/gi,
+  /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g,
+  /\b(?:sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b/g,
+  /\b([a-z][a-z0-9+.-]*:\/\/[^:\s/@]+:)([^@\s/]+)(@)/gi,
+  /\b([A-Z0-9_]*(?:SECRET|PASSWORD|PASSWD|TOKEN|API_KEY|PRIVATE_KEY|ACCESS_KEY)[A-Z0-9_]*\s*[=:]\s*)([^\s"']+|"[^"]*"|'[^']*')/gi,
+];
+
+/**
+ * Deterministic Pre-LLM Secret Redaction (Doc 27 §5.3).
+ * Scrubs known credential formats before stdout/stderr reaches artifacts or model context.
+ */
+export function redactSecrets(input) {
+  if (typeof input !== "string" || input.length === 0) return input ?? "";
+  let out = input;
+  out = out.replace(SECRET_PATTERNS[0], "[REDACTED_PRIVATE_KEY]");
+  out = out.replace(SECRET_PATTERNS[1], "Bearer [REDACTED]");
+  out = out.replace(SECRET_PATTERNS[2], "[REDACTED_JWT]");
+  out = out.replace(SECRET_PATTERNS[3], "[REDACTED_TOKEN]");
+  out = out.replace(SECRET_PATTERNS[4], "$1[REDACTED]$3");
+  out = out.replace(SECRET_PATTERNS[5], "$1[REDACTED]");
+  return out;
+}
+
 async function safeExec(cmd, args, cwd) {
   try {
     const { stdout, stderr } = await execFileAsync(cmd, args, { cwd, windowsHide: true, maxBuffer: 4 * 1024 * 1024 });
@@ -105,7 +130,8 @@ export async function runTargetChecks({
     const cmdLine = [check.cmd, ...(check.args ?? [])].join(" ");
     const checkArtifactRefs = [];
 
-    for (const [kind, text] of [["stdout", res.stdout], ["stderr", res.stderr]]) {
+    for (const [kind, rawText] of [["stdout", res.stdout], ["stderr", res.stderr]]) {
+      const text = redactSecrets(rawText);
       const rel = `artifacts/${check.id}.${kind}.txt`;
       await writeFile(resolve(runDir, rel), text, "utf8");
       checkArtifactRefs.push(rel);
