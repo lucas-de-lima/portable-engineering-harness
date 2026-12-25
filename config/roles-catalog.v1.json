@@ -198,6 +198,26 @@
         {
           "skill_id": "grill-me",
           "path": ".harness/skills/curated/grill-me/SKILL.md"
+        },
+        {
+          "skill_id": "frontend-patterns",
+          "path": ".harness/skills/curated/frontend-patterns/SKILL.md"
+        },
+        {
+          "skill_id": "accessibility",
+          "path": ".harness/skills/curated/accessibility/SKILL.md"
+        },
+        {
+          "skill_id": "frontend-a11y",
+          "path": ".harness/skills/curated/frontend-a11y/SKILL.md"
+        },
+        {
+          "skill_id": "frontend-design",
+          "path": ".harness/skills/curated/frontend-design/SKILL.md"
+        },
+        {
+          "skill_id": "web-quality-seo",
+          "path": ".harness/skills/curated/web-quality-seo/SKILL.md"
         }
       ],
       "contextMode": "continuity",
@@ -274,6 +294,38 @@
         {
           "skill_id": "backend-patterns",
           "path": ".harness/skills/curated/backend-patterns/SKILL.md"
+        },
+        {
+          "skill_id": "frontend-patterns",
+          "path": ".harness/skills/curated/frontend-patterns/SKILL.md"
+        },
+        {
+          "skill_id": "accessibility",
+          "path": ".harness/skills/curated/accessibility/SKILL.md"
+        },
+        {
+          "skill_id": "frontend-a11y",
+          "path": ".harness/skills/curated/frontend-a11y/SKILL.md"
+        },
+        {
+          "skill_id": "e2e-testing",
+          "path": ".harness/skills/curated/e2e-testing/SKILL.md"
+        },
+        {
+          "skill_id": "ui-demo",
+          "path": ".harness/skills/curated/ui-demo/SKILL.md"
+        },
+        {
+          "skill_id": "frontend-design",
+          "path": ".harness/skills/curated/frontend-design/SKILL.md"
+        },
+        {
+          "skill_id": "webapp-testing",
+          "path": ".harness/skills/curated/webapp-testing/SKILL.md"
+        },
+        {
+          "skill_id": "web-quality-seo",
+          "path": ".harness/skills/curated/web-quality-seo/SKILL.md"
         }
       ],
       "contextMode": "continuity",
@@ -378,6 +430,34 @@
         {
           "skill_id": "change-impact",
           "path": ".harness/skills/curated/change-impact/SKILL.md"
+        },
+        {
+          "skill_id": "frontend-patterns",
+          "path": ".harness/skills/curated/frontend-patterns/SKILL.md"
+        },
+        {
+          "skill_id": "accessibility",
+          "path": ".harness/skills/curated/accessibility/SKILL.md"
+        },
+        {
+          "skill_id": "frontend-a11y",
+          "path": ".harness/skills/curated/frontend-a11y/SKILL.md"
+        },
+        {
+          "skill_id": "e2e-testing",
+          "path": ".harness/skills/curated/e2e-testing/SKILL.md"
+        },
+        {
+          "skill_id": "frontend-design",
+          "path": ".harness/skills/curated/frontend-design/SKILL.md"
+        },
+        {
+          "skill_id": "webapp-testing",
+          "path": ".harness/skills/curated/webapp-testing/SKILL.md"
+        },
+        {
+          "skill_id": "web-quality-seo",
+          "path": ".harness/skills/curated/web-quality-seo/SKILL.md"
         }
       ],
       "contextMode": "fresh_adversarial",
