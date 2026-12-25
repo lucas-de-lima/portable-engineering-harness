@@ -243,6 +243,24 @@ if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, "/")}` || proc
       process.exit(1);
     }
     const res = applyUpdateFromSource({ targetRoot, fromSource });
+    // Hard local gate: verify every skill in skills-registry.v1.json is physically installed & non-empty
+    const registryPath = path.join(path.resolve(fromSource), "config", "skills-registry.v1.json");
+    const missingSkills = [];
+    if (fs.existsSync(registryPath)) {
+      const registry = JSON.parse(fs.readFileSync(registryPath, "utf8").replace(/^\uFEFF/, ""));
+      for (const entry of registry.skills || []) {
+        if (!entry.installed_path) continue;
+        const full = path.join(path.resolve(targetRoot), entry.installed_path);
+        if (!fs.existsSync(full) || fs.statSync(full).size < 100) {
+          missingSkills.push(entry.installed_path);
+        }
+      }
+    }
+    if (missingSkills.length > 0) {
+      console.log(JSON.stringify({ ...res, ok: false, missingSkills }, null, 2));
+      console.error(`[HARNESS-UPDATE FAIL] ${missingSkills.length} skill(s) missing or empty in target!`);
+      process.exit(1);
+    }
     console.log(JSON.stringify(res, null, 2));
     process.exit(0);
   }
