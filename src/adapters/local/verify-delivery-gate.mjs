@@ -8,14 +8,14 @@
  *      dev_agent: development-specialist, review_gate: approved, security_gate: approved|skipped(...)
  *
  * Usage:
- *   node verify-delivery-gate.mjs --target <project-root> [--branch <override>]
+ *   node verify-delivery-gate.mjs --target <project-root> [--branch <override>] [--mvp-close | --epic-close]
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { evaluateGitGate } from "./verify-git-gate.mjs";
 
-export function evaluateDeliveryGate({ targetRoot, branchOverride = null } = {}) {
+export function evaluateDeliveryGate({ targetRoot, branchOverride = null, mvpClose = false } = {}) {
   const root = path.resolve(targetRoot);
   const errors = [];
 
@@ -73,6 +73,21 @@ export function evaluateDeliveryGate({ targetRoot, branchOverride = null } = {})
     errors.push("Missing mandatory proof 'security_gate: approved' (or justified 'skipped (...)') in delivery log.");
   }
 
+  if (mvpClose) {
+    if (!/local_runtime_mode:\s*(?:full_local|partial_local|external_sandbox|not_feasible)\b/i.test(logText)) {
+      errors.push("MVP/Epic close requires 'local_runtime_mode: full_local|partial_local|external_sandbox|not_feasible' in delivery log.");
+    }
+    if (!/integration_tests:\s*(?:pass\b|(?:not_applicable|deferred_by_operator)\s*\([^)]+\))/i.test(logText)) {
+      errors.push("MVP/Epic close requires 'integration_tests: pass' (or justified not_applicable/deferred_by_operator) in delivery log.");
+    }
+    if (!/e2e_tests:\s*(?:pass\b|(?:not_applicable|deferred_by_operator)\s*\([^)]+\))/i.test(logText)) {
+      errors.push("MVP/Epic close requires 'e2e_tests: pass' (or justified not_applicable/deferred_by_operator) in delivery log.");
+    }
+    if (!/operator_handoff:\s*(?:provided\b|not_applicable\s*\([^)]+\))/i.test(logText)) {
+      errors.push("MVP/Epic close requires 'operator_handoff: provided' (or justified not_applicable) in delivery log.");
+    }
+  }
+
   return { ok: errors.length === 0, errors };
 }
 
@@ -82,7 +97,8 @@ if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, "/")}` || proc
   const bIdx = args.indexOf("--branch");
   const targetRoot = tIdx !== -1 ? args[tIdx + 1] : process.cwd();
   const branchOverride = bIdx !== -1 ? args[bIdx + 1] : null;
-  const result = evaluateDeliveryGate({ targetRoot, branchOverride });
+  const mvpClose = args.includes("--mvp-close") || args.includes("--epic-close");
+  const result = evaluateDeliveryGate({ targetRoot, branchOverride, mvpClose });
   if (!result.ok) {
     console.error(`[DELIVERY-GATE FAIL] ${result.errors.length} issue(s):`);
     for (const err of result.errors) console.error(`  - ${err}`);

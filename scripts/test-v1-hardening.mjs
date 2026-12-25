@@ -75,7 +75,8 @@ try {
   assert.equal(checkBefore.status, "update_available");
   const applied = applyUpdateFromSource({ targetRoot: tmpRoot, fromSource: HARNESS_SRC });
   assert.equal(applied.ok, true);
-  assert.equal(applied.version, "1.0.0");
+  const expectedVersion = fs.readFileSync(path.join(HARNESS_SRC, "VERSION"), "utf8").trim();
+  assert.equal(applied.version, expectedVersion);
   assert.ok(fs.existsSync(path.join(tmpRoot, ".harness", "upstream", "CORE_PROTOCOL.md")));
   assert.ok(fs.existsSync(path.join(tmpRoot, ".harness", "upstream-lock.json")));
   assert.equal(fs.readFileSync(path.join(tmpRoot, ".harness", "PROJECT_OVERRIDES.md"), "utf8"), "# Keep me\n");
