@@ -41,6 +41,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - Initial `harness_source` repository bootstrap (`H0-01` through `H0-07`).
 
+## [1.3.0] — 2026-12-25
+- Added Section 7 to `CORE_PROTOCOL.md` (cross-cutting governance, NOT a new pillar): **GMUD Triad** (*Grill Me with Docs* using `backlog-specialist` + `development-specialist` + `challenger-specialist`), **Mandatory Audit Bundle**, **real-layer status taxonomy** (`domain_only` | `vertical_slice_local` | `homolog_integrated` | `production_ready`), **open `TECH-DEBT.md` count**, **mandatory E2E specialist delegation**, **desktop+mobile screenshot inspection**, and **automated anti-mojibake DOM assertions**.
+- Updated `config/roles-catalog.v1.json` so `challenger-specialist` requires `BACKLOG.md` and `.harness/TECH-DEBT.md` alongside `PRODUCT-BRIEF.md`, `ARCHITECTURE.md`, and `PROFILE.md`.
+
 ## [1.2.1] - 2026-12-25
 - Patch release consolidating 42/42 aligned skills (added 8 `product-specialist` skills to `skills-registry.v1.json`, mapped 8 Frontend/UI/UX/A11y/SEO/E2E skills to `roles-catalog.v1.json`, renamed stale `master` to `orchestrator`).
 - Hardened `harness-update.mjs --apply` to check `curated_skills` physically and fail closed on missing/empty `SKILL.md`.

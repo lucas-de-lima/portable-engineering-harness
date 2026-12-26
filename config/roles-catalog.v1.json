@@ -533,8 +533,10 @@
       "contextMode": "fresh_adversarial",
       "requiredContextRefs": [
         "PRODUCT-BRIEF.md",
+        "BACKLOG.md",
         "ARCHITECTURE.md",
-        "PROFILE.md"
+        "PROFILE.md",
+        ".harness/TECH-DEBT.md"
       ],
       "forbiddenContext": [
         "author_reasoning_trace"

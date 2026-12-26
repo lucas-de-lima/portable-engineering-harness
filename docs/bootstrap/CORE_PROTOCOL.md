@@ -70,3 +70,27 @@
    - **Vertical Slices by Default (`backlog-specialist`):** User-facing stories deliver the real path (**UI + API + DB**), avoiding backend-only batches without a usable interface.
    - **Surface Completeness on MVP Close:** If `PRODUCT-BRIEF.md` defines a UI surface, an MVP **cannot** be declared complete with backend/API/DB alone — all agreed surfaces must run locally and be ready for human inspection.
    - **No Stub / No UI Slop (`development-specialist`, `review-specialist`):** Never approve user-facing stories with placeholder UI, generic developer status dashboards (e.g. cards showing "API Online / DB Online" + Adminer links instead of real product screens), or service-layer-only tests. The first screen must deliver the real user journey defined in `PRODUCT-BRIEF.md`; apply WCAG 2.2 AA accessibility (`accessibility`, `frontend-a11y`), SEO/semantic HTML (`web-quality-skills`), visual polish (`frontend-design`), and browser verification (`e2e-testing`, `webapp-testing`, mandatory `ui-demo`).
+
+## 7. GMUD Triad, Mandatory Audit Bundle & Visual E2E Gates (`v1.3.0`, NOT a new pillar)
+
+> **Terminology:** This section **does not create a new pillar or specialist**. The 6 pillars remain unchanged.
+
+1. **Mandatory Audit Bundle (`fresh_adversarial`):** Every delegation to `review-specialist`, `security-specialist`, or `challenger-specialist` for a story or GMUD MUST include:
+   - The diff / changed files (or target commit SHA);
+   - Canonical global references: `PRODUCT-BRIEF.md`, `BACKLOG.md` (cards & ACs), and `.harness/TECH-DEBT.md` (all open `TD-*` items);
+   - Real test execution logs (unit, integration/RLS, and Playwright E2E);
+   - Real screenshots (desktop + mobile) when the scope touches any UI surface.
+2. **GMUD Triad (*Grill Me with Docs*):** Before promoting `homolog` → `main`:
+   - `backlog-specialist` verifies each `BACKLOG.md` acceptance criterion against the real codebase;
+   - `development-specialist` presents verifiable evidence (files, routes, migrations, test logs, screenshots);
+   - `challenger-specialist` (`fresh_adversarial`, *Grill Me with Docs*) audits the full **Audit Bundle** against `PRODUCT-BRIEF.md`, `BACKLOG.md`, and `.harness/TECH-DEBT.md`, attacking claims from `development` and `backlog`, and emits `approved` or `blocked`.
+3. **Physical Shift-Right & Real-Layer Status Honesty:**
+   - Never merge/promote without recorded `review-specialist` + `security-specialist` `approved` verdicts for the current scope/SHA.
+   - Never report absolute completion ("100% done") without explicitly stating the **real delivery layer** (`domain_only` | `vertical_slice_local` | `homolog_integrated` | `production_ready`) and the **open `TECH-DEBT.md` count**.
+4. **E2E Delegation, Screenshots & Anti-Mojibake:**
+   - Orchestrator MUST NEVER self-validate E2E flows ("ran it manually and it looks good"); E2E logs, traces, and screenshots must be reviewed by an independent specialist.
+   - Visual E2E suites MUST capture **desktop + mobile screenshots** for specialist visual inspection and run an automated **DOM anti-mojibake assertion** (e.g. `/(Ã[£§©­³¡¢ªº]|â€|\uFFFD)/`) so UTF-8/Windows-1252 encoding corruption fails CI/E2E immediately.
+5. **Product-Brief Anchoring & Checkpoint Charter:**
+   - Every UI delegation prompt must cite the target user journey/screen from `PRODUCT-BRIEF.md`.
+   - Every checkpoint opens with a frozen scope charter (included stories, exit criteria, and deferred items).
+   - For local PostgreSQL UI, **pgAdmin 4** is recommended over legacy interfaces such as Adminer (DX preference, non-blocking).
