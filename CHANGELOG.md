@@ -41,6 +41,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - Initial `harness_source` repository bootstrap (`H0-01` through `H0-07`).
 
+## [1.3.3] — 2026-12-25
+- Added 4 generic, domain-agnostic quality gates in `CORE_PROTOCOL.md` §7: **E2E Suite Audit** (specialists audit actual `*.spec.*` coverage, not just `PASS`), **Zero Dead Controls**, **Spec-Order Compliance & No Faked Prerequisites** (forbids bypassing dependency-ordered stories to simulate unsatisfied prerequisites), and **User-Facing Copy Hygiene** (forbids leaking internal infra/schema tokens into end-user UI).
+
 ## [1.3.2] — 2026-12-25
 - Added **Roundtable Accountability (*Mesa Redonda* — Anti-Passivity)** in `CORE_PROTOCOL.md` §2: Orchestrator is strictly a conduit, and every specialist has an explicit duty to challenge biased/narrow prompts, push back on peers with concrete evidence, and concede only to hard proof.
 - Added **3 mandatory `blocked` triggers** in `CORE_PROTOCOL.md` §7: `US-*` missing from `BACKLOG.md`, card ACs missing from real codebase without `domain_only`/`partial` tag, and new `LOW`/`MEDIUM` findings not auto-logged into `.harness/TECH-DEBT.md`.
