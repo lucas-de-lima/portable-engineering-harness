@@ -111,7 +111,7 @@
 
 > **Internal status:** Experimental protocol — requires extensive live validation with both `HTML` prototypes and raster image references (`PNG`/`JPG`/`WebP`). Does not create a new pillar.
 
-1. **Reference Inputs (`.harness/design-refs/`):** Accept both raster images (`PNG`/`JPG`/`WebP`) and approved `HTML` prototypes (rendered by Playwright in the same viewport as the live app). Direct Figma/Canva API/MCP integrations are deferred to Phase 2.
+1. **Reference Inputs (`.harness/design-refs/`):** Accept both raster images (`PNG`/`JPG`/`WebP`) and approved `HTML` prototypes (rendered by Playwright in the same viewport as the live app). **Chat-first UX:** if the operator pastes or attaches images/`HTML` directly in chat, the Orchestrator saves and organizes them into `.harness/design-refs/<screen-slug>.<ext>` automatically before delegating (manual placement remains supported for advanced users). Direct Figma/Canva API/MCP integrations are deferred to Phase 2.
 2. **Hybrid Visual Review & Circuit-Breaker:**
    - `development-specialist` implements the screen matching `.harness/design-refs/` and captures Playwright screenshots (`desktop` + `mobile`).
    - When feasible, generate a numeric visual diff/overlay (e.g. `pixelmatch`) as **evidence** (never a blind sole blocker due to dynamic data vs. placeholder deltas).

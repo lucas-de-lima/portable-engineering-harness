@@ -41,6 +41,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - Initial `harness_source` repository bootstrap (`H0-01` through `H0-07`).
 
+## [1.5.1] — 2026-12-26
+- Enhanced Section 8 of `CORE_PROTOCOL.md` (Doc 31) with **chat-first intake**: operators can paste/attach images or `HTML` prototypes directly in chat, and the Orchestrator automatically organizes them into `.harness/design-refs/<screen-slug>.<ext>`.
+
 ## [1.5.0] — 2026-12-25
 - Added Section 8 to `CORE_PROTOCOL.md` (Doc 31, **EXPERIMENTAL — pending extensive live validation**): **Design-to-Code Visual Parity Loop** accepting `.harness/design-refs/` images (`PNG`/`JPG`/`WebP`) and `HTML` prototypes, hybrid visual diff evidence + `review-specialist` 4-layer critique, `max_visual_rounds: 3` circuit-breaker, and automatic desktop → mobile derivation (unless deferred by operator).
 
