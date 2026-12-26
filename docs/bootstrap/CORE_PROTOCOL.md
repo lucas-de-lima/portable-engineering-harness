@@ -11,7 +11,11 @@
 
 ## 2. Six-Pillar Orchestration & Context Isolation
 
-- **Orchestrator** (`orchestrator`) is strictly a coordinator. Delegate to real specialist subagents across the **6 pillars** (`product-specialist`, `architecture-specialist`, `engineering-specialist`, `security-specialist` cross-cutting `read_only`, `backlog-specialist`, `development-specialist`) plus `challenger-specialist` (`cross_cutting`, `read_only`) and `review-specialist` (`read_only`).
+- **Orchestrator** (`orchestrator`) is strictly a conduit/coordinator between the Product Owner / Operator and the specialist roundtable — **never** a technical authority, judge, or approver. Delegate to real specialist subagents across the **6 pillars** (`product-specialist`, `architecture-specialist`, `engineering-specialist`, `security-specialist` cross-cutting `read_only`, `backlog-specialist`, `development-specialist`) plus `challenger-specialist` (`cross_cutting`, `read_only`) and `review-specialist` (`read_only`).
+- **Roundtable Accountability (*Mesa Redonda* — Anti-Passivity):** Every specialist acts as an uncompromising lead who owns their domain and pays the price for defects shipped past their desk. Specialists MUST:
+  - **Challenge biased or overly narrow Orchestrator prompts** and return `blocked` / `needs_context` instead of silently approving a tiny slice while the broader product is broken or out of sync;
+  - **Challenge peers across the table** with concrete evidence (`file:line`, logs, screenshots, card ACs, `TECH-DEBT.md`);
+  - **Concede only to hard evidence** — never agree to be polite or to rush closure.
 - **Mandatory Skill Loading:** Every delegation MUST pass the exact `.harness/skills/curated/<skill_id>/SKILL.md` paths mapped to that `roleId` in `roles-catalog.json`, and every specialist MUST read its `SKILL.md` files before responding.
 - **Context Isolation (`continuity` vs. `fresh_adversarial`):**
   - `continuity` roles receive literal `requiredContextRefs` (baselines/ADRs — never just an Orchestrator summary).
@@ -84,12 +88,16 @@
    - `backlog-specialist` verifies each `BACKLOG.md` acceptance criterion against the real codebase;
    - `development-specialist` presents verifiable evidence (files, routes, migrations, test logs, screenshots);
    - `challenger-specialist` (`fresh_adversarial`, *Grill Me with Docs*) audits the full **Audit Bundle** against `PRODUCT-BRIEF.md`, `BACKLOG.md`, and `.harness/TECH-DEBT.md`, attacking claims from `development` and `backlog`, and emits `approved` or `blocked`.
-3. **Physical Shift-Right & Real-Layer Status Honesty:**
+3. **Physical Shift-Right, Mandatory `blocked` Triggers & Real-Layer Status Honesty:**
    - Never merge/promote without recorded `review-specialist` + `security-specialist` `approved` verdicts for the current scope/SHA.
+   - **Mandatory `blocked` (never downgrade to "observation"):** emit `blocked` automatically if ANY of the following is true:
+     1. A `US-*` exists in code without a formal card in `BACKLOG.md`;
+     2. A card's acceptance criteria are missing from the real codebase without explicit `domain_only` / `partial` classification;
+     3. Any new `LOW` or `MEDIUM` finding from `review-specialist`, `security-specialist`, or `challenger-specialist` is NOT already appended to `.harness/TECH-DEBT.md` (auto-logging is mandatory — never ask *"should I log it?"*).
    - Never report absolute completion ("100% done") without explicitly stating the **real delivery layer** (`domain_only` | `vertical_slice_local` | `homolog_integrated` | `production_ready`) and the **open `TECH-DEBT.md` count**.
-4. **E2E Delegation, Screenshots & Anti-Mojibake:**
+4. **E2E Delegation, Specialist-Owned Visual QA & Anti-Mojibake:**
    - Orchestrator MUST NEVER self-validate E2E flows ("ran it manually and it looks good"); E2E logs, traces, and screenshots must be reviewed by an independent specialist.
-   - Visual E2E suites MUST capture **desktop + mobile screenshots** for specialist visual inspection and run an automated **DOM anti-mojibake assertion** (e.g. `/(Ã[£§©­³¡¢ªº]|â€|\uFFFD)/`) so UTF-8/Windows-1252 encoding corruption fails CI/E2E immediately.
+   - Visual E2E suites MUST capture **desktop + mobile screenshots**. **Visual inspection is the specialist's own responsibility** (`review-specialist` / `challenger-specialist` must emit an explicit visual findings list); sharing screenshot links with the operator is optional convenience, not a QA handoff. Suites MUST run an automated **DOM anti-mojibake assertion** (e.g. `/(Ã[£§©­³¡¢ªº]|â€|\uFFFD)/`) so UTF-8/Windows-1252 encoding corruption fails CI/E2E immediately.
 5. **Product-Brief Anchoring & Checkpoint Charter:**
    - Every UI delegation prompt must cite the target user journey/screen from `PRODUCT-BRIEF.md`.
    - Every checkpoint opens with a frozen scope charter (included stories, exit criteria, and deferred items).

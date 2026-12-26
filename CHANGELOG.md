@@ -41,6 +41,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - Initial `harness_source` repository bootstrap (`H0-01` through `H0-07`).
 
+## [1.3.2] — 2026-12-25
+- Added **Roundtable Accountability (*Mesa Redonda* — Anti-Passivity)** in `CORE_PROTOCOL.md` §2: Orchestrator is strictly a conduit, and every specialist has an explicit duty to challenge biased/narrow prompts, push back on peers with concrete evidence, and concede only to hard proof.
+- Added **3 mandatory `blocked` triggers** in `CORE_PROTOCOL.md` §7: `US-*` missing from `BACKLOG.md`, card ACs missing from real codebase without `domain_only`/`partial` tag, and new `LOW`/`MEDIUM` findings not auto-logged into `.harness/TECH-DEBT.md`.
+- Clarified **specialist-owned visual screenshot QA**: `review-specialist` / `challenger-specialist` must inspect desktop+mobile screenshots and emit an explicit visual findings list; sharing screenshot paths with the operator is optional.
+
 ## [1.3.1] — 2026-12-25
 - Fixed `harness-update.mjs --apply` so it downloads and extracts the latest GitHub Release archive automatically when `--from` is omitted — no local clone required on target machines worldwide.
 
