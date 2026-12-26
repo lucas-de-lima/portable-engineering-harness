@@ -41,6 +41,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - Initial `harness_source` repository bootstrap (`H0-01` through `H0-07`).
 
+## [1.4.0] — 2026-12-25
+- Added mechanical Shift-Right **SHA / working-tree diff-hash lock** (`computeGitHeadSha`, `computeWorkingTreeDiffHash`, `--strict-sha`, `audited_head_sha`, `audited_diff_hash`) and `TECH-DEBT.md` `low_debt_cap` enforcement to `verify-delivery-gate.mjs`.
+- Released alongside the zero-dependency unified **`scripts/harness-cli.mjs`** (`status`, `targets list/add`, `release`) in the Blueprint repository.
+
 ## [1.3.4] — 2026-12-25
 - Tightened **Spec-Order Compliance & No Faked Prerequisites** in `CORE_PROTOCOL.md` §7: when triggered, the Orchestrator must explicitly list every missing prerequisite deliverable/route/screen and may not offer cosmetic UI/copy/E2E remediation as an alternative to building the missing prerequisite.
 

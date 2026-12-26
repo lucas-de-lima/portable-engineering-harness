@@ -13,9 +13,24 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
+import { spawnSync } from "node:child_process";
 import { evaluateGitGate } from "./verify-git-gate.mjs";
 
-export function evaluateDeliveryGate({ targetRoot, branchOverride = null, mvpClose = false } = {}) {
+export function computeGitHeadSha(root) {
+  const res = spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" });
+  return res.status === 0 ? res.stdout.trim() : null;
+}
+
+export function computeWorkingTreeDiffHash(root) {
+  const diff = spawnSync("git", ["diff", "HEAD"], { cwd: root, encoding: "utf8" });
+  if (diff.status !== 0) return null;
+  const status = spawnSync("git", ["status", "--short"], { cwd: root, encoding: "utf8" });
+  const payload = `${diff.stdout}\n${status.status === 0 ? status.stdout : ""}`;
+  return crypto.createHash("sha256").update(payload).digest("hex");
+}
+
+export function evaluateDeliveryGate({ targetRoot, branchOverride = null, mvpClose = false, strictSha = false } = {}) {
   const root = path.resolve(targetRoot);
   const errors = [];
 
@@ -88,6 +103,35 @@ export function evaluateDeliveryGate({ targetRoot, branchOverride = null, mvpClo
     }
   }
 
+  // Mechanical SHA / diff-hash lock: fail closed if code changed after the recorded audit
+  const headMatch = logText.match(/audited_head_sha:\s*([0-9a-f]{7,40})\b/i);
+  const diffMatch = logText.match(/audited_diff_hash:\s*([0-9a-f]{12,64})\b/i);
+  if (strictSha || headMatch || diffMatch) {
+    const currentHead = computeGitHeadSha(root);
+    const currentDiffHash = computeWorkingTreeDiffHash(root);
+    if (strictSha && !headMatch && !diffMatch) {
+      errors.push("Strict SHA lock enabled: delivery log must record 'audited_head_sha:' or 'audited_diff_hash:'.");
+    }
+    if (headMatch && currentHead && !currentHead.startsWith(headMatch[1].toLowerCase())) {
+      errors.push(`Stale audit SHA: log audited '${headMatch[1]}' but current HEAD is '${currentHead.slice(0, 12)}'. Re-run Shift-Right.`);
+    }
+    if (diffMatch && currentDiffHash && !currentDiffHash.startsWith(diffMatch[1].toLowerCase())) {
+      errors.push(`Stale audit diff hash: log audited '${diffMatch[1]}' but working tree changed ('${currentDiffHash.slice(0, 12)}'). Re-run Shift-Right.`);
+    }
+  }
+
+  // Mechanical TECH-DEBT.md LOW cap check (fail when open LOW entries reach cap without sweep)
+  const techDebtPath = path.join(root, ".harness", "TECH-DEBT.md");
+  if (fs.existsSync(techDebtPath)) {
+    const tdText = fs.readFileSync(techDebtPath, "utf8");
+    const openLowMatches = tdText.match(/severity:\s*LOW[^\n]*open|\|\s*LOW\s*\|[^\n]*open/gi) || [];
+    const capMatch = tdText.match(/low_debt_cap:\s*(\d+)/i);
+    const cap = capMatch ? Number(capMatch[1]) : 10;
+    if (openLowMatches.length >= cap) {
+      errors.push(`TECH-DEBT.md open LOW count (${openLowMatches.length}) reached low_debt_cap (${cap}). Run chore/tech-debt-sweep.`);
+    }
+  }
+
   return { ok: errors.length === 0, errors };
 }
 
@@ -98,7 +142,8 @@ if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, "/")}` || proc
   const targetRoot = tIdx !== -1 ? args[tIdx + 1] : process.cwd();
   const branchOverride = bIdx !== -1 ? args[bIdx + 1] : null;
   const mvpClose = args.includes("--mvp-close") || args.includes("--epic-close");
-  const result = evaluateDeliveryGate({ targetRoot, branchOverride, mvpClose });
+  const strictSha = args.includes("--strict-sha");
+  const result = evaluateDeliveryGate({ targetRoot, branchOverride, mvpClose, strictSha });
   if (!result.ok) {
     console.error(`[DELIVERY-GATE FAIL] ${result.errors.length} issue(s):`);
     for (const err of result.errors) console.error(`  - ${err}`);
