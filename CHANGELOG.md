@@ -41,6 +41,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - Initial `harness_source` repository bootstrap (`H0-01` through `H0-07`).
 
+## [1.3.1] — 2026-12-25
+- Fixed `harness-update.mjs --apply` so it downloads and extracts the latest GitHub Release archive automatically when `--from` is omitted — no local clone required on target machines worldwide.
+
 ## [1.3.0] — 2026-12-25
 - Added Section 7 to `CORE_PROTOCOL.md` (cross-cutting governance, NOT a new pillar): **GMUD Triad** (*Grill Me with Docs* using `backlog-specialist` + `development-specialist` + `challenger-specialist`), **Mandatory Audit Bundle**, **real-layer status taxonomy** (`domain_only` | `vertical_slice_local` | `homolog_integrated` | `production_ready`), **open `TECH-DEBT.md` count**, **mandatory E2E specialist delegation**, **desktop+mobile screenshot inspection**, and **automated anti-mojibake DOM assertions**.
 - Updated `config/roles-catalog.v1.json` so `challenger-specialist` requires `BACKLOG.md` and `.harness/TECH-DEBT.md` alongside `PRODUCT-BRIEF.md`, `ARCHITECTURE.md`, and `PROFILE.md`.

@@ -13,6 +13,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import os from "node:os";
+import { spawnSync } from "node:child_process";
 
 const DEFAULT_UPSTREAM_REPO = "https://github.com/lucas-de-lima/portable-engineering-harness";
 
@@ -230,6 +232,48 @@ export function applyUpdateFromSource({ targetRoot, fromSource } = {}) {
   };
 }
 
+async function downloadLatestReleaseToTemp(repoUrl = DEFAULT_UPSTREAM_REPO) {
+  const m = repoUrl.match(/github\.com\/([^/]+)\/([^/.]+)/);
+  if (!m) {
+    throw new Error(`Unsupported upstream repository URL: ${repoUrl}`);
+  }
+  const [, owner, repo] = m;
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
+  const headers = { "User-Agent": "portable-engineering-harness-updater" };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+
+  const metaRes = await fetch(apiUrl, { headers });
+  if (!metaRes.ok) {
+    throw new Error(`GitHub Releases API returned HTTP ${metaRes.status} for ${apiUrl}`);
+  }
+  const meta = await metaRes.json();
+  const tag = meta.tag_name;
+  if (!tag) {
+    throw new Error("GitHub Releases API did not return tag_name.");
+  }
+
+  const tarUrl = `https://github.com/${owner}/${repo}/archive/refs/tags/${tag}.tar.gz`;
+  const tarRes = await fetch(tarUrl, { headers, redirect: "follow" });
+  if (!tarRes.ok) {
+    throw new Error(`Failed to download release archive ${tarUrl} (HTTP ${tarRes.status})`);
+  }
+
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "harness-update-"));
+  const tarPath = path.join(tmpRoot, `${tag}.tar.gz`);
+  const extractDir = path.join(tmpRoot, "src");
+  fs.mkdirSync(extractDir, { recursive: true });
+  fs.writeFileSync(tarPath, Buffer.from(await tarRes.arrayBuffer()));
+
+  const tar = spawnSync("tar", ["-xzf", tarPath, "-C", extractDir, "--strip-components=1"], {
+    stdio: "pipe",
+  });
+  if (tar.status !== 0) {
+    throw new Error(`Failed to extract ${tarPath}: ${tar.stderr?.toString() || tar.error?.message || "tar failed"}`);
+  }
+
+  return { tmpRoot, extractDir, tag };
+}
+
 if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, "/")}` || process.argv[1]?.endsWith("harness-update.mjs")) {
   const args = process.argv.slice(2);
   const tIdx = args.indexOf("--target");
@@ -238,36 +282,44 @@ if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, "/")}` || proc
   const fromSource = fIdx !== -1 ? args[fIdx + 1] : null;
 
   if (args.includes("--apply")) {
-    if (!fromSource) {
-      console.error("Usage: node harness-update.mjs --target <root> --apply --from <harness-source>");
-      process.exit(1);
-    }
-    const res = applyUpdateFromSource({ targetRoot, fromSource });
-    // Hard local gate: verify every skill in skills-registry.v1.json is physically installed & non-empty
-    const registryPath = path.join(path.resolve(fromSource), "config", "skills-registry.v1.json");
-    const missingSkills = [];
-    if (fs.existsSync(registryPath)) {
-      const registry = JSON.parse(fs.readFileSync(registryPath, "utf8").replace(/^\uFEFF/, ""));
-      const skillEntries = registry.curated_skills;
-      if (!Array.isArray(skillEntries) || skillEntries.length === 0) {
-        console.error("[HARNESS-UPDATE FAIL] skills-registry.v1.json has no 'curated_skills' entries!");
-        process.exit(1);
+    let effectiveFrom = fromSource;
+    let tempDownload = null;
+    try {
+      if (!effectiveFrom) {
+        tempDownload = await downloadLatestReleaseToTemp();
+        effectiveFrom = tempDownload.extractDir;
       }
-      for (const entry of skillEntries) {
-        if (!entry.installed_path) continue;
-        const full = path.join(path.resolve(targetRoot), entry.installed_path);
-        if (!fs.existsSync(full) || fs.statSync(full).size < 100) {
-          missingSkills.push(entry.installed_path);
+      const res = applyUpdateFromSource({ targetRoot, fromSource: effectiveFrom });
+      // Hard local gate: verify every skill in skills-registry.v1.json is physically installed & non-empty
+      const registryPath = path.join(path.resolve(effectiveFrom), "config", "skills-registry.v1.json");
+      const missingSkills = [];
+      if (fs.existsSync(registryPath)) {
+        const registry = JSON.parse(fs.readFileSync(registryPath, "utf8").replace(/^\uFEFF/, ""));
+        const skillEntries = registry.curated_skills;
+        if (!Array.isArray(skillEntries) || skillEntries.length === 0) {
+          console.error("[HARNESS-UPDATE FAIL] skills-registry.v1.json has no 'curated_skills' entries!");
+          process.exit(1);
+        }
+        for (const entry of skillEntries) {
+          if (!entry.installed_path) continue;
+          const full = path.join(path.resolve(targetRoot), entry.installed_path);
+          if (!fs.existsSync(full) || fs.statSync(full).size < 100) {
+            missingSkills.push(entry.installed_path);
+          }
         }
       }
+      if (missingSkills.length > 0) {
+        console.log(JSON.stringify({ ...res, ok: false, missingSkills }, null, 2));
+        console.error(`[HARNESS-UPDATE FAIL] ${missingSkills.length} skill(s) missing or empty in target!`);
+        process.exit(1);
+      }
+      console.log(JSON.stringify({ ...res, source: tempDownload ? `github:${tempDownload.tag}` : fromSource }, null, 2));
+      process.exit(0);
+    } finally {
+      if (tempDownload?.tmpRoot) {
+        fs.rmSync(tempDownload.tmpRoot, { recursive: true, force: true });
+      }
     }
-    if (missingSkills.length > 0) {
-      console.log(JSON.stringify({ ...res, ok: false, missingSkills }, null, 2));
-      console.error(`[HARNESS-UPDATE FAIL] ${missingSkills.length} skill(s) missing or empty in target!`);
-      process.exit(1);
-    }
-    console.log(JSON.stringify(res, null, 2));
-    process.exit(0);
   }
 
   const res = await checkForUpdate({ targetRoot, fromSource });
