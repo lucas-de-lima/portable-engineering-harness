@@ -106,3 +106,15 @@
    - Every UI delegation prompt must cite the target user journey/screen from `PRODUCT-BRIEF.md`.
    - Every checkpoint opens with a frozen scope charter (included stories, exit criteria, and deferred items).
    - For local PostgreSQL UI, **pgAdmin 4** is recommended over legacy interfaces such as Adminer (DX preference, non-blocking).
+
+## 8. Design-to-Code Visual Parity Loop (`v1.5.0`, NOT a new pillar — EXPERIMENTAL)
+
+> **Internal status:** Experimental protocol — requires extensive live validation with both `HTML` prototypes and raster image references (`PNG`/`JPG`/`WebP`). Does not create a new pillar.
+
+1. **Reference Inputs (`.harness/design-refs/`):** Accept both raster images (`PNG`/`JPG`/`WebP`) and approved `HTML` prototypes (rendered by Playwright in the same viewport as the live app). Direct Figma/Canva API/MCP integrations are deferred to Phase 2.
+2. **Hybrid Visual Review & Circuit-Breaker:**
+   - `development-specialist` implements the screen matching `.harness/design-refs/` and captures Playwright screenshots (`desktop` + `mobile`).
+   - When feasible, generate a numeric visual diff/overlay (e.g. `pixelmatch`) as **evidence** (never a blind sole blocker due to dynamic data vs. placeholder deltas).
+   - `review-specialist` (`fresh_adversarial`) critiques reference × live render across **Structure & Hierarchy**, **Visual Tokens (incl. WCAG 2.2 AA)**, **States & Responsiveness**, and **Copy & Surface Hygiene**.
+   - Enforce `max_visual_rounds: 3`; escalate to the operator with side-by-side captures if parity is not reached.
+3. **Viewport Derivation Rule:** When only a **desktop** reference is provided, derive **mobile** automatically using responsive rules — unless the operator explicitly states they will provide the mobile design later (in which case implement desktop and wait).

@@ -41,6 +41,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - Initial `harness_source` repository bootstrap (`H0-01` through `H0-07`).
 
+## [1.5.0] — 2026-12-25
+- Added Section 8 to `CORE_PROTOCOL.md` (Doc 31, **EXPERIMENTAL — pending extensive live validation**): **Design-to-Code Visual Parity Loop** accepting `.harness/design-refs/` images (`PNG`/`JPG`/`WebP`) and `HTML` prototypes, hybrid visual diff evidence + `review-specialist` 4-layer critique, `max_visual_rounds: 3` circuit-breaker, and automatic desktop → mobile derivation (unless deferred by operator).
+
 ## [1.4.0] — 2026-12-25
 - Added mechanical Shift-Right **SHA / working-tree diff-hash lock** (`computeGitHeadSha`, `computeWorkingTreeDiffHash`, `--strict-sha`, `audited_head_sha`, `audited_diff_hash`) and `TECH-DEBT.md` `low_debt_cap` enforcement to `verify-delivery-gate.mjs`.
 - Released alongside the zero-dependency unified **`scripts/harness-cli.mjs`** (`status`, `targets list/add`, `release`) in the Blueprint repository.
