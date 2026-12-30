@@ -23,12 +23,19 @@ const requiredFiles = hasUpstreamLayout
       ".harness/project-manifest.yaml",
       ".harness/MEMORY.md",
       ".harness/upstream-lock.json",
+      ".harness/skills/NOTICE.md",
       ".harness/upstream/CORE_PROTOCOL.md",
       ".harness/upstream/blueprint/AI_FIRST_BOOTSTRAP.md",
+      ".harness/upstream/blueprint/providers.snapshot.json",
       ".harness/upstream/roles/roles-catalog.json",
       ".harness/upstream/skills/skills-registry.v1.json",
       ".harness/upstream/scripts/verify-git-gate.mjs",
       ".harness/upstream/scripts/verify-delivery-gate.mjs",
+      ".harness/upstream/scripts/verify-onboarding-gate.mjs",
+      ".harness/upstream/scripts/harness-delegate.mjs",
+      ".harness/upstream/scripts/harness-install-hooks.mjs",
+      ".harness/upstream/scripts/harness-doctor.mjs",
+      ".harness/upstream/scripts/migrate-manifest.mjs",
       ".harness/upstream/scripts/harness-update.mjs",
     ]
   : [
@@ -54,6 +61,9 @@ for (const rel of requiredFiles) {
 const gitignorePath = path.join(root, ".gitignore");
 if (fs.existsSync(gitignorePath)) {
   const gi = fs.readFileSync(gitignorePath, "utf8");
+  if (gi.includes("<!-- HARNESS:START -->")) {
+    errors.push("INVALID .gitignore SYNTAX: HTML comment markers ('<!-- HARNESS:START -->') found; use '# HARNESS:START'.");
+  }
   for (const entry of [".harness/runs/", ".harness-local/"]) {
     if (!gi.includes(entry)) {
       errors.push(`MISSING .gitignore ENTRY: ${entry}`);
@@ -62,7 +72,7 @@ if (fs.existsSync(gitignorePath)) {
 }
 
 const requiredDirs = hasUpstreamLayout
-  ? [".harness/upstream/schemas/v1", ".harness/upstream/scripts", ".harness/upstream/commands"]
+  ? [".harness/upstream/schemas/v1", ".harness/upstream/schemas/v2", ".harness/upstream/scripts", ".harness/upstream/commands"]
   : [".harness/schemas/v1", ".harness/adapters/local"];
 
 for (const dirRel of requiredDirs) {
@@ -72,8 +82,8 @@ for (const dirRel of requiredDirs) {
   }
 }
 
-// Verify roles-catalog.json contains the 12 canonical roles (including security-specialist)
-// and EVERY curated SKILL.md referenced exists physically
+// Verify roles-catalog.json contains the 12 canonical roles
+// and EVERY curated SKILL.md referenced exists physically (>= 100 bytes)
 const rolesCatalogPath = hasUpstreamLayout
   ? path.join(root, ".harness/upstream/roles/roles-catalog.json")
   : path.join(root, ".harness/roles/roles-catalog.json");
@@ -84,7 +94,20 @@ if (fs.existsSync(rolesCatalogPath)) {
     errors.push(`ROLES CATALOG COUNT: expected at least 12 roles, found ${roles.length}`);
   }
   const roleIds = new Set(roles.map((r) => r.roleId));
-  for (const requiredRole of ["product-specialist", "security-specialist", "challenger-specialist", "review-specialist"]) {
+  for (const requiredRole of [
+    "orchestrator",
+    "product-specialist",
+    "architecture-specialist",
+    "engineering-specialist",
+    "security-specialist",
+    "backlog-specialist",
+    "development-specialist",
+    "test-specialist",
+    "qa-specialist",
+    "review-specialist",
+    "challenger-specialist",
+    "release-readiness-specialist",
+  ]) {
     if (!roleIds.has(requiredRole)) {
       errors.push(`MISSING REQUIRED ROLE in roles-catalog.json: ${requiredRole}`);
     }
@@ -96,8 +119,8 @@ if (fs.existsSync(rolesCatalogPath)) {
       if (checked.has(rel)) continue;
       checked.add(rel);
       const full = path.join(root, rel);
-      if (!fs.existsSync(full) || !fs.statSync(full).isFile()) {
-        errors.push(`MISSING SKILL.md (${role.roleId} -> ${skill.skill_id}): ${rel}`);
+      if (!fs.existsSync(full) || !fs.statSync(full).isFile() || fs.statSync(full).size < 100) {
+        errors.push(`MISSING OR EMPTY SKILL.md (${role.roleId} -> ${skill.skill_id}): ${rel}`);
       }
     }
   }

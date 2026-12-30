@@ -4,9 +4,15 @@
 
 - `workspace_kind`: `harness_source`
 - `work_mode_default`: `harness_build`
-- Product status: `under_construction` (current version `0.6.2`)
-- Source blueprint: `M:\Projetos\portable-engineering-harness-blueprint-v1.0.0\engineering-harness-blueprint`
+- Product status: `ready_for_target_use` (version SSOT: `VERSION`)
+- Source blueprint: `../portable-engineering-harness-blueprint/engineering-harness-blueprint`
 - Product owner: Lucas de Lima
+
+## 2026-12-30 — v1.6.0: Orchestrator Hard-Lock, Packaged Release Bundle, Configurable Versioning & Test/QA Activation
+
+- **Packaged Global Release Bundle (`build-release-bundle.mjs` + `release.yml`):** Pinned all 6 upstream skill repositories by exact 40-char commit SHA and normalized-LF `expected_sha256` across all 42 curated `SKILL.md` files, added static `scanSkillSafety`, included `.harness/skills/NOTICE.md` + `providers.snapshot.json` + `schemas/v2/`, and updated `.github/workflows/release.yml` to publish `harness-bundle-vX.Y.Z.tar.gz` + `SHA256SUMS.txt` consumed atomically by `harness-update.mjs --apply`.
+- **Orchestrator Hard-Lock (`harness-delegate.mjs`, `verify-delivery-gate.mjs` v2, `harness-install-hooks.mjs`, `verify-onboarding-gate.mjs`, `harness-doctor.mjs`, `sync-ide-wrappers.mjs` v2):** Pinned compaction-proof Orchestrator Kernel + Turn-0 Intent Triage Matrix in root `AGENTS.md`; added 1-command delegation with surface/phase skill filtering, Leases, physical `read_only` & `test-specialist` write-scope checks, and SHA-256 Subagent Receipts; fixed historical `LOG.md` bleed; added managed Git hooks and native least-privilege IDE subagents/skills.
+- **Configurable `versioning.mode` & Activated `test-specialist` / `qa-specialist`:** Added `feature_pr`, `homolog_stage`, `enterprise_gmud_cherrypick`, and `single_branch_snapshot` in `verify-git-gate.mjs` + `migrate-manifest.mjs`, and formalized independent TDD `Red` (`test-specialist`) and independent AC/E2E QA (`qa-specialist`) across modular `docs/bootstrap/protocols/*.md`.
 
 ## 2026-12-24 — v0.6.2: Story Delivery Hard-Gate
 
@@ -41,7 +47,7 @@
 
 ## Initial decisions
 
-- The executable source repository is `M:\Projetos\portable-engineering-harness`.
+- The executable source repository is `portable-engineering-harness` (sibling to `portable-engineering-harness-blueprint`).
 - Git is required and initialized.
 - The initial executor candidate is Codex on native Windows; its genuine multi-agent behavior must be observed and recorded before it is declared supported.
 - Initial source version is `0.1.0-dev`; redistribution is prohibited pending an explicit release-license decision.

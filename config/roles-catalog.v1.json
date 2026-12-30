@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "catalog_id": "portable-engineering-harness-roles-v1",
   "source": "src/application/role-registry.mjs",
   "roles": [
@@ -23,11 +23,17 @@
       "curated_skills": [
         {
           "skill_id": "grill-me",
-          "path": ".harness/skills/curated/grill-me/SKILL.md"
+          "path": ".harness/skills/curated/grill-me/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "retro",
-          "path": ".harness/skills/curated/retro/SKILL.md"
+          "path": ".harness/skills/curated/retro/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         }
       ],
       "contextMode": "continuity",
@@ -35,7 +41,32 @@
         ".harness/MEMORY.md",
         ".harness/LOG.md"
       ],
-      "forbiddenContext": []
+      "forbiddenContext": [],
+      "allowedWriteGlobs": [
+        ".harness/**",
+        "AGENTS.md",
+        ".gitignore",
+        "README.md"
+      ],
+      "forbiddenWriteGlobs": [
+        "src/**",
+        "app/**",
+        "lib/**",
+        "internal/**",
+        "cmd/**",
+        "pkg/**",
+        "components/**",
+        "pages/**",
+        "api/**",
+        "server/**",
+        "client/**",
+        "tests/**",
+        "test/**",
+        "__tests__/**",
+        "e2e/**",
+        "migrations/**",
+        "db/**"
+      ]
     },
     {
       "roleId": "product-specialist",
@@ -54,39 +85,96 @@
       "curated_skills": [
         {
           "skill_id": "grill-me",
-          "path": ".harness/skills/curated/grill-me/SKILL.md"
+          "path": ".harness/skills/curated/grill-me/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "product-brainstorming",
-          "path": ".harness/skills/curated/product-brainstorming/SKILL.md"
+          "path": ".harness/skills/curated/product-brainstorming/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "write-spec",
-          "path": ".harness/skills/curated/write-spec/SKILL.md"
+          "path": ".harness/skills/curated/write-spec/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "competitive-brief",
-          "path": ".harness/skills/curated/competitive-brief/SKILL.md"
+          "path": ".harness/skills/curated/competitive-brief/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "discovery",
+              "post_launch",
+              "planning"
+            ]
+          }
         },
         {
           "skill_id": "roadmap-management",
-          "path": ".harness/skills/curated/roadmap-management/SKILL.md"
+          "path": ".harness/skills/curated/roadmap-management/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "discovery",
+              "post_launch",
+              "planning"
+            ]
+          }
         },
         {
           "skill_id": "sprint-planning",
-          "path": ".harness/skills/curated/sprint-planning/SKILL.md"
+          "path": ".harness/skills/curated/sprint-planning/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "discovery",
+              "post_launch",
+              "planning"
+            ]
+          }
         },
         {
           "skill_id": "metrics-review",
-          "path": ".harness/skills/curated/metrics-review/SKILL.md"
+          "path": ".harness/skills/curated/metrics-review/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "discovery",
+              "post_launch",
+              "planning"
+            ]
+          }
         },
         {
           "skill_id": "user-research-synthesis",
-          "path": ".harness/skills/curated/user-research-synthesis/SKILL.md"
+          "path": ".harness/skills/curated/user-research-synthesis/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "discovery",
+              "post_launch",
+              "planning"
+            ]
+          }
         },
         {
           "skill_id": "stakeholder-comms",
-          "path": ".harness/skills/curated/stakeholder-comms/SKILL.md"
+          "path": ".harness/skills/curated/stakeholder-comms/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "discovery",
+              "post_launch",
+              "planning"
+            ]
+          }
         }
       ],
       "contextMode": "continuity",
@@ -111,43 +199,100 @@
         "architecture_evidence",
         "alternatives_or_needs_input"
       ],
-      "escalationPolicy": "Escalate baseline approval or reopening to Lucas through the Master.",
+      "escalationPolicy": "Escalate baseline approval or reopening to the Product Owner / Operator through the Orchestrator.",
       "curated_skills": [
         {
           "skill_id": "codebase-design",
-          "path": ".harness/skills/curated/codebase-design/SKILL.md"
+          "path": ".harness/skills/curated/codebase-design/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "domain-modeling",
-          "path": ".harness/skills/curated/domain-modeling/SKILL.md"
+          "path": ".harness/skills/curated/domain-modeling/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "onboarding",
+              "reopen",
+              "design"
+            ]
+          }
         },
         {
           "skill_id": "grill-with-docs",
-          "path": ".harness/skills/curated/grill-with-docs/SKILL.md"
+          "path": ".harness/skills/curated/grill-with-docs/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "grill-me",
-          "path": ".harness/skills/curated/grill-me/SKILL.md"
+          "path": ".harness/skills/curated/grill-me/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "onboarding",
+              "reopen",
+              "design"
+            ]
+          }
         },
         {
           "skill_id": "improve-codebase-architecture",
-          "path": ".harness/skills/curated/improve-codebase-architecture/SKILL.md"
+          "path": ".harness/skills/curated/improve-codebase-architecture/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "onboarding",
+              "reopen",
+              "design"
+            ]
+          }
         },
         {
           "skill_id": "to-spec",
-          "path": ".harness/skills/curated/to-spec/SKILL.md"
+          "path": ".harness/skills/curated/to-spec/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "onboarding",
+              "reopen",
+              "design"
+            ]
+          }
         },
         {
           "skill_id": "api-design",
-          "path": ".harness/skills/curated/api-design/SKILL.md"
+          "path": ".harness/skills/curated/api-design/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "api",
+              "code",
+              "backend"
+            ]
+          }
         },
         {
           "skill_id": "architecture-decision-records",
-          "path": ".harness/skills/curated/architecture-decision-records/SKILL.md"
+          "path": ".harness/skills/curated/architecture-decision-records/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "brownfield-retrospective",
-          "path": ".harness/skills/curated/brownfield-retrospective/SKILL.md"
+          "path": ".harness/skills/curated/brownfield-retrospective/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "onboarding",
+              "reopen",
+              "design"
+            ]
+          }
         }
       ],
       "contextMode": "continuity",
@@ -173,51 +318,119 @@
         "engineering_assessment",
         "compatibility_risks"
       ],
-      "escalationPolicy": "Escalate architecture conflicts to the architecture pillar through the Master.",
+      "escalationPolicy": "Escalate architecture conflicts to the architecture pillar through the Orchestrator.",
       "curated_skills": [
         {
           "skill_id": "codebase-design",
-          "path": ".harness/skills/curated/codebase-design/SKILL.md"
+          "path": ".harness/skills/curated/codebase-design/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "improve-codebase-architecture",
-          "path": ".harness/skills/curated/improve-codebase-architecture/SKILL.md"
+          "path": ".harness/skills/curated/improve-codebase-architecture/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "onboarding",
+              "design",
+              "brownfield"
+            ]
+          }
         },
         {
           "skill_id": "backend-patterns",
-          "path": ".harness/skills/curated/backend-patterns/SKILL.md"
+          "path": ".harness/skills/curated/backend-patterns/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "code",
+              "backend",
+              "api"
+            ]
+          }
         },
         {
           "skill_id": "change-impact",
-          "path": ".harness/skills/curated/change-impact/SKILL.md"
+          "path": ".harness/skills/curated/change-impact/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "brownfield-retrospective",
-          "path": ".harness/skills/curated/brownfield-retrospective/SKILL.md"
+          "path": ".harness/skills/curated/brownfield-retrospective/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "onboarding",
+              "design",
+              "brownfield"
+            ]
+          }
         },
         {
           "skill_id": "grill-me",
-          "path": ".harness/skills/curated/grill-me/SKILL.md"
+          "path": ".harness/skills/curated/grill-me/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "onboarding",
+              "design",
+              "brownfield"
+            ]
+          }
         },
         {
           "skill_id": "frontend-patterns",
-          "path": ".harness/skills/curated/frontend-patterns/SKILL.md"
+          "path": ".harness/skills/curated/frontend-patterns/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "accessibility",
-          "path": ".harness/skills/curated/accessibility/SKILL.md"
+          "path": ".harness/skills/curated/accessibility/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "frontend-a11y",
-          "path": ".harness/skills/curated/frontend-a11y/SKILL.md"
+          "path": ".harness/skills/curated/frontend-a11y/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "frontend-design",
-          "path": ".harness/skills/curated/frontend-design/SKILL.md"
+          "path": ".harness/skills/curated/frontend-design/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "web-quality-seo",
-          "path": ".harness/skills/curated/web-quality-seo/SKILL.md"
+          "path": ".harness/skills/curated/web-quality-seo/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         }
       ],
       "contextMode": "continuity",
@@ -242,15 +455,21 @@
         "backlog_proposal",
         "acceptance_criteria"
       ],
-      "escalationPolicy": "Escalate ambiguity or scope changes to the Master.",
+      "escalationPolicy": "Escalate ambiguity or scope changes to the Orchestrator.",
       "curated_skills": [
         {
           "skill_id": "grill-with-docs",
-          "path": ".harness/skills/curated/grill-with-docs/SKILL.md"
+          "path": ".harness/skills/curated/grill-with-docs/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "to-spec",
-          "path": ".harness/skills/curated/to-spec/SKILL.md"
+          "path": ".harness/skills/curated/to-spec/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         }
       ],
       "contextMode": "continuity",
@@ -265,7 +484,7 @@
     {
       "roleId": "development-specialist",
       "pillar": "development",
-      "mission": "Implement an explicitly assigned, approved scope with independent evidence and no production deployment.",
+      "mission": "Implement an explicitly assigned, approved scope to turn independent Red tests Green (or full TDD Red -> Green on T0 fast-path) with verifiable evidence, never deleting or weakening test-specialist assertions and never deploying to production.",
       "allowedCapabilities": [
         "artifact.read",
         "artifact.write",
@@ -277,55 +496,127 @@
         "test_evidence",
         "limitations"
       ],
-      "escalationPolicy": "Escalate authority, scope, or failing-verification blockers to the Master.",
+      "escalationPolicy": "Escalate authority, scope, or failing-verification blockers to the Orchestrator.",
       "curated_skills": [
         {
           "skill_id": "tdd",
-          "path": ".harness/skills/curated/tdd/SKILL.md"
+          "path": ".harness/skills/curated/tdd/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "diagnosing-bugs",
-          "path": ".harness/skills/curated/diagnosing-bugs/SKILL.md"
+          "path": ".harness/skills/curated/diagnosing-bugs/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "api-design",
-          "path": ".harness/skills/curated/api-design/SKILL.md"
+          "path": ".harness/skills/curated/api-design/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "api",
+              "code",
+              "backend"
+            ]
+          }
         },
         {
           "skill_id": "backend-patterns",
-          "path": ".harness/skills/curated/backend-patterns/SKILL.md"
+          "path": ".harness/skills/curated/backend-patterns/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "code",
+              "backend",
+              "api"
+            ]
+          }
         },
         {
           "skill_id": "frontend-patterns",
-          "path": ".harness/skills/curated/frontend-patterns/SKILL.md"
+          "path": ".harness/skills/curated/frontend-patterns/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "accessibility",
-          "path": ".harness/skills/curated/accessibility/SKILL.md"
+          "path": ".harness/skills/curated/accessibility/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "frontend-a11y",
-          "path": ".harness/skills/curated/frontend-a11y/SKILL.md"
+          "path": ".harness/skills/curated/frontend-a11y/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "e2e-testing",
-          "path": ".harness/skills/curated/e2e-testing/SKILL.md"
+          "path": ".harness/skills/curated/e2e-testing/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui",
+              "e2e",
+              "api"
+            ]
+          }
         },
         {
           "skill_id": "ui-demo",
-          "path": ".harness/skills/curated/ui-demo/SKILL.md"
+          "path": ".harness/skills/curated/ui-demo/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "frontend-design",
-          "path": ".harness/skills/curated/frontend-design/SKILL.md"
+          "path": ".harness/skills/curated/frontend-design/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "webapp-testing",
-          "path": ".harness/skills/curated/webapp-testing/SKILL.md"
+          "path": ".harness/skills/curated/webapp-testing/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "web-quality-seo",
-          "path": ".harness/skills/curated/web-quality-seo/SKILL.md"
+          "path": ".harness/skills/curated/web-quality-seo/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         }
       ],
       "contextMode": "continuity",
@@ -339,7 +630,7 @@
     {
       "roleId": "test-specialist",
       "pillar": "development",
-      "mission": "Create and run focused tests, preserve failures, and verify assigned units and integrations.",
+      "mission": "Author independent failing TDD Red unit, integration, and contract tests directly from approved acceptance criteria (BACKLOG.md and AC-SEC-*) before development-specialist implements production code; never write production application logic or weaken acceptance assertions.",
       "allowedCapabilities": [
         "artifact.read",
         "test.run",
@@ -351,25 +642,67 @@
         "test_evidence",
         "failure_route"
       ],
-      "escalationPolicy": "Escalate failing implementation or missing evidence to development through the Master.",
+      "escalationPolicy": "Escalate ambiguous acceptance criteria to backlog-specialist or failing contract dependencies to development-specialist through the Orchestrator.",
       "curated_skills": [
         {
           "skill_id": "tdd",
-          "path": ".harness/skills/curated/tdd/SKILL.md"
+          "path": ".harness/skills/curated/tdd/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
+        },
+        {
+          "skill_id": "to-spec",
+          "path": ".harness/skills/curated/to-spec/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
+        },
+        {
+          "skill_id": "e2e-testing",
+          "path": ".harness/skills/curated/e2e-testing/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui",
+              "e2e",
+              "api"
+            ]
+          }
+        },
+        {
+          "skill_id": "webapp-testing",
+          "path": ".harness/skills/curated/webapp-testing/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         }
       ],
       "contextMode": "continuity",
       "requiredContextRefs": [
+        "BACKLOG.md",
         "ARCHITECTURE.md",
         "CONVENTIONS.md",
         ".harness/SECURITY-BASELINE.md"
       ],
-      "forbiddenContext": []
+      "forbiddenContext": [],
+      "allowedWriteGlobs": [
+        "**/*test*",
+        "**/*spec*",
+        "tests/**",
+        "test/**",
+        "__tests__/**",
+        "e2e/**",
+        "fixtures/**"
+      ]
     },
     {
       "roleId": "qa-specialist",
       "pillar": "cross_cutting",
-      "mission": "Independently verify integration, E2E behavior, evidence, and requirement coverage.",
+      "mission": "Independently audit requirement-to-test traceability, negative/error path coverage, integration behavior, and E2E suite quality (blocking happy-path-only suites, dead UI controls, faked prerequisites, and DOM mojibake) in fresh adversarial read-only context.",
       "allowedCapabilities": [
         "artifact.read",
         "test.run",
@@ -381,27 +714,77 @@
         "independent_evidence",
         "retest_request"
       ],
-      "escalationPolicy": "Escalate failed quality gates to development and engineering through the Master.",
+      "escalationPolicy": "Escalate missing requirement coverage or failed quality gates to development-specialist and engineering-specialist through the Orchestrator.",
       "curated_skills": [
         {
           "skill_id": "code-review",
-          "path": ".harness/skills/curated/code-review/SKILL.md"
+          "path": ".harness/skills/curated/code-review/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "diagnosing-bugs",
-          "path": ".harness/skills/curated/diagnosing-bugs/SKILL.md"
+          "path": ".harness/skills/curated/diagnosing-bugs/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "change-impact",
-          "path": ".harness/skills/curated/change-impact/SKILL.md"
+          "path": ".harness/skills/curated/change-impact/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "agent-eval",
-          "path": ".harness/skills/curated/agent-eval/SKILL.md"
+          "path": ".harness/skills/curated/agent-eval/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
+        },
+        {
+          "skill_id": "e2e-testing",
+          "path": ".harness/skills/curated/e2e-testing/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui",
+              "e2e",
+              "api"
+            ]
+          }
+        },
+        {
+          "skill_id": "webapp-testing",
+          "path": ".harness/skills/curated/webapp-testing/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
+        },
+        {
+          "skill_id": "accessibility",
+          "path": ".harness/skills/curated/accessibility/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         }
       ],
       "contextMode": "fresh_adversarial",
-      "requiredContextRefs": [],
+      "requiredContextRefs": [
+        "PRODUCT-BRIEF.md",
+        "BACKLOG.md",
+        "ARCHITECTURE.md",
+        ".harness/SECURITY-BASELINE.md",
+        ".harness/TECH-DEBT.md"
+      ],
       "forbiddenContext": [
         "author_reasoning_trace",
         "implementation_chat_history"
@@ -421,43 +804,93 @@
         "review_report",
         "blocking_findings"
       ],
-      "escalationPolicy": "Escalate unresolved blocking findings to development or engineering through the Master.",
+      "escalationPolicy": "Escalate unresolved blocking findings to development or engineering through the Orchestrator.",
       "curated_skills": [
         {
           "skill_id": "code-review",
-          "path": ".harness/skills/curated/code-review/SKILL.md"
+          "path": ".harness/skills/curated/code-review/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "change-impact",
-          "path": ".harness/skills/curated/change-impact/SKILL.md"
+          "path": ".harness/skills/curated/change-impact/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "frontend-patterns",
-          "path": ".harness/skills/curated/frontend-patterns/SKILL.md"
+          "path": ".harness/skills/curated/frontend-patterns/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "accessibility",
-          "path": ".harness/skills/curated/accessibility/SKILL.md"
+          "path": ".harness/skills/curated/accessibility/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "frontend-a11y",
-          "path": ".harness/skills/curated/frontend-a11y/SKILL.md"
+          "path": ".harness/skills/curated/frontend-a11y/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "e2e-testing",
-          "path": ".harness/skills/curated/e2e-testing/SKILL.md"
+          "path": ".harness/skills/curated/e2e-testing/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui",
+              "e2e",
+              "api"
+            ]
+          }
         },
         {
           "skill_id": "frontend-design",
-          "path": ".harness/skills/curated/frontend-design/SKILL.md"
+          "path": ".harness/skills/curated/frontend-design/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "webapp-testing",
-          "path": ".harness/skills/curated/webapp-testing/SKILL.md"
+          "path": ".harness/skills/curated/webapp-testing/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         },
         {
           "skill_id": "web-quality-seo",
-          "path": ".harness/skills/curated/web-quality-seo/SKILL.md"
+          "path": ".harness/skills/curated/web-quality-seo/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui"
+            ]
+          }
         }
       ],
       "contextMode": "fresh_adversarial",
@@ -489,7 +922,10 @@
       "curated_skills": [
         {
           "skill_id": "agent-eval",
-          "path": ".harness/skills/curated/agent-eval/SKILL.md"
+          "path": ".harness/skills/curated/agent-eval/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         }
       ],
       "contextMode": "continuity",
@@ -503,7 +939,7 @@
     {
       "roleId": "challenger-specialist",
       "pillar": "cross_cutting",
-      "mission": "Provide fresh, adversarial read-only critique at the end of each pillar before handoff to the Master, comparing docs, current code, locally installed runtimes, and state of the art without modifying code or approving reserved authority.",
+      "mission": "Provide fresh, adversarial read-only critique at the end of each pillar before handoff to the Orchestrator, comparing docs, current code, locally installed runtimes, and state of the art without modifying code or approving reserved authority.",
       "allowedCapabilities": [
         "artifact.read",
         "code_structure.query",
@@ -515,19 +951,28 @@
         "risks_and_tradeoffs",
         "modernization_options"
       ],
-      "escalationPolicy": "Return critique to the originating pillar or emit unresolved trade-offs for the Master to present to the operator.",
+      "escalationPolicy": "Return critique to the originating pillar or emit unresolved trade-offs for the Orchestrator to present to the operator.",
       "curated_skills": [
         {
           "skill_id": "grill-me",
-          "path": ".harness/skills/curated/grill-me/SKILL.md"
+          "path": ".harness/skills/curated/grill-me/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "grill-with-docs",
-          "path": ".harness/skills/curated/grill-with-docs/SKILL.md"
+          "path": ".harness/skills/curated/grill-with-docs/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         },
         {
           "skill_id": "change-impact",
-          "path": ".harness/skills/curated/change-impact/SKILL.md"
+          "path": ".harness/skills/curated/change-impact/SKILL.md",
+          "activation": {
+            "mode": "always"
+          }
         }
       ],
       "contextMode": "fresh_adversarial",
@@ -562,47 +1007,157 @@
       "curated_skills": [
         {
           "skill_id": "security-review",
-          "path": ".harness/skills/curated/security-review/SKILL.md"
+          "path": ".harness/skills/curated/security-review/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "shift_left",
+              "onboarding",
+              "audit"
+            ]
+          }
         },
         {
           "skill_id": "grill-with-docs",
-          "path": ".harness/skills/curated/grill-with-docs/SKILL.md"
+          "path": ".harness/skills/curated/grill-with-docs/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "shift_left",
+              "onboarding",
+              "audit"
+            ]
+          }
         },
         {
           "skill_id": "sharp-edges",
-          "path": ".harness/skills/curated/sharp-edges/SKILL.md"
+          "path": ".harness/skills/curated/sharp-edges/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "shift_left",
+              "onboarding",
+              "audit"
+            ]
+          }
         },
         {
           "skill_id": "insecure-defaults",
-          "path": ".harness/skills/curated/insecure-defaults/SKILL.md"
+          "path": ".harness/skills/curated/insecure-defaults/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "shift_left",
+              "onboarding",
+              "audit"
+            ]
+          }
         },
         {
           "skill_id": "differential-review",
-          "path": ".harness/skills/curated/differential-review/SKILL.md"
+          "path": ".harness/skills/curated/differential-review/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "shift_right",
+              "delivery",
+              "gmud",
+              "audit"
+            ]
+          }
         },
         {
           "skill_id": "security-bounty-hunter",
-          "path": ".harness/skills/curated/security-bounty-hunter/SKILL.md"
+          "path": ".harness/skills/curated/security-bounty-hunter/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "phases": [
+              "shift_right",
+              "delivery",
+              "gmud",
+              "audit"
+            ]
+          }
         },
         {
           "skill_id": "supply-chain-risk-auditor",
-          "path": ".harness/skills/curated/supply-chain-risk-auditor/SKILL.md"
+          "path": ".harness/skills/curated/supply-chain-risk-auditor/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "deps",
+              "ci"
+            ],
+            "phases": [
+              "shift_left",
+              "shift_right",
+              "audit"
+            ]
+          }
         },
         {
           "skill_id": "web-perimeter-owasp-2025-audit",
-          "path": ".harness/skills/curated/web-perimeter-owasp-2025-audit/SKILL.md"
+          "path": ".harness/skills/curated/web-perimeter-owasp-2025-audit/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "web_ui",
+              "api"
+            ],
+            "phases": [
+              "shift_left",
+              "shift_right",
+              "audit"
+            ]
+          }
         },
         {
           "skill_id": "cloud-infrastructure-security",
-          "path": ".harness/skills/curated/cloud-infrastructure-security/SKILL.md"
+          "path": ".harness/skills/curated/cloud-infrastructure-security/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "infra",
+              "ci"
+            ],
+            "phases": [
+              "shift_left",
+              "gmud",
+              "audit"
+            ]
+          }
         },
         {
           "skill_id": "production-audit",
-          "path": ".harness/skills/curated/production-audit/SKILL.md"
+          "path": ".harness/skills/curated/production-audit/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "infra",
+              "ci"
+            ],
+            "phases": [
+              "shift_left",
+              "gmud",
+              "audit"
+            ]
+          }
         },
         {
           "skill_id": "agent-security-hardening",
-          "path": ".harness/skills/curated/agent-security-hardening/SKILL.md"
+          "path": ".harness/skills/curated/agent-security-hardening/SKILL.md",
+          "activation": {
+            "mode": "conditional",
+            "surfaces": [
+              "mcp",
+              "agent"
+            ],
+            "phases": [
+              "shift_left",
+              "shift_right",
+              "audit"
+            ]
+          }
         }
       ],
       "contextMode": "fresh_adversarial",

@@ -1,5 +1,13 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-30 — v1.6.0: Orchestrator Hard-Lock, Packaged Release Bundle, Configurable Versioning & Test/QA Specialists
+
+- Implemented `scripts/build-release-bundle.mjs` and updated `.github/workflows/release.yml` to build and publish `harness-bundle-vX.Y.Z.tar.gz` + `SHA256SUMS.txt` with all 42 commit-pinned, SHA-256-verified curated `SKILL.md` files, `NOTICE.md`, `providers.snapshot.json`, and `schemas/v2/`.
+- Upgraded `harness-update.mjs` with atomic staging, SHA-256 release bundle verification, non-destructive `migrate-manifest.mjs` v2 migration, root `AGENTS.md` Orchestrator Hard-Lock refresh, valid `# HARNESS:START` `.gitignore` markers, and managed Git hooks installation.
+- Implemented `harness-delegate.mjs` (1-command surface-filtered briefs, Leases, physical `read_only` & `test-specialist` write-scope checks, SHA-256 Subagent Receipts, and `.harness-local/metrics.jsonl` ROI telemetry), `verify-delivery-gate.mjs` v2 (eliminating historical `LOG.md` bleed and verifying SHA + Subagent Receipts), `verify-git-gate.mjs` v2 (configurable `versioning.mode` + fail-closed `work_mode`), `verify-onboarding-gate.mjs`, `harness-install-hooks.mjs`, `harness-doctor.mjs`, and `sync-ide-wrappers.mjs` v2 (Claude least-privilege subagents, modern Antigravity skills, Cursor `.mdc`).
+- Activated `test-specialist` (independent TDD `Red`) and `qa-specialist` (independent AC/E2E QA) across `config/roles-catalog.v1.json`, `config/skills-registry.v1.json`, `CORE_PROTOCOL.md`, and modular `docs/bootstrap/protocols/*.md`.
+- Sanitized machine-specific local paths and legacy `"Lucas"` / `"Master"` strings across `README.md`, `MEMORY.md`, `harness-build.yaml`, `config/providers.v1.json`, `config/roles-catalog.v1.json`, and `src/application/role-registry.mjs`.
+
 ## 2026-12-24 — v0.6.2: Story Delivery Hard-Gate
 
 - Updated `AI_FIRST_BOOTSTRAP.md`, `ai-first-bootstrap.mjs`, and `VERSION` (`0.6.2`) with mandatory `development-specialist` delegation, automatic parallel Shift-Right (`review-specialist` + `security-specialist`, never optional/never ask), and required `.harness/LOG.md` proof (`dev_agent`, `review_gate`, `security_gate`) before reporting any `US-*` as complete.

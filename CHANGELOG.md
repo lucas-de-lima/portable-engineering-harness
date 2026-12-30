@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.6.0] — 2026-12-30
+
+### Added
+- **Packaged Self-Contained Release Bundle (`scripts/build-release-bundle.mjs` + `.github/workflows/release.yml`):** Fetches all 6 upstream skill repositories at exact 40-char `pinned_commit` SHAs, runs static anti-prompt-injection safety checks (`scanSkillSafety`), verifies normalized-LF `expected_sha256` digests for all 42 curated `SKILL.md` files, bundles `.harness/skills/NOTICE.md` + `providers.snapshot.json` + `schemas/v2/`, and publishes `harness-bundle-vX.Y.Z.tar.gz` + `SHA256SUMS.txt` on GitHub Releases.
+- **Orchestrator Hard-Lock Package (`harness-delegate.mjs`, `harness-install-hooks.mjs`, `verify-onboarding-gate.mjs`, `harness-doctor.mjs`):**
+  - Pinned Orchestrator Kernel inside root `AGENTS.md` (survives `/compact` compaction) with Turn-0 Intent Triage Matrix covering 100% of operator prompts.
+  - 1-command deterministic delegation packager (`harness-delegate.mjs prepare` / `complete` / `status`) with surface/phase skill filtering (`activation` metadata in `roles-catalog.v1.json`), physical `read_only` & `test-specialist` scope enforcement, SHA-256-sealed Subagent Receipts (`.harness-local/receipts/`), and `.harness-local/metrics.jsonl` ROI telemetry.
+  - Managed Git `pre-commit` / `pre-push` hooks (`harness-install-hooks.mjs`), Phase-B exit verifier (`verify-onboarding-gate.mjs`), and 1-second unified diagnostic (`harness-doctor.mjs`).
+  - Native least-privilege subagent/skill generation (`sync-ide-wrappers.mjs` v2): Claude `.claude/agents/<role>.md` stripping `Edit`/`Write` from `read_only` roles, modern Antigravity `.agents/skills/harness-*/SKILL.md`, and Cursor `.cursor/rules/harness-orchestrator.mdc`.
+- **Configurable `versioning.mode` & Manifest v2 Migration (`verify-git-gate.mjs`, `migrate-manifest.mjs`, `schemas/v2/project-manifest.schema.json`):** Supports `feature_pr` (default agile), `homolog_stage`, `enterprise_gmud_cherrypick`, and `single_branch_snapshot`, plus fail-closed `work_mode` normalization (`ready` / `target_delivery` -> `delivery`).
+- **Formal Activation of `test-specialist` & `qa-specialist` + Modular Phase Protocols (`docs/bootstrap/protocols/*.md`):** Independent TDD `Red` test authoring by `test-specialist` before `development-specialist` (`Green`) on `T1`/`T2`, and independent AC-traceability / E2E adversarial verification by `qa-specialist` during Shift-Right and Epic/MVP close.
+
+### Fixed
+- **Atomic `harness-update.mjs --apply`:** Downloads and SHA-256-verifies `harness-bundle-vX.Y.Z.tar.gz` from GitHub Releases and stages `.harness/upstream/` + `.harness/skills/curated/` atomically before modifying the live target.
+- **`verify-delivery-gate.mjs` v2:** Eliminated historical `.harness/LOG.md` concatenation bleed across stories, enabled `--strict-sha` by default in Git repos, added cryptographic Subagent Receipt verification and manifest anti-tampering (`GATE_TAMPERING_DETECTED`), and fixed `.gitignore` markers to valid `# HARNESS:START` syntax.
+- **Public Repository Hygiene:** Removed machine-specific host paths from `README.md`, `MEMORY.md`, `harness-build.yaml`, and `config/providers.v1.json`, and removed remaining hardcoded `"Lucas"` / `"Master"` strings from `config/roles-catalog.v1.json` and `src/application/role-registry.mjs`.
+
 ## [1.0.0] — 2026-12-24
 
 ### Added

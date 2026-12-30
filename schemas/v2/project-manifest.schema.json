@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portable-engineering-harness.local/schemas/v2/project-manifest.schema.json",
+  "title": "Managed Target Project Manifest v2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "harness_version",
+    "onboarding_status",
+    "work_mode"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "harness_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "onboarding_status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "completed"]
+    },
+    "work_mode": {
+      "type": "string",
+      "enum": ["onboarding", "delivery", "maintenance"]
+    },
+    "project_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "working_title": {
+      "type": "string"
+    },
+    "project_slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "project_name_status": {
+      "type": "string",
+      "enum": ["provisional", "official"]
+    },
+    "local_runtime_mode": {
+      "type": "string",
+      "enum": ["full_local", "partial_local", "external_sandbox", "not_feasible"]
+    },
+    "git_status": {
+      "type": "string"
+    },
+    "remote_repo": {
+      "type": "string"
+    },
+    "versioning": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "feature_pr",
+            "homolog_stage",
+            "enterprise_gmud_cherrypick",
+            "single_branch_snapshot"
+          ]
+        }
+      },
+      "required": ["mode"]
+    },
+    "language": {
+      "type": "object",
+      "properties": {
+        "docs_language": { "type": "string" },
+        "code_language": { "type": "string" }
+      }
+    },
+    "surfaces": {
+      "type": "object",
+      "properties": {
+        "has_executable_code": { "type": "boolean" },
+        "has_code_dependencies": { "type": "boolean" },
+        "has_web_ui": { "type": "boolean" },
+        "has_external_mcps_or_ops": { "type": "boolean" }
+      }
+    },
+    "circuit_breakers": {
+      "type": "object",
+      "properties": {
+        "max_challenge_rounds": { "type": "integer", "minimum": 1 },
+        "max_review_rounds": { "type": "integer", "minimum": 1 },
+        "max_subagent_calls_per_story": { "type": "integer", "minimum": 1 },
+        "low_debt_cap": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "execution_governance": {
+      "type": "object",
+      "properties": {
+        "require_subagent_receipts": { "type": "boolean" },
+        "strict_tdd": { "type": "boolean" }
+      }
+    },
+    "experimental_features": {
+      "type": "object",
+      "properties": {
+        "visual_parity_loop": { "type": "boolean" }
+      }
+    }
+  },
+  "additionalProperties": true
+}
